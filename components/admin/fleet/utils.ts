@@ -135,9 +135,9 @@ export const TONE_STYLES: Record<FleetTone, { block: string; dot: string; chip: 
     chip: 'bg-yellow-400/15 text-yellow-200 ring-yellow-300/40',
   },
   done: {
-    block: 'bg-white/10 text-white/60 ring-1 ring-inset ring-white/10',
-    dot: 'bg-white/40',
-    chip: 'bg-white/10 text-white/60 ring-white/15',
+    block: 'bg-tint/10 text-ink/60 ring-1 ring-inset ring-tint/10',
+    dot: 'bg-tint/40',
+    chip: 'bg-tint/10 text-ink/60 ring-tint/15',
   },
 }
 

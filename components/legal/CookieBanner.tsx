@@ -51,7 +51,7 @@ export function CookieBanner() {
 
   return (
     <div role="dialog" aria-labelledby="cookie-banner-title" className="fixed inset-x-0 bottom-0 z-[70] p-4 sm:p-6">
-      <div className="mx-auto max-w-3xl rounded-2xl border border-white/15 bg-[#001141] p-5 text-white shadow-2xl sm:p-6">
+      <div className="mx-auto max-w-3xl glass-solid rounded-2xl p-5 text-white shadow-[0_30px_80px_-20px_rgba(0,60,240,0.6)] sm:p-6">
         <h2 id="cookie-banner-title" className="text-base font-semibold">
           {t.title}
         </h2>
@@ -78,11 +78,11 @@ export function CookieBanner() {
             {t.refuse}
           </button>
           {customize ? (
-            <button type="button" onClick={() => decide(analytics)} className="h-10 rounded-md bg-[#003CF0] px-4 text-sm font-medium hover:bg-[#0031c0]">
+            <button type="button" onClick={() => decide(analytics)} className="h-10 btn-glow rounded-md px-4 text-sm font-medium">
               {t.save}
             </button>
           ) : (
-            <button type="button" onClick={() => decide(true)} className="h-10 rounded-md bg-[#003CF0] px-4 text-sm font-medium hover:bg-[#0031c0]">
+            <button type="button" onClick={() => decide(true)} className="h-10 btn-glow rounded-md px-4 text-sm font-medium">
               {t.accept}
             </button>
           )}

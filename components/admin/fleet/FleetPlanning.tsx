@@ -100,9 +100,9 @@ export function FleetPlanning() {
       />
 
       {/* Barre d'outils */}
-      <div className="flex flex-col gap-3 rounded-2xl bg-white/[0.04] p-2.5 ring-1 ring-white/[0.08] lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-3 rounded-2xl bg-tint/[0.04] p-2.5 ring-1 ring-tint/[0.08] lg:flex-row lg:items-center">
         <div className="flex shrink-0 items-center gap-1.5">
-          <div className="flex rounded-xl bg-black/30 p-1 ring-1 ring-inset ring-white/10">
+          <div className="flex rounded-xl bg-tint/10 p-1 ring-1 ring-inset ring-tint/10">
             {VIEWS.map((v) => (
               <button
                 key={v.id}
@@ -119,7 +119,7 @@ export function FleetPlanning() {
             <button
               type="button"
               onClick={() => setAnchor(new Date())}
-              className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-white/80 ring-1 ring-inset ring-white/15 hover:bg-white/10"
+              className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-ink/80 ring-1 ring-inset ring-tint/15 hover:bg-tint/10"
             >
               <span className="sm:hidden">Auj.</span>
               <span className="hidden sm:inline">Aujourd&apos;hui</span>
@@ -129,12 +129,12 @@ export function FleetPlanning() {
         </div>
 
         <div className="flex min-w-0 items-center gap-2 lg:flex-1">
-          <h2 className="min-w-0 truncate text-base font-semibold capitalize text-white sm:text-lg">{rangeLabel(view, from, to)}</h2>
+          <h2 className="min-w-0 truncate text-base font-semibold capitalize text-ink sm:text-lg">{rangeLabel(view, from, to)}</h2>
           <label className="relative shrink-0" title="Aller à une date">
             <span className="sr-only">Aller à une date</span>
             <input
               type="date"
-              className="w-9 cursor-pointer rounded-lg bg-white/[0.07] p-1.5 text-transparent ring-1 ring-inset ring-white/10 [color-scheme:dark]"
+              className="w-9 cursor-pointer rounded-lg bg-tint/[0.07] p-1.5 text-transparent ring-1 ring-inset ring-tint/10"
               value={toLocalInput(anchor).slice(0, 10)}
               onChange={(e) => e.target.value && setAnchor(new Date(`${e.target.value}T12:00`))}
             />
@@ -147,7 +147,7 @@ export function FleetPlanning() {
             type="button"
             onClick={() => setShowFilters((s) => !s)}
             className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold ring-1 ring-inset transition-colors ${
-              showFilters || activeFilters ? 'bg-white/15 text-white ring-white/25' : 'text-white/75 ring-white/15 hover:bg-white/10'
+              showFilters || activeFilters ? 'bg-tint/15 text-ink ring-tint/25' : 'text-ink/75 ring-tint/15 hover:bg-tint/10'
             }`}
           >
             <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" d="M4 6h16M7 12h10M10 18h4" /></svg>
@@ -166,7 +166,7 @@ export function FleetPlanning() {
 
       {/* Filtres */}
       {showFilters && (
-        <div className="grid grid-cols-1 gap-2.5 rounded-2xl bg-white/[0.04] p-3 ring-1 ring-white/[0.08] sm:grid-cols-2 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-2.5 rounded-2xl bg-tint/[0.04] p-3 ring-1 ring-tint/[0.08] sm:grid-cols-2 lg:grid-cols-6">
           <input className={inputCls} placeholder="Véhicule ou immatriculation" value={filters.vehicle} onChange={setFilter('vehicle')} />
           <input className={inputCls} placeholder="Client (nom, tél., contrat)" value={filters.customer} onChange={setFilter('customer')} />
           <select className={inputCls} value={filters.category} onChange={setFilter('category')}>
@@ -187,7 +187,7 @@ export function FleetPlanning() {
             type="button"
             onClick={() => setFilters(EMPTY_FILTERS)}
             disabled={!activeFilters}
-            className="rounded-xl px-3 py-2.5 text-sm font-semibold text-white/70 ring-1 ring-inset ring-white/15 hover:bg-white/10 disabled:opacity-40"
+            className="rounded-xl px-3 py-2.5 text-sm font-semibold text-ink/70 ring-1 ring-inset ring-tint/15 hover:bg-tint/10 disabled:opacity-40"
           >
             Réinitialiser
           </button>
@@ -212,11 +212,11 @@ export function FleetPlanning() {
           onSelect={setSelection}
         />
       ) : (
-        !error && <div className="h-[420px] animate-pulse rounded-2xl bg-white/[0.04] ring-1 ring-white/10" />
+        !error && <div className="h-[420px] animate-pulse rounded-2xl bg-tint/[0.04] ring-1 ring-tint/10" />
       )}
 
       {/* Légende */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-xs text-white/60">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-xs text-ink/60">
         {LEGEND.map((t) => (
           <span key={t} className="flex items-center gap-1.5">
             <span className={`h-3 w-5 rounded ${t === 'available' ? 'bg-emerald-500' : TONE_STYLES[t].block.split(' ').filter((c) => c.startsWith('bg-') || c.startsWith('fleet-')).join(' ')}`} />
@@ -224,7 +224,7 @@ export function FleetPlanning() {
           </span>
         ))}
         <span className="flex items-center gap-1.5"><span className="h-3 w-0.5 bg-rose-500" /> Maintenant</span>
-        <span className="hidden sm:inline text-white/40">· Cliquez une case vide pour réserver, un nom de véhicule pour sa fiche.</span>
+        <span className="hidden sm:inline text-ink/40">· Cliquez une case vide pour réserver, un nom de véhicule pour sa fiche.</span>
       </div>
 
       {/* Panneaux */}
@@ -292,7 +292,7 @@ export function FleetPlanning() {
 
 function NavBtn({ label, onClick, d }: { label: string; onClick: () => void; d: string }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} className="rounded-lg p-2 text-white/80 ring-1 ring-inset ring-white/15 hover:bg-white/10">
+    <button type="button" onClick={onClick} aria-label={label} className="rounded-lg p-2 text-ink/80 ring-1 ring-inset ring-tint/15 hover:bg-tint/10">
       <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d={d} /></svg>
     </button>
   )
@@ -306,7 +306,7 @@ function SyncBadge({ syncedAt, error, loading }: { syncedAt: number | null; erro
   }, [])
   const ago = syncedAt ? Math.round((Math.max(clock, syncedAt) - syncedAt) / 1000) : null
   return (
-    <span className="mr-auto flex items-center gap-1.5 whitespace-nowrap text-xs text-white/50 lg:mr-0" title="Le planning se met à jour automatiquement">
+    <span className="mr-auto flex items-center gap-1.5 whitespace-nowrap text-xs text-ink/50 lg:mr-0" title="Le planning se met à jour automatiquement">
       <span className={`h-2 w-2 rounded-full ${error ? 'bg-red-400' : loading ? 'bg-yellow-300 animate-pulse' : 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'}`} />
       <span className="lg:hidden xl:inline">
         {error ? 'Hors ligne' : ago === null ? 'Connexion…' : ago < 10 ? 'En direct' : `Mis à jour il y a ${ago < 60 ? `${ago} s` : `${Math.floor(ago / 60)} min`}`}

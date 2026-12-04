@@ -3,6 +3,7 @@
 import { Suspense, useState, useEffect, startTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import LocationModal from "@/components/ui/LocationModal";
 import DatePickerModal from "@/components/ui/DatePickerModal";
 import { useTranslations, useLocale } from "next-intl";
@@ -11,9 +12,13 @@ interface SearchFormProps {
   onSearch?: () => void;
   redirectTo?: string; // Par défaut redirige vers /vehicules
   className?: string;
+  /** Sans carte autour (champs seuls), pour l'intégrer dans un autre bloc. */
+  bare?: boolean;
+  /** Champs alignés sur une ligne à partir de la tablette (barre de recherche). */
+  horizontal?: boolean;
 }
 
-function SearchFormContent({ onSearch, redirectTo = '/vehicules', className }: SearchFormProps) {
+function SearchFormContent({ onSearch, redirectTo = '/vehicules', className, bare, horizontal }: SearchFormProps) {
   const t = useTranslations("booking");
   const locale = useLocale();
   const router = useRouter();
@@ -80,54 +85,58 @@ function SearchFormContent({ onSearch, redirectTo = '/vehicules', className }: S
 
   return (
     <>
-      <div className={`bg-white rounded-2xl shadow-lg overflow-hidden mx-auto w-full ${className || ''}`}>
-        <div className="bg-white p-4 md:p-6">
-          <div className="flex flex-col gap-4">
+      <div className={`${bare ? '' : 'glass rounded-2xl overflow-hidden'} mx-auto w-full ${className || ''}`}>
+        <div className={bare ? '' : horizontal ? 'p-3 sm:p-4' : 'p-4 md:p-6'}>
+          <div className={horizontal ? 'flex flex-col gap-3 md:flex-row md:items-stretch' : 'flex flex-col gap-3'}>
             {/* Pickup Location */}
-            <div 
-              className="w-full cursor-pointer"
+            <button
+              type="button"
+              className={`field-btn group w-full ${horizontal ? "md:min-w-0 md:flex-1" : ""}`}
               onClick={() => setIsLocationModalOpen(true)}
             >
-              <div className="flex items-center gap-3">
-                <div className="shrink-0 w-10 h-10 border border-[#0000001A] rounded-full flex items-center justify-center">
-                  <Image src="/position.png" alt="Location" width={16} height={16} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <label className="block text-xs text-gray-400 mb-1 font-montserrat font-bold">
+              <span className="flex items-center gap-3">
+                <span className="shrink-0 w-10 h-10 rounded-full bg-[#003CF0]/20 ring-1 ring-[#4d7bff]/40 flex items-center justify-center">
+                  <Image className="brightness-0 invert" src="/position.png" alt="Location" width={16} height={16} />
+                </span>
+                <span className="block flex-1 min-w-0 text-left">
+                  <span className="block text-xs text-white/50 mb-1 font-montserrat font-semibold uppercase tracking-wide">
                     {t("pickupLocationLabel")}
-                  </label>
-                  <div className="text-black text-sm font-montserrat font-medium">
+                  </span>
+                  <span className="block truncate text-white text-sm font-montserrat font-medium">
                     {pickupLocation}
-                  </div>
-                </div>
-              </div>
-            </div>
+                </span>
+              </span>
+              <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-white/40 transition-colors group-hover:text-white/80" />
+              </span>
+            </button>
 
             {/* Date Selection */}
-            <div 
-              className="w-full cursor-pointer"
+            <button
+              type="button"
+              className={`field-btn group w-full ${horizontal ? "md:min-w-0 md:flex-1" : ""}`}
               onClick={() => setIsDateModalOpen(true)}
             >
-              <div className="flex items-center gap-3">
-                <div className="shrink-0 w-10 h-10 border border-[#0000001A] rounded-full flex items-center justify-center">
-                  <Image src="/calendar.png" alt="Calendar" width={16} height={16} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <label className="block text-xs text-gray-400 mb-1 font-montserrat font-bold">
+              <span className="flex items-center gap-3">
+                <span className="shrink-0 w-10 h-10 rounded-full bg-[#003CF0]/20 ring-1 ring-[#4d7bff]/40 flex items-center justify-center">
+                  <Image className="brightness-0 invert" src="/calendar.png" alt="Calendar" width={16} height={16} />
+                </span>
+                <span className="block flex-1 min-w-0 text-left">
+                  <span className="block text-xs text-white/50 mb-1 font-montserrat font-semibold uppercase tracking-wide">
                     {t("dates")}
-                  </label>
-                  <div className="text-black text-sm font-montserrat font-medium">
+                  </span>
+                  <span className="block truncate text-white text-sm font-montserrat font-medium">
                     {displayDates}
-                  </div>
-                </div>
-              </div>
-            </div>
+                </span>
+              </span>
+              <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-white/40 transition-colors group-hover:text-white/80" />
+              </span>
+            </button>
 
             {/* Search Button */}
-            <div className="w-full">
+            <div className={horizontal ? "w-full md:flex md:w-auto md:shrink-0" : "w-full"}>
               <button
                 onClick={handleSearch}
-                className="w-full bg-[#003CF0] hover:bg-[#0034D0] text-white py-3 px-6 rounded-xl transition-colors font-montserrat font-semibold text-sm whitespace-nowrap h-10 flex items-center justify-center hover:cursor-pointer"
+                className={`btn-glow w-full py-3 px-6 rounded-xl transition-colors font-montserrat font-semibold text-sm whitespace-nowrap flex items-center justify-center hover:cursor-pointer ${horizontal ? "h-12 md:h-auto md:px-8" : "h-10"}`}
               >
                 {t("searchButton")}
               </button>
@@ -170,10 +179,10 @@ export default function SearchForm(props: SearchFormProps) {
   
   return (
     <Suspense fallback={
-      <div className={`bg-white rounded-2xl shadow-lg overflow-hidden mx-auto w-full ${props.className || ''}`}>
-        <div className="bg-white p-4 md:p-6">
-          <div className="flex flex-col gap-4">
-            <div className="text-center text-gray-400 py-8">{t("loading")}</div>
+      <div className={`glass rounded-2xl overflow-hidden mx-auto w-full ${props.className || ''}`}>
+        <div className="p-4 md:p-6">
+          <div className="flex flex-col gap-3">
+            <div className="text-center text-white/50 py-8">{t("loading")}</div>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { locales, defaultLocale, type Locale } from '@/i18n';
 import { siteUrl, siteName, ogLocaleMap } from '@/lib/site';
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
 import { CookieBanner } from '@/components/legal/CookieBanner';
+import { SITE_THEME_SCRIPT } from '@/components/layout/theme/useSiteTheme';
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -58,6 +59,8 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
+      {/* Thème jour / nuit posé avant l'affichage pour éviter un flash */}
+      <script dangerouslySetInnerHTML={{ __html: SITE_THEME_SCRIPT }} />
       {children}
       <CookieBanner />
       <WhatsAppFloat />

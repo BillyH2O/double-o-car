@@ -17,8 +17,8 @@ export function VehiclesTable({ vehicles, onDelete, onDuplicate, duplicatingId, 
 
   if (vehicles.length === 0) {
     return (
-      <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6">
-        <div className="text-center text-white/60 font-montserrat py-8">
+      <div className="rounded-2xl border border-line bg-surface shadow-sm p-4 sm:p-6">
+        <div className="text-center text-ink/60 font-montserrat py-8">
           Aucun véhicule
         </div>
       </div>
@@ -26,17 +26,17 @@ export function VehiclesTable({ vehicles, onDelete, onDuplicate, duplicatingId, 
   }
 
   return (
-    <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6">
+    <div className="rounded-2xl border border-line bg-surface shadow-sm p-4 sm:p-6">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-white/20">
-              <th className="text-left text-white font-montserrat font-semibold py-3 px-4">Image</th>
-              <th className="text-left text-white font-montserrat font-semibold py-3 px-4">Véhicule</th>
-              <th className="text-left text-white font-montserrat font-semibold py-3 px-4">Année</th>
-              <th className="text-left text-white font-montserrat font-semibold py-3 px-4">Prix/jour</th>
-              <th className="text-left text-white font-montserrat font-semibold py-3 px-4">Disponible</th>
-              <th className="text-left text-white font-montserrat font-semibold py-3 px-4">Actions</th>
+            <tr className="border-b border-tint/20">
+              <th className="text-left text-ink font-montserrat font-semibold py-3 px-4">Image</th>
+              <th className="text-left text-ink font-montserrat font-semibold py-3 px-4">Véhicule</th>
+              <th className="text-left text-ink font-montserrat font-semibold py-3 px-4">Année</th>
+              <th className="text-left text-ink font-montserrat font-semibold py-3 px-4">Prix/jour</th>
+              <th className="text-left text-ink font-montserrat font-semibold py-3 px-4">Disponible</th>
+              <th className="text-left text-ink font-montserrat font-semibold py-3 px-4">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -73,7 +73,7 @@ function VehicleRow({ vehicle, onEdit, onCalendar, onDelete, onDuplicate, duplic
   return (
     <tr
       id={`vehicle-${vehicle.id}`}
-      className={`border-b border-white/10 transition-colors duration-700 ${highlighted ? 'bg-[#003CF0]/30' : 'hover:bg-white/5'}`}
+      className={`border-b border-tint/10 transition-colors duration-700 ${highlighted ? 'bg-[#003CF0]/30' : 'hover:bg-tint/5'}`}
     >
       <td className="py-3 px-4">
         <Image
@@ -85,20 +85,20 @@ function VehicleRow({ vehicle, onEdit, onCalendar, onDelete, onDuplicate, duplic
         />
       </td>
       <td className="py-3 px-4">
-        <div className="text-white font-montserrat">
+        <div className="text-ink font-montserrat">
           <div className="font-semibold">{vehicle.brand}</div>
-          <div className="text-sm text-white/80">{vehicle.model}</div>
+          <div className="text-sm text-ink/80">{vehicle.model}</div>
           {vehicle.licensePlate ? (
-            <div className="mt-1 inline-block rounded border border-white/30 bg-white/10 px-1.5 py-0.5 font-mono text-xs tracking-wider text-white">
+            <div className="mt-1 inline-block rounded border border-tint/30 bg-tint/10 px-1.5 py-0.5 font-mono text-xs tracking-wider text-ink">
               {vehicle.licensePlate}
             </div>
           ) : (
-            <div className="mt-1 text-xs italic text-white/40">Sans immatriculation</div>
+            <div className="mt-1 text-xs italic text-ink/40">Sans immatriculation</div>
           )}
         </div>
       </td>
-      <td className="py-3 px-4 text-white font-montserrat">{vehicle.year}</td>
-      <td className="py-3 px-4 text-white font-montserrat font-semibold">
+      <td className="py-3 px-4 text-ink font-montserrat">{vehicle.year}</td>
+      <td className="py-3 px-4 text-ink font-montserrat font-semibold">
         {Number(vehicle.pricePerDay)}€
       </td>
       <td className="py-3 px-4">
@@ -130,7 +130,7 @@ function VehicleRow({ vehicle, onEdit, onCalendar, onDelete, onDuplicate, duplic
             onClick={onDuplicate}
             disabled={duplicating}
             title="Créer une copie de ce véhicule (sans l'immatriculation ni les réservations)"
-            className="bg-white/15 hover:bg-white/25 disabled:opacity-50 disabled:cursor-wait text-white px-3 py-1 rounded text-sm font-montserrat"
+            className="bg-tint/15 hover:bg-tint/25 disabled:opacity-50 disabled:cursor-wait text-ink px-3 py-1 rounded text-sm font-montserrat"
           >
             {duplicating ? 'Copie…' : 'Dupliquer'}
           </button>

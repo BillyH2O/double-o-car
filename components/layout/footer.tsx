@@ -109,14 +109,16 @@ function FooterContent({
 }) {
 
   return (
-    <footer className="bg-black py-8 sm:py-12 px-4 sm:px-6 border-t border-gray-800">
-      <div className="container mx-auto max-w-6xl">
+    <footer className="relative overflow-hidden bg-black py-10 sm:py-14 px-4 sm:px-6 border-t border-[rgb(150_175_255/0.12)]">
+      <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[60%] -translate-x-1/2 rounded-full bg-[#003CF0]/25 blur-[90px]" />
+      <div className="relative container mx-auto max-w-6xl">
         <div className="flex justify-center mb-6 sm:mb-8">
           <Link href={`/${locale}`}>
-            <Image src="/logo.png" alt="Double-O Car" width={100} height={50} className="object-contain w-20 h-10 sm:w-[100px] sm:h-[50px]" />
+            <Image src="/logo.png" alt="Double-O Car" width={100} height={50} className="theme-dark-only object-contain w-20 h-10 sm:w-[100px] sm:h-[50px]" />
+            <Image src="/logo-light.png" alt="Double-O Car" width={100} height={50} className="theme-light-only object-contain w-20 h-10 sm:w-[100px] sm:h-[50px]" />
           </Link>
         </div>
-        <nav className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8 font-montserrat font-light font-weight-300 text-[#FFFFFF] text-xs sm:text-sm">
+        <nav className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8 font-montserrat font-light font-weight-300 text-white/60 text-xs sm:text-sm">
           <Link href={`/${locale}/vehicules`} className="hover:text-white transition-colors">
             {t.vehicles}
           </Link>
@@ -139,8 +141,8 @@ function FooterContent({
             {t.cookies}
           </Link>
         </nav>
-        <div className="text-center text-[#D9D9D980] text-xs sm:text-sm mt-6 sm:mt-8">
-          {t.developedBy} <span className="text-[#003CF0]">{t.studio}</span> ©
+        <div className="text-center text-white/50 text-xs sm:text-sm mt-6 sm:mt-8">
+          {t.developedBy} <span className="text-[#7d9bff]">{t.studio}</span> ©
         </div>
       </div>
     </footer>

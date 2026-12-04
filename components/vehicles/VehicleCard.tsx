@@ -1,6 +1,9 @@
 "use client"
 
 import Image from "next/image"
+import { useState } from "react"
+import { ArrowRight } from "lucide-react"
+import VehicleImageFrame from "./VehicleImageFrame"
 import { Car } from "@/types"
 import { useTranslations } from "next-intl"
 import { translateTransmission } from "@/lib/utils/transmissionTranslations"
@@ -10,63 +13,60 @@ interface VehicleCardProps {
   onClick: () => void
 }
 
+/** Carte véhicule compacte pour la grille : photo, modèle, caractéristiques, prix. */
 export default function VehicleCard({ car, onClick }: VehicleCardProps) {
   const t = useTranslations("vehicle")
   const tFilters = useTranslations("vehicleFilters")
-  
+  const [logoOk, setLogoOk] = useState(true)
+  const specs = [String(car.year), translateTransmission(car.transmission, tFilters), car.fuel].filter(Boolean)
+
   return (
     <div
-      className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-lg cursor-pointer hover:shadow-xl transition-shadow"
+      role="link"
+      tabIndex={0}
       onClick={onClick}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onClick())}
+      className="glass glass-hover group flex cursor-pointer flex-col overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#4d7bff]"
     >
-      <div className="flex flex-col sm:flex-row justify-between items-start mb-4 sm:mb-6">
-        <div className="flex sm:flex-col gap-4 sm:gap-8 md:gap-16 items-center sm:items-start mb-4 sm:mb-0">
-          <Image
-            src={car.logo}
-            alt={car.brand}
-            width={50}
-            height={50}
-            className={`w-10 h-10 sm:w-12 sm:h-12 ${car.brand === "Dacia" ? "brightness-0" : ""}`}
-          />
-          <h3 className="font-montserrat font-normal text-black text-base sm:text-lg md:text-xl">
-            {car.brand} <span className="font-semibold">{car.model}</span>
+      <div className="relative bg-linear-to-b from-[#003CF0]/10 to-transparent px-4 pt-4">
+        <VehicleImageFrame
+          src={car.image}
+          alt={`${car.brand} ${car.model}`}
+          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 300px"
+          className="transition-transform duration-500 group-hover:scale-[1.04]"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col p-4 pt-3">
+        <div className="flex items-center gap-2">
+          {logoOk && car.logo && (
+            <Image
+              src={car.logo}
+              alt=""
+              width={24}
+              height={24}
+              onError={() => setLogoOk(false)}
+              className={`h-6 w-6 shrink-0 object-contain ${car.brand === "Dacia" ? "brightness-0 invert" : ""}`}
+            />
+          )}
+          <h3 className="truncate font-montserrat text-base text-white/80">
+            {car.brand} <span className="font-semibold text-white">{car.model}</span>
           </h3>
         </div>
-        <div className="flex items-start w-full sm:w-auto justify-center">
-          <div className="w-full sm:w-80 h-48 sm:h-60 flex items-center justify-center">
-            <Image 
-              src={car.image} 
-              alt={`${car.brand} ${car.model}`} 
-              width={320} 
-              height={240} 
-              className="object-contain w-full h-full" 
-            />
-          </div>
-        </div>
-      </div>
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="flex gap-2 sm:gap-3 text-xs sm:text-sm flex-wrap">
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-[#D9D9D980] rounded-[20px] px-3 sm:px-4 py-1.5 sm:py-2">
-            <Image src="/calendar2.png" alt="Calendar" width={20} height={20} className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="text-[#000000] font-montserrat">{car.year}</span>
-          </div>
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-[#D9D9D980] rounded-[20px] px-3 sm:px-4 py-1.5 sm:py-2">
-            <Image src="/pod.png" alt="Transmission" width={20} height={20} className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="text-[#000000] font-montserrat">{translateTransmission(car.transmission, tFilters)}</span>
-          </div>
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-[#D9D9D980] rounded-[20px] px-3 sm:px-4 py-1.5 sm:py-2">
-            <Image src="/essence.png" alt="Fuel" width={20} height={20} className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="text-[#000000] font-montserrat">{car.fuel}</span>
-          </div>
-        </div>
-        <div className="flex flex-col items-end bg-[#003CF0] px-4 sm:px-6 py-2 sm:py-2.5 rounded-[20px] shadow-sm">
-          <span className="font-montserrat text-base font-semibold leading-none text-white sm:text-lg">
-            {car.pricePerDay}€
+
+        <p className="mt-1 truncate font-montserrat text-xs text-white/50">{specs.join(" · ")}</p>
+
+        <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/10 pt-3">
+          <p className="font-montserrat leading-none">
+            <span className="text-xl font-bold text-white">{car.pricePerDay}€</span>
+            <span className="ml-1 text-xs text-white/50">{t("perDay")}</span>
+          </p>
+          <span className="btn-glow inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-montserrat text-xs font-semibold">
+            {t("view")}
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
-          <span className="mt-0.5 font-montserrat text-xs leading-tight text-white/90 sm:text-sm">{t("perDay")}</span>
         </div>
       </div>
     </div>
   )
 }
-

@@ -27,32 +27,32 @@ export default function LocationModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 p-6 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md">
+      <div className="glass-solid rounded-2xl shadow-[0_30px_80px_-20px_rgba(0,60,240,0.55)] text-white w-full max-w-md mx-4 p-6 relative">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+          className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
-        <h2 className="text-xl font-montserrat font-bold text-black mb-6">{t("selectLocations")}</h2>
+        <h2 className="text-xl font-montserrat font-bold text-white mb-6">{t("selectLocations")}</h2>
 
         {/* Pickup Location */}
         <div className="mb-6">
-          <label className="block text-sm text-gray-600 mb-2 font-montserrat font-semibold">
+          <label className="block text-sm text-white/60 mb-2 font-montserrat font-semibold">
             {t("pickupLocationPlaceholder")}
           </label>
-          <div className="flex items-center gap-3 border border-gray-200 rounded-lg p-3 focus-within:border-[#003CF0] transition-colors">
-            <Image src="/position.png" alt="Location" width={20} height={20} />
+          <div className="flex items-center gap-3 border border-[rgb(150_175_255/0.16)] bg-black/40 rounded-lg p-3 focus-within:border-[#4d7bff] transition-colors">
+            <Image className="brightness-0 invert opacity-80" src="/position.png" alt="Location" width={20} height={20} />
             <input
               type="text"
               value={pickupLocation}
               onChange={(e) => onPickupChange(e.target.value)}
-              className="flex-1 outline-none text-black font-montserrat"
+              className="flex-1 bg-transparent outline-none text-white font-montserrat [color-scheme:dark] placeholder:text-white/35"
               placeholder={t("enterPickupLocation")}
             />
           </div>
@@ -60,22 +60,22 @@ export default function LocationModal({
 
         {/* Return Location */}
         <div className="mb-6">
-          <label className="block text-sm text-gray-600 mb-2 font-montserrat font-semibold">
+          <label className="block text-sm text-white/60 mb-2 font-montserrat font-semibold">
             {t("returnLocationPlaceholder")}
           </label>
-          <div className="flex items-center gap-3 border border-gray-200 rounded-lg p-3 focus-within:border-[#003CF0] transition-colors">
-            <Image src="/position.png" alt="Location" width={20} height={20} />
+          <div className="flex items-center gap-3 border border-[rgb(150_175_255/0.16)] bg-black/40 rounded-lg p-3 focus-within:border-[#4d7bff] transition-colors">
+            <Image className="brightness-0 invert opacity-80" src="/position.png" alt="Location" width={20} height={20} />
             <input
               type="text"
               value={returnLocation}
               onChange={(e) => onReturnChange(e.target.value)}
-              className="flex-1 outline-none text-black font-montserrat"
+              className="flex-1 bg-transparent outline-none text-white font-montserrat [color-scheme:dark] placeholder:text-white/35"
               placeholder={t("enterReturnLocation")}
             />
           </div>
           <button
             onClick={() => onReturnChange(pickupLocation)}
-            className="mt-2 text-sm text-[#003CF0] hover:text-[#0034D0] font-montserrat font-medium transition-colors"
+            className="mt-2 text-sm text-[#7d9bff] hover:text-white font-montserrat font-medium transition-colors"
           >
             {t("useSameLocation")}
           </button>
@@ -87,7 +87,7 @@ export default function LocationModal({
             onConfirm();
             onClose();
           }}
-          className="w-full bg-[#003CF0] hover:bg-[#0034D0] text-white py-3 rounded-lg transition-colors font-montserrat font-semibold"
+          className="btn-glow w-full py-3 rounded-lg transition-colors font-montserrat font-semibold"
         >
           {t("confirm")}
         </button>

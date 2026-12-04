@@ -31,13 +31,46 @@ export function VehicleDetailSidebar({
   })
 
   return (
-    <aside className="w-full lg:w-96 xl:w-[420px] shrink-0 space-y-6">
-      <div>
-        <SearchForm redirectTo={`/vehicules/${slug}`} />
+    <aside className="w-full space-y-5 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1">
+      {/* Carte de réservation */}
+      <div className="glass rounded-2xl p-4 sm:p-5">
+        <div className="mb-4 flex items-baseline gap-1.5">
+          <span className="font-montserrat text-3xl font-bold text-white">{Number(vehicle.pricePerDay)}€</span>
+          <span className="font-montserrat text-sm text-white/60">{t("perDay")}</span>
+        </div>
+
+        <SearchForm bare redirectTo={`/vehicules/${slug}`} />
+
+        {(startDate && endDate) || price ? (
+          <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
+            {startDate && endDate && (
+              <AvailabilityStatus checkingAvailability={checkingAvailability} isAvailable={isAvailable} />
+            )}
+            {price && (
+              <div className="flex items-center justify-between">
+                <span className="font-montserrat text-sm text-white/70">{t("totalPrice")}</span>
+                <span className="font-montserrat text-2xl font-bold text-white">{price.totalPrice}€</span>
+              </div>
+            )}
+            {vehicle && startDate && endDate && isAvailable && (
+              <CheckoutButton
+                vehicleId={vehicle.id}
+                startDate={startDate}
+                endDate={endDate}
+                pickupLocation={pickupLocation}
+                returnLocation={returnLocation}
+              />
+            )}
+          </div>
+        ) : (
+          <p className="mt-4 rounded-xl bg-yellow-500/10 px-3 py-2.5 text-center font-montserrat text-sm text-yellow-300 ring-1 ring-inset ring-yellow-500/30">
+            {t("selectDatesMessage")}
+          </p>
+        )}
       </div>
 
-      <div className="bg-black/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6">
-        <h2 className="text-white font-montserrat text-lg sm:text-xl mb-4">{t("availabilities")}</h2>
+      <div className="glass rounded-2xl p-4 sm:p-5">
+        <h2 className="mb-3 font-montserrat text-base font-semibold text-white sm:text-lg">{t("availabilities")}</h2>
         <VehicleCalendar
           vehicle={vehicle}
           compact={true}
@@ -46,39 +79,6 @@ export function VehicleDetailSidebar({
           showPeriodsList={false}
         />
       </div>
-
-      {startDate && endDate && (
-        <AvailabilityStatus
-          checkingAvailability={checkingAvailability}
-          isAvailable={isAvailable}
-        />
-      )}
-
-      {price && (
-        <div className="flex justify-between items-center bg-black/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6">
-          <h2 className="text-white font-montserrat text-lg sm:text-xl">{t("totalPrice")}</h2>
-          <p className="text-white font-montserrat font-bold text-xl">{price.totalPrice}€</p>
-        </div>
-      )}
-
-      {vehicle && startDate && endDate && isAvailable && (
-        <CheckoutButton
-          vehicleId={vehicle.id}
-          startDate={startDate}
-          endDate={endDate}
-          pickupLocation={pickupLocation}
-          returnLocation={returnLocation}
-        />
-      )}
-
-      {(!startDate || !endDate) && (
-        <div className="bg-yellow-500/20 border border-yellow-500/50 rounded-xl p-4">
-          <p className="text-yellow-300 text-sm font-montserrat text-center">
-            {t("selectDatesMessage")}
-          </p>
-        </div>
-      )}
     </aside>
   )
 }
-

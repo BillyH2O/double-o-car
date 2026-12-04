@@ -1,7 +1,6 @@
 "use client"
 
 import { Button } from "@/components/ui/button/button"
-import { Badge } from "@/components/ui/button/badge"
 import { cn } from "@/lib/utils"
 
 interface CTAProps {
@@ -29,25 +28,21 @@ export function CTASection({
 }: CTAProps) {
   return (
     <section className={cn("overflow-hidden pt-0 md:pt-0", className)}>
-      <div className="relative mx-auto flex max-w-container flex-col items-center gap-6 px-8 py-12 text-center sm:gap-8 md:py-24">
+      <div className="glass relative mx-auto flex max-w-container flex-col items-center gap-6 overflow-hidden rounded-3xl px-8 py-12 text-center sm:gap-8 md:py-20">
+        <div className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[70%] -translate-x-1/2 rounded-full bg-[#003CF0]/45 blur-[100px]" />
         {/* Badge */}
         {badge && (
-          <Badge
-            variant="outline"
-            className="opacity-0 animate-fade-in-up delay-100"
-          >
-            <span className="text-muted-foreground">{badge.text}</span>
-          </Badge>
+          <span className="eyebrow relative opacity-0 animate-fade-in-up delay-100">{badge.text}</span>
         )}
 
         {/* Title */}
-        <h2 className="text-white text-3xl font-semibold sm:text-5xl opacity-0 animate-fade-in-up delay-200">
+        <h2 className="text-glow-blue relative text-3xl font-bold tracking-tight sm:text-5xl opacity-0 animate-fade-in-up delay-200">
           {title}
         </h2>
 
         {/* Description */}
         {description && (
-          <p className="text-muted-foreground opacity-0 animate-fade-in-up delay-300">
+          <p className="relative max-w-xl text-white/65 opacity-0 animate-fade-in-up delay-300">
             {description}
           </p>
         )}
@@ -56,7 +51,7 @@ export function CTASection({
         <Button
           variant={action.variant as "default" | "outline" | "secondary" | "ghost" | "link" | null | undefined}
           size="lg"
-          className="opacity-0 animate-fade-in-up delay-500"
+          className="btn-glow relative rounded-xl border-0 px-8 opacity-0 animate-fade-in-up delay-500"
           asChild
         >
           <a href={action.href}>{action.text}</a>

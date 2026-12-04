@@ -1,46 +1,37 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 
 interface AdminHeaderProps {
   title: string
+  description?: React.ReactNode
+  /** Lien « Retour » affiché au-dessus du titre (omis pour les pages de premier niveau). */
   backUrl?: string
+  backLabel?: string
   rightAction?: React.ReactNode
 }
 
-export function AdminHeader({ title, backUrl, rightAction }: AdminHeaderProps) {
+/** En-tête de page du panel admin (titre, description, actions). */
+export function AdminHeader({ title, description, backUrl, backLabel = "Retour", rightAction }: AdminHeaderProps) {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-sm border-b border-white/10">
-      <div className="container mx-auto flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
-        {/* Logo */}
-        <div className="flex min-w-0 items-center gap-4">
-        <Link href="/admin" className="flex items-center">
-          <Image 
-            src="/logo.png" 
-            alt="Double-O Car" 
-            width={100} 
-            height={50} 
-            className="object-contain h-8 sm:h-10 w-auto"
-          />
+    <div className="mb-6">
+      {backUrl && (
+        <Link
+          href={backUrl}
+          className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-muted-ink transition-colors hover:text-ink"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {backLabel}
         </Link>
-        
-        {/* Titre au centre */}
-          <h1 className="truncate text-white text-sm sm:text-xl font-montserrat font-bold">{title}</h1>
+      )}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="truncate text-2xl font-semibold tracking-tight text-ink">{title}</h1>
+          {description && <p className="mt-1 text-sm text-muted-ink">{description}</p>}
         </div>
-        {/* Bouton retour au site */}
-        <div className="flex items-center gap-4">
-          {rightAction && <div>{rightAction}</div>}
-          <Link
-            href={backUrl || "/"}
-            className="bg-red-900 hover:bg-red-800 text-white px-4 py-2 rounded-lg font-montserrat font-semibold text-sm transition-colors"
-          >
-            <span className="sm:hidden">Retour</span>
-            <span className="hidden sm:inline">Retour au site</span>
-          </Link>
-        </div>
+        {rightAction && <div className="flex shrink-0 items-center gap-2">{rightAction}</div>}
       </div>
-    </header>
+    </div>
   )
 }
-

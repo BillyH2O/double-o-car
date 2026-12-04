@@ -38,7 +38,7 @@ export default function PourquoiNous() {
     <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 relative">
       <div className="container px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14 mx-auto max-w-7xl">
         <div className="flex flex-col items-center mb-8 md:mb-12">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-montserrat font-bold text-white mb-4">
+          <h2 className="text-glow-blue text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-montserrat font-bold tracking-tight mb-4 text-center">
             {t("title")}
           </h2>
         </div>
@@ -47,10 +47,10 @@ export default function PourquoiNous() {
           {stats.map((stat, index) => (
             <div
               key={index}
-              className="flex flex-col items-center text-center p-6 md:p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300"
+              className="glass glass-hover group flex flex-col items-center text-center p-6 md:p-8 rounded-2xl hover:-translate-y-1"
             >
               {/* Icône avec fond bleu */}
-              <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#003CF0] flex items-center justify-center mb-4 md:mb-6 text-white">
+              <div className="keep-white w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] flex items-center justify-center mb-4 md:mb-6 text-white shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 transition-transform group-hover:scale-105">
                 {stat.icon}
               </div>
               
@@ -60,7 +60,7 @@ export default function PourquoiNous() {
               </div>
               
               {/* Label */}
-              <div className="text-base sm:text-lg md:text-xl font-montserrat font-medium text-white/90">
+              <div className="text-base sm:text-lg md:text-xl font-montserrat font-medium text-white/65">
                 {stat.label}
               </div>
             </div>

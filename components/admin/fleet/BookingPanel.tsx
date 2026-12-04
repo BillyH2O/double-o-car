@@ -60,7 +60,7 @@ export function BookingPanel({ booking: b, vehicle, now, mutate, onClose, onSele
       subtitle={
         <span className="flex flex-wrap items-center gap-2">
           <StatusChip tone={tone} />
-          {b.contractNumber && <span className="font-mono text-xs text-white/50">{b.contractNumber}</span>}
+          {b.contractNumber && <span className="font-mono text-xs text-ink/50">{b.contractNumber}</span>}
         </span>
       }
       footer={
@@ -154,10 +154,10 @@ export function BookingPanel({ booking: b, vehicle, now, mutate, onClose, onSele
       <Section title="Client">
         <Row label="Nom">{b.customer.name || '—'}</Row>
         <Row label="Téléphone">
-          {b.customer.phone ? <a className="underline decoration-white/30 underline-offset-2" href={`tel:${b.customer.phone}`}>{b.customer.phone}</a> : '—'}
+          {b.customer.phone ? <a className="underline decoration-ink/30 underline-offset-2" href={`tel:${b.customer.phone}`}>{b.customer.phone}</a> : '—'}
         </Row>
         <Row label="E-mail">
-          {b.customer.email ? <a className="break-all underline decoration-white/30 underline-offset-2" href={`mailto:${b.customer.email}`}>{b.customer.email}</a> : '—'}
+          {b.customer.email ? <a className="break-all underline decoration-ink/30 underline-offset-2" href={`mailto:${b.customer.email}`}>{b.customer.email}</a> : '—'}
         </Row>
         {phoneDigits && (
           <a
@@ -173,16 +173,16 @@ export function BookingPanel({ booking: b, vehicle, now, mutate, onClose, onSele
 
       <Section title="Location">
         <Row label="Véhicule">
-          <button type="button" className="underline decoration-white/30 underline-offset-2" onClick={() => onSelect({ kind: 'vehicle', id: b.vehicleId })}>
+          <button type="button" className="underline decoration-ink/30 underline-offset-2" onClick={() => onSelect({ kind: 'vehicle', id: b.vehicleId })}>
             {b.vehicleLabel}
           </button>
-          {b.licensePlate && <span className="ml-1 font-mono text-white/60">· {b.licensePlate}</span>}
+          {b.licensePlate && <span className="ml-1 font-mono text-ink/60">· {b.licensePlate}</span>}
         </Row>
         <Row label="Départ prévu">{fmtDateTime(b.startDate)}</Row>
         <Row label="Retour prévu">{fmtDateTime(b.endDate)}</Row>
         <Row label="Durée">{days} jour{days > 1 ? 's' : ''}</Row>
-        <Row label="Départ effectif">{b.actualPickupAt ? fmtDateTime(b.actualPickupAt) : <span className="text-white/40">pas encore</span>}</Row>
-        <Row label="Retour effectif">{b.actualReturnAt ? fmtDateTime(b.actualReturnAt) : <span className="text-white/40">pas encore</span>}</Row>
+        <Row label="Départ effectif">{b.actualPickupAt ? fmtDateTime(b.actualPickupAt) : <span className="text-ink/40">pas encore</span>}</Row>
+        <Row label="Retour effectif">{b.actualReturnAt ? fmtDateTime(b.actualReturnAt) : <span className="text-ink/40">pas encore</span>}</Row>
         {(b.pickupLocation || b.dropoffLocation) && (
           <>
             <Row label="Lieu de départ">{b.pickupLocation || '—'}</Row>
@@ -200,7 +200,7 @@ export function BookingPanel({ booking: b, vehicle, now, mutate, onClose, onSele
         <Row label="Statut">
           <span className={pay.tone === 'paid' ? 'text-emerald-300' : pay.tone === 'partial' ? 'text-yellow-200' : 'text-orange-300'}>{pay.label}</span>
         </Row>
-        <div className="my-2 border-t border-white/10" />
+        <div className="my-2 border-t border-tint/10" />
         <Row label="Caution">{b.depositAmount !== null ? money(b.depositAmount) : '—'}</Row>
         <Row label="Statut de la caution">{DEPOSIT_LABELS[b.depositStatus as DepositStatusValue] ?? b.depositStatus}</Row>
       </Section>
@@ -214,7 +214,7 @@ export function BookingPanel({ booking: b, vehicle, now, mutate, onClose, onSele
         {b.mileageIn != null && b.mileageOut != null && (
           <Row label="Distance parcourue">{(b.mileageIn - b.mileageOut).toLocaleString('fr-FR')} km</Row>
         )}
-        {b.notes && <p className="mt-2 whitespace-pre-wrap rounded-xl bg-white/5 p-2.5 text-sm text-white/80">{b.notes}</p>}
+        {b.notes && <p className="mt-2 whitespace-pre-wrap rounded-xl bg-tint/5 p-2.5 text-sm text-ink/80">{b.notes}</p>}
       </Section>
     </Drawer>
   )
@@ -283,7 +283,7 @@ function ExtendForm({ booking, pricePerDay, busy, onCancel, onSubmit }: {
       }}
     >
       <h4 className="font-semibold">Prolonger la location</h4>
-      <p className="text-xs text-white/60">Retour actuellement prévu {fmtDateTime(booking.endDate)}. La prolongation est refusée si le véhicule est déjà réservé ensuite.</p>
+      <p className="text-xs text-ink/60">Retour actuellement prévu {fmtDateTime(booking.endDate)}. La prolongation est refusée si le véhicule est déjà réservé ensuite.</p>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Nouveau retour">
           <input type="datetime-local" className={inputCls} value={end} min={toLocalInput(booking.endDate)} onChange={(e) => setEnd(e.target.value)} required />

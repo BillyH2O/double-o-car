@@ -185,13 +185,13 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
     <div
       ref={scroller}
       onScroll={onScroll}
-      className="relative max-h-[calc(100dvh-14rem)] min-h-[320px] overflow-auto overscroll-contain rounded-2xl bg-[#020b2d]/80 ring-1 ring-white/10 [scrollbar-color:rgba(255,255,255,0.2)_transparent]"
+      className="relative max-h-[calc(100dvh-18rem)] min-h-[320px] overflow-auto overscroll-contain rounded-2xl bg-solid/60 ring-1 ring-tint/10 [scrollbar-color:rgba(255,255,255,0.2)_transparent]"
     >
       <div className="relative" style={{ width: left + trackW }}>
         {/* En-tête : reste visible en défilant vers le bas */}
-        <div className="sticky top-0 z-30 flex border-b border-white/10 bg-[#071341]/95 backdrop-blur">
+        <div className="sticky top-0 z-30 flex border-b border-tint/10 bg-solid/95 backdrop-blur">
           <div
-            className="sticky left-0 z-40 flex shrink-0 items-end border-r border-white/10 bg-[#071341] px-3 pb-2 text-[11px] font-medium uppercase tracking-wide text-white/50"
+            className="sticky left-0 z-40 flex shrink-0 items-end border-r border-tint/10 bg-solid px-3 pb-2 text-[11px] font-medium uppercase tracking-wide text-ink/50"
             style={{ width: left }}
           >
             {vehicles.length} véhicule{vehicles.length > 1 ? 's' : ''}
@@ -204,14 +204,14 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
               return (
                 <div
                   key={c.getTime()}
-                  className={`relative flex shrink-0 flex-col items-center justify-end pb-1.5 border-r border-white/[0.06] ${weekend ? 'bg-white/[0.03]' : ''}`}
+                  className={`relative flex shrink-0 flex-col items-center justify-end pb-1.5 border-r border-tint/[0.06] ${weekend ? 'bg-tint/[0.03]' : ''}`}
                   style={{ width: colW }}
                 >
                   {view === 'day' ? (
-                    <span className="text-xs tabular-nums text-white/60">{String(c.getHours()).padStart(2, '0')}h</span>
+                    <span className="text-xs tabular-nums text-ink/60">{String(c.getHours()).padStart(2, '0')}h</span>
                   ) : (
                     <>
-                      <span className={`text-[10px] uppercase ${weekend ? 'text-white/35' : 'text-white/45'}`}>
+                      <span className={`text-[10px] uppercase ${weekend ? 'text-ink/35' : 'text-ink/45'}`}>
                         {c.toLocaleDateString('fr-FR', { weekday: colW >= 90 ? 'short' : 'narrow' })}
                         {firstOfMonth && view === 'week' ? ` · ${c.toLocaleDateString('fr-FR', { month: 'short' })}` : ''}
                       </span>
@@ -245,7 +245,7 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
             return (
               <div
                 key={c.getTime()}
-                className={`h-full shrink-0 border-r border-white/[0.05] ${isToday ? 'bg-[#003CF0]/[0.12]' : weekend ? 'bg-white/[0.025]' : ''}`}
+                className={`h-full shrink-0 border-r border-tint/[0.05] ${isToday ? 'bg-[#003CF0]/[0.12]' : weekend ? 'bg-tint/[0.025]' : ''}`}
                 style={{ width: colW }}
               />
             )
@@ -262,24 +262,24 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
         {rows.map(({ vehicle: v, items, lanes }) => {
           const tone = v.state.tone
           return (
-            <div key={v.id} className="relative flex border-b border-white/[0.07]">
+            <div key={v.id} className="relative flex border-b border-tint/[0.07]">
               <button
                 type="button"
                 onClick={() => onSelect({ kind: 'vehicle', id: v.id })}
-                className={`sticky left-0 z-20 flex shrink-0 items-center gap-2.5 border-r border-white/10 px-3 text-left transition-colors hover:bg-[#0c1d5e] ${
-                  isSelected('vehicle', v.id) ? 'bg-[#0c1d5e]' : 'bg-[#06123d]'
+                className={`sticky left-0 z-20 flex shrink-0 items-center gap-2.5 border-r border-tint/10 px-3 text-left transition-colors hover:bg-solid-raised ${
+                  isSelected('vehicle', v.id) ? 'bg-solid-raised' : 'bg-solid'
                 }`}
                 style={{ width: left, minHeight: lanes * LANE_H }}
                 title={TONE_LABELS[tone]}
               >
-                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ring-2 ring-[#06123d] ${TONE_STYLES[tone].dot}`} />
+                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ring-2 ring-solid ${TONE_STYLES[tone].dot}`} />
                 <span className="min-w-0">
-                  <span className="block truncate font-mono text-[13px] font-semibold tracking-wide text-white">
-                    {v.licensePlate || <span className="font-sans font-normal italic text-white/40">Sans immat.</span>}
+                  <span className="block truncate font-mono text-[13px] font-semibold tracking-wide text-ink">
+                    {v.licensePlate || <span className="font-sans font-normal italic text-ink/40">Sans immat.</span>}
                   </span>
-                  <span className="block truncate text-xs text-white/55">
+                  <span className="block truncate text-xs text-ink/55">
                     {v.brand} {v.model}
-                    {v.category && left > 200 ? <span className="text-white/35"> · {v.category}</span> : null}
+                    {v.category && left > 200 ? <span className="text-ink/35"> · {v.category}</span> : null}
                   </span>
                 </span>
               </button>
@@ -310,10 +310,10 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
                         onSelect({ kind: it.kind, id: it.id })
                       }}
                       title={it.tooltip}
-                      className={`absolute z-10 flex items-center overflow-hidden px-2 text-left text-[12px] leading-tight transition-[transform,box-shadow,opacity] hover:z-20 hover:-translate-y-px hover:shadow-lg focus-visible:outline-2 focus-visible:outline-white ${
+                      className={`absolute z-10 flex items-center overflow-hidden px-2 text-left text-[12px] leading-tight transition-[transform,box-shadow,opacity] hover:z-20 hover:-translate-y-px hover:shadow-lg focus-visible:outline-2 focus-visible:outline-ink ${
                         TONE_STYLES[it.tone].block
                       } ${cutLeft ? 'rounded-l-sm' : 'rounded-l-lg'} ${cutRight ? 'rounded-r-sm' : 'rounded-r-lg'} ${
-                        active ? 'z-20 outline-2 outline-offset-1 outline-white' : ''
+                        active ? 'z-20 outline-2 outline-offset-1 outline-ink' : ''
                       } ${it.dimmed ? 'opacity-25' : ''}`}
                       style={{ left: l + 1, width: w - 2, top: it.lane * LANE_H + 5, height: LANE_H - 10 }}
                     >
@@ -349,7 +349,7 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
         })}
 
         {rows.length === 0 && (
-          <div className="sticky left-0 px-6 py-16 text-center text-sm text-white/50" style={{ width: Math.min(width || 600, left + trackW) }}>
+          <div className="sticky left-0 px-6 py-16 text-center text-sm text-ink/50" style={{ width: Math.min(width || 600, left + trackW) }}>
             Aucun véhicule ne correspond aux filtres.
           </div>
         )}

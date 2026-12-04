@@ -22,7 +22,7 @@ function CheckoutCancelContent() {
   }, [sessionId])
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex items-center justify-center p-6">
+    <div className="min-h-screen site-bg flex items-center justify-center p-6">
       <div className="max-w-xl w-full text-center space-y-4">
         <div className="mb-6">
           <svg className="w-16 h-16 mx-auto text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,7 +34,7 @@ function CheckoutCancelContent() {
         <div className="pt-4">
           <button
             onClick={() => router.push('/vehicules')}
-            className="inline-block rounded-full bg-[#003CF0] px-6 py-3 text-white hover:bg-[#0031c0] transition-colors font-montserrat font-semibold"
+            className="inline-block btn-glow rounded-full px-6 py-3 transition-colors font-montserrat font-semibold"
           >
             Retour aux véhicules
           </button>
@@ -48,7 +48,7 @@ function CheckoutCancelContent() {
 export default function CheckoutCancelPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex items-center justify-center p-6">
+      <div className="min-h-screen site-bg flex items-center justify-center p-6">
         <div className="text-white font-montserrat">Chargement...</div>
       </div>
     }>

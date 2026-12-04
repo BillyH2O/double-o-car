@@ -1,10 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button/button"
+import { Lock } from "lucide-react"
 import { useAdminAuth } from "@/hooks/useAdminAuth"
-import Footer from "@/components/layout/footer"
 
 export default function AdminLoginPage() {
   const [password, setPassword] = useState("")
@@ -23,53 +23,51 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex flex-col">
-      <div className="flex-1 flex items-center justify-center px-4 sm:px-6">
-        <div className="w-full max-w-md">
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-            <h1 className="text-3xl font-bold font-montserrat text-white mb-2 text-center">
-              Accès Admin
-            </h1>
-            <p className="text-gray-300 font-montserrat mb-6 text-center">
-              Veuillez entrer le mot de passe pour accéder au panneau d&apos;administration
-            </p>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label htmlFor="password" className="block text-white font-montserrat mb-2">
-                  Mot de passe
-                </label>
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 font-montserrat"
-                  placeholder="Entrez le mot de passe"
-                  required
-                  autoFocus
-                />
-              </div>
-
-              {error && (
-                <div className="bg-red-500/20 border border-red-500 rounded-lg p-3">
-                  <p className="text-red-200 font-montserrat text-sm">{error}</p>
-                </div>
-              )}
-
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[#003CF0] hover:bg-[#0031c0] text-white py-3 rounded-lg font-montserrat font-semibold disabled:opacity-50"
-              >
-                {loading ? "Connexion..." : "Se connecter"}
-              </Button>
-            </form>
-          </div>
+    <div className="flex min-h-dvh items-center justify-center px-4 py-12">
+      <div className="w-full max-w-sm">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <span className="mb-5 flex h-14 w-20 items-center justify-center rounded-2xl bg-[#0a1640] ring-1 ring-white/10">
+            <Image src="/logo.png" alt="Double-O Car" width={64} height={34} className="h-9 w-auto object-contain" />
+          </span>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink">Connexion à l&apos;administration</h1>
+          <p className="mt-1.5 text-sm text-muted-ink">Entrez le mot de passe pour accéder au panel.</p>
         </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+          <div>
+            <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-ink">
+              Mot de passe
+            </label>
+            <div className="relative">
+              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-ink" />
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-lg border border-line bg-app py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-muted-ink/70 focus:border-accent-admin focus:outline-none focus:ring-2 focus:ring-accent-admin/30"
+                placeholder="••••••••"
+                required
+                autoFocus
+              />
+            </div>
+          </div>
+
+          {error && (
+            <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2.5">
+              <p className="text-sm text-red-300">{error}</p>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-lg bg-[#003CF0] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f55ff] disabled:opacity-50"
+          >
+            {loading ? "Connexion…" : "Se connecter"}
+          </button>
+        </form>
       </div>
-      <Footer />
     </div>
   )
 }
-

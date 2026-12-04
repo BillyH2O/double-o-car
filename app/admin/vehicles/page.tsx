@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation"
 import { useAdminVehicles } from "@/hooks/useAdminVehicles"
 import { useDeleteVehicle } from "@/hooks/useDeleteVehicle"
 import Loader from "@/components/ui/Loader"
-import Footer from "@/components/layout/footer"
 import { AdminHeader } from "@/components/admin/shared/AdminHeader"
 import { VehiclesTable } from "@/components/admin/vehicles/VehiclesTable"
 
@@ -46,50 +45,41 @@ export default function AdminVehiclesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex flex-col">
+    <div className="mx-auto max-w-6xl">
       <AdminHeader
-        title="Gestion des véhicules"
-        backUrl="/admin"
+        title="Véhicules"
+        description="Ajoutez, modifiez ou dupliquez les véhicules de la flotte."
+        rightAction={
+          <button
+            onClick={() => router.push('/admin/vehicles/new')}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#003CF0] px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1f55ff]"
+          >
+            + Ajouter un véhicule
+          </button>
+        }
       />
 
-      <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6">
-        <div className="container mx-auto max-w-6xl">
-          {loading && (
-            <div className="text-center py-12">
-              <Loader />
-            </div>
-          )}
-
-          {error && (
-            <div className="bg-red-500/20 border border-red-500 rounded-lg p-4 mb-6">
-              <p className="text-red-200 font-montserrat">{error}</p>
-            </div>
-          )}
-
-          {!loading && !error && (
-            <div className="space-y-6">
-              <div className="flex justify-end">
-                <button
-                  onClick={() => router.push('/admin/vehicles/new')}
-                  className="bg-[#003CF0] hover:bg-[#0031c0] text-white px-4 py-2 rounded-lg font-montserrat font-semibold text-sm w-full sm:w-auto"
-                >
-                  + Ajouter
-                </button>
-              </div>
-              <VehiclesTable
-                vehicles={vehicles}
-                onDelete={handleDelete}
-                onDuplicate={handleDuplicate}
-                duplicatingId={duplicatingId}
-                highlightId={highlightId}
-              />
-            </div>
-          )}
+      {loading && (
+        <div className="py-12 text-center">
+          <Loader />
         </div>
-      </section>
+      )}
 
-      <div className="mt-auto"><Footer /></div>
+      {error && (
+        <div className="mb-6 rounded-xl border border-red-500/40 bg-red-500/10 p-4">
+          <p className="text-sm text-red-300">{error}</p>
+        </div>
+      )}
+
+      {!loading && !error && (
+        <VehiclesTable
+          vehicles={vehicles}
+          onDelete={handleDelete}
+          onDuplicate={handleDuplicate}
+          duplicatingId={duplicatingId}
+          highlightId={highlightId}
+        />
+      )}
     </div>
   )
 }
-

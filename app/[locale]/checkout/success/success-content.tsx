@@ -51,7 +51,7 @@ export default function SuccessContent() {
   }, [sessionId])
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black">
+    <div className="min-h-screen site-bg">
       <div className="relative h-screen w-full max-w-7xl mx-auto flex items-center justify-center p-8">
         <div className="max-w-xl w-full text-center space-y-6">
           <div className="mb-6">
@@ -85,7 +85,7 @@ export default function SuccessContent() {
           <div className="pt-4">
             <button
               onClick={() => router.push('/')}
-              className="inline-block rounded-full bg-[#003CF0] px-6 py-3 text-white hover:bg-[#0031c0] transition-colors font-montserrat font-semibold"
+              className="inline-block btn-glow rounded-full px-6 py-3 transition-colors font-montserrat font-semibold"
             >
               Revenir à l&apos;accueil
             </button>

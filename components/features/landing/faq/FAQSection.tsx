@@ -48,14 +48,14 @@ export default function FAQsThree() {
     ]
 
     return (
-        <section className="py-12 sm:py-24 md:py-32">
+        <section className="py-12 sm:py-24 md:py-32 lg:py-12">
             <div className="mx-auto max-w-5xl px-4 md:px-6">
                 <div className="flex flex-col gap-10 md:flex-row md:gap-16">
                     <div className="md:w-1/3">
                         <div className="sticky top-20">
-                            <h2 className="mt-4 text-3xl font-bold dark:text-white">{t('title')}</h2>
-                            <p className="text-muted-foreground dark:text-white mt-4">
-                                {t('description')} <Link href="/contact" className="text-[#003CF0] font-medium hover:underline">{t('link')}</Link>
+                            <h2 className="text-glow-blue mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{t('title')}</h2>
+                            <p className="text-white/60 mt-4">
+                                {t('description')} <Link href="/contact" className="text-[#7d9bff] font-medium hover:underline">{t('link')}</Link>
                             </p>
                         </div>
                     </div>
@@ -68,21 +68,21 @@ export default function FAQsThree() {
                                 <AccordionItem
                                     key={item.id}
                                     value={item.id}
-                                    className="bg-background/20 shadow-xs rounded-lg border px-4 last:border-b">
+                                    className="glass rounded-2xl border px-4 last:border-b data-[state=open]:border-[#4d7bff]/40">
                                     <AccordionTrigger className="cursor-pointer items-center py-5 hover:no-underline dark:text-white">
                                         <div className="flex items-center gap-3">
-                                            <div className="flex size-6">
+                                            <div className="flex size-8 rounded-lg bg-[#003CF0]/20 ring-1 ring-[#4d7bff]/40">
                                                 <DynamicIcon
                                                     name={item.icon}
-                                                    className="m-auto size-4 dark:text-white"
+                                                    className="m-auto size-4 text-[#9db4ff]"
                                                 />
                                             </div>
                                             <span className="text-base dark:text-white">{item.question}</span>
                                         </div>
                                     </AccordionTrigger>
                                     <AccordionContent className="pb-5">
-                                        <div className="px-9">
-                                            <p className="text-base dark:text-white">{item.answer}</p>
+                                        <div className="pl-11 pr-2">
+                                            <p className="text-base leading-relaxed text-white/70">{item.answer}</p>
                                         </div>
                                     </AccordionContent>
                                 </AccordionItem>

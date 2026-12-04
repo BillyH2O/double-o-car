@@ -10,19 +10,21 @@ import PourquoiNous from "@/components/features/landing/why-us/PourquoiNous";
 import HeroSection3 from "@/components/features/hero/HeroSection3";
 import { CTASection } from "@/components/features/landing/cta/cta-with-rectangle";
 import VehicleBrands from '@/components/vehicles/VehicleBrands';
+import FeaturedVehicles from '@/components/features/landing/featured/FeaturedVehicles';
 
 export default function Home() {
   const t = useTranslations();
 
   return (
-    <div className="min-h-screen bg-linear-to-t from-black via-blue-950 to-black">
+    <div className="min-h-screen site-bg">
       <Navbar />
 
       {/* Hero Section */}
-      <div className="flex flex-col items-center justify-center gap-24 xl:gap-96">
+      <div className="flex flex-col items-center justify-center gap-24 lg:gap-10">
         
         <HeroSection3 
-          backgroundImage="/hero1.png" 
+          backgroundImage="/hero1.png"
+          lightBackgroundImage="/hero-light.webp"
           title={t('hero.title')} 
           description={t('hero.description')} 
           darkEffect={true}
@@ -30,8 +32,9 @@ export default function Home() {
         <VehicleBrands />
       </div>
 
-      <div className="dark mt-16 sm:mt-20 md:mt-24 w-full mx-auto flex flex-col gap-16 sm:gap-20 md:gap-24">
-      
+      <div className="dark mt-16 sm:mt-20 md:mt-24 lg:mt-20 w-full mx-auto flex flex-col gap-16 sm:gap-20 md:gap-24 lg:gap-20">
+
+      <FeaturedVehicles />
       <PourquoiNous/>
       <section id="avis">
         <TestimonialsSection 
@@ -41,22 +44,19 @@ export default function Home() {
           testimonials={[
             {
               author: {
-                name: t('testimonials.items.0.name'),
-                avatar: "/avatar.jpg"
+                name: t('testimonials.items.0.name')
               },
               text: t('testimonials.items.0.comment')
             },
             {
               author: {
-                name: t('testimonials.items.1.name'),
-                avatar: "/avatar.jpg"
+                name: t('testimonials.items.1.name')
               },
               text: t('testimonials.items.1.comment')
             },
             {
               author: {
-                name: t('testimonials.items.2.name'),
-                avatar: "/avatar.jpg"
+                name: t('testimonials.items.2.name')
               },
               text: t('testimonials.items.2.comment')
             }

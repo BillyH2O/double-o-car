@@ -25,7 +25,7 @@ export default function SearchCriteria({ pickupLocation, returnLocation, startDa
   }
 
   return (
-    <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6">
+    <div className="glass rounded-2xl p-4 sm:p-6">
       <h2 className="text-white text-lg font-montserrat font-semibold mb-3">{t("searchCriteria")}</h2>
       <div className="space-y-2 text-white/80 font-montserrat text-sm">
         {pickupLocation && (

@@ -1,6 +1,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { VehicleFormData } from "@/lib/services/vehicleService"
+import { fieldCls, labelCls } from "./styles"
 
 interface Brand {
   id: string
@@ -22,8 +23,8 @@ export function BrandSelector({ formData, brands, updateField, createBrand }: Br
   if (!showNewBrandInput) {
     return (
       <div>
-        <label className="block  text-white font-montserrat font-semibold mb-2">Marque *</label>
-        <div className="space-y-2">
+        <label className={labelCls}>Marque *</label>
+        <div className="relative">
           <select
             required
             value={formData.brand}
@@ -35,7 +36,7 @@ export function BrandSelector({ formData, brands, updateField, createBrand }: Br
                 updateField('brand', e.target.value)
               }
             }}
-            className="w-full px-4 py-2 rounded-lg bg-blue-500/50 hover:bg-blue-500/70 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={`${fieldCls} ${brands.find(b => b.name === formData.brand)?.logo ? "pl-10" : ""}`}
           >
             <option value="">Sélectionner une marque</option>
             {brands.map((brand, index) => (
@@ -45,19 +46,14 @@ export function BrandSelector({ formData, brands, updateField, createBrand }: Br
             ))}
             <option value="__NEW__">+ Ajouter une nouvelle marque</option>
           </select>
-          {formData.brand && (
-            <div className="flex items-center gap-2 mt-2">
-              {brands.find(b => b.name === formData.brand)?.logo && (
-                <Image
-                  src={brands.find(b => b.name === formData.brand)?.logo || ''}
-                  width={32}
-                  height={32}
-                  alt={formData.brand}
-                  className="object-contain"
-                />
-              )}
-              <p className="text-white/60 text-sm font-montserrat">Marque sélectionnée : {formData.brand}</p>
-            </div>
+          {brands.find(b => b.name === formData.brand)?.logo && (
+            <Image
+              src={brands.find(b => b.name === formData.brand)?.logo || ''}
+              width={20}
+              height={20}
+              alt=""
+              className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 object-contain"
+            />
           )}
         </div>
       </div>
@@ -66,38 +62,38 @@ export function BrandSelector({ formData, brands, updateField, createBrand }: Br
 
   return (
     <div>
-      <label className="block text-white font-montserrat font-semibold mb-2">Marque *</label>
-      <div className="space-y-3">
+      <label className={labelCls}>Nouvelle marque</label>
+      <div className="space-y-2 rounded-lg border border-line bg-app p-3">
         <div>
-          <label className="block text-white/80 font-montserrat text-sm mb-1">Nom de la marque *</label>
+          <label className={labelCls}>Nom *</label>
           <input
             type="text"
             required
             value={newBrand.name}
             onChange={(e) => setNewBrand({ ...newBrand, name: e.target.value })}
             placeholder="Ex: Tesla, BMW, Mercedes..."
-            className="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={fieldCls}
             autoFocus
           />
         </div>
         <div>
-          <label className="block text-white/80 font-montserrat text-sm mb-1">Logo de la marque (URL) *</label>
+          <label className={labelCls}>Logo (URL) *</label>
           <input
             type="text"
             required
             value={newBrand.logo}
             onChange={(e) => setNewBrand({ ...newBrand, logo: e.target.value })}
             placeholder="https://example.com/logo.svg ou /logo.svg"
-            className="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={fieldCls}
           />
           {newBrand.logo && (
             <div className="mt-2">
               <Image
                 src={newBrand.logo}
                 alt="Preview logo"
-                className="object-contain bg-white/10 rounded p-2"
-                width={64}
-                height={64}
+                className="rounded bg-tint/10 object-contain p-1"
+                width={40}
+                height={40}
               />
             </div>
           )}
@@ -120,7 +116,7 @@ export function BrandSelector({ formData, brands, updateField, createBrand }: Br
                 }
               }
             }}
-            className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-montserrat whitespace-nowrap"
+            className="h-8 whitespace-nowrap rounded-lg bg-[#003CF0] px-3 text-xs font-semibold text-white hover:bg-[#1f55ff]"
           >
             Créer la marque
           </button>
@@ -133,7 +129,7 @@ export function BrandSelector({ formData, brands, updateField, createBrand }: Br
                 updateField('brand', '')
               }
             }}
-            className="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-montserrat"
+            className="h-8 rounded-lg px-3 text-xs font-semibold text-muted-ink ring-1 ring-inset ring-line hover:bg-tint/10 hover:text-ink"
           >
             Annuler
           </button>

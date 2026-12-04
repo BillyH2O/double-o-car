@@ -40,24 +40,24 @@
   "whyUs": {
     "title": "Pourquoi nous choisir",
     "description": "Nous sommes une entreprise de location de voitures de qualité, nous avons une équipe dédiée à vous offrir une expérience de location exceptionnelle.",
-      "items": [
-        {
-          "number": "500+",
+    "items": [
+      {
+        "number": "500+",
         "label": "Clients accompagnés"
-        },
-        {
-          "number": "150+",
+      },
+      {
+        "number": "150+",
         "label": "Voitures disponibles"
-        },   
-        {
-          "number": "4.8/5",
+      },
+      {
+        "number": "4.8/5",
         "label": "Note moyenne"
-        },
-        {
-          "number": "24/7",
+      },
+      {
+        "number": "24/7",
         "label": "Service disponible"
-        }
-      ]
+      }
+    ]
   },
   "testimonials": {
     "title": "Avis des clients",
@@ -110,7 +110,7 @@
     "description2": "Chez Double-O Car, nous mettons un point d&apos;honneur à vous offrir une expérience de location exceptionnelle. Notre équipe dédiée est à votre écoute pour répondre à tous vos besoins et vous accompagner tout au long de votre location. Que vous ayez besoin d&apos;un véhicule pour un week-end ou pour une longue durée, nous avons la solution adaptée à vos attentes."
   },
   "cta": {
-    "badge": "CTA",
+    "badge": "Réservation en ligne",
     "title": "Qu'attendez-vous ?",
     "description": "Réservez votre véhicule en ligne et profitez de nos meilleures offres",
     "button": "Réserver"
@@ -182,7 +182,9 @@
     "searchCriteria": "Critères de recherche",
     "departure": "Départ",
     "return": "Retour",
-    "period": "Période"
+    "period": "Période",
+    "resultsCount": "{count, plural, =0 {Aucun véhicule disponible} one {# véhicule disponible} other {# véhicules disponibles}}",
+    "view": "Voir"
   },
   "vehicleFilters": {
     "title": "Filtres",
@@ -198,7 +200,8 @@
       "ELECTRIC": "Électrique",
       "HYBRID": "Hybride",
       "HYBRID_PLUGIN": "Hybride rechargeable"
-    }
+    },
+    "reset": "Réinitialiser"
   },
   "about": {
     "title": "Qui sommes-nous",
@@ -454,11 +457,16 @@
     "reservedUnavailable": "Réservé / Indisponible"
   },
   "notFound": {
-    "errorCode": "404", 
+    "errorCode": "404",
     "title": "Page non trouvée",
     "description": "Désolé, la page que vous recherchez n'existe pas ou a été déplacée.",
     "backToHome": "Retour à l'accueil",
     "viewVehicles": "Voir nos véhicules"
+  },
+  "featured": {
+    "eyebrow": "Notre flotte",
+    "title": "Nos véhicules du moment",
+    "description": "Des voitures récentes, entretenues et prêtes à partir depuis Marrakech.",
+    "cta": "Voir tous les véhicules"
   }
 }
-

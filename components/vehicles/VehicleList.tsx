@@ -42,7 +42,7 @@ export default function VehicleList({ cars, vehicles, onVehicleClick, loading, e
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
       {cars.map((car, index) => (
         <VehicleCard
           key={car.id}

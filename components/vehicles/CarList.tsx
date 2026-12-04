@@ -14,7 +14,7 @@ export default function CarList() {
 
   // Afficher un message de chargement pendant la redirection
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex items-center justify-center">
+    <div className="min-h-screen site-bg flex items-center justify-center">
       <div className="text-white font-montserrat">Redirection...</div>
     </div>
   );

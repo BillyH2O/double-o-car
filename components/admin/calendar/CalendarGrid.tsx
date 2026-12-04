@@ -19,8 +19,8 @@ export function CalendarGrid({ currentMonth, bookings, availability, compact, lo
 
   return (
     <div className={compact 
-      ? "bg-white/10 backdrop-blur-sm rounded-lg p-2"
-      : "bg-white/10 backdrop-blur-sm rounded-xl p-4"
+      ? "rounded-lg border border-line bg-surface p-2"
+      : "rounded-2xl border border-line bg-surface p-4 shadow-sm"
     }>
       <div className={compact 
         ? "grid grid-cols-7 gap-1 mb-1"
@@ -28,8 +28,8 @@ export function CalendarGrid({ currentMonth, bookings, availability, compact, lo
       }>
         {dayNames.map((day) => (
           <div key={day} className={compact
-            ? "text-center text-white/80 font-montserrat font-semibold text-xs py-1"
-            : "text-center text-white/80 font-montserrat font-semibold text-sm py-2"
+            ? "text-center text-ink/80 font-montserrat font-semibold text-xs py-1"
+            : "text-center text-ink/80 font-montserrat font-semibold text-sm py-2"
           }>
             {day}
           </div>
@@ -44,10 +44,10 @@ export function CalendarGrid({ currentMonth, bookings, availability, compact, lo
               className={`
                 aspect-square flex items-center justify-center ${compact ? "rounded" : "rounded-lg"} font-montserrat ${compact ? "text-xs" : "text-sm"}
                 ${status === 'booked' || status === 'unavailable'
-                  ? 'bg-red-500 text-white'
+                  ? compact ? 'bg-red-500/15 text-red-300/70 line-through ring-1 ring-inset ring-red-400/25' : 'bg-red-500 text-white'
                   : status === 'available'
-                  ? 'bg-green-500 text-white'
-                  : 'bg-white/5 text-white/30'
+                  ? compact ? 'bg-emerald-400/15 text-emerald-100 ring-1 ring-inset ring-emerald-300/30' : 'bg-green-500 text-white'
+                  : 'bg-tint/5 text-ink/30'
                 }
               `}
             >

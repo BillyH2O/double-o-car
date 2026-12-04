@@ -16,30 +16,30 @@ export function GlobalStats() {
   }, [refetchStats])
 
   return (
-    <div className="bg-linear-to-r from-blue-500/20 to-purple-500/20 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/10">
+    <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0 mb-4">
-        <h3 className="text-white text-base sm:text-lg font-montserrat font-semibold">
+        <h3 className="text-base font-semibold text-ink">
           Statistiques globales
         </h3>
         <select
           value={statsPeriod}
           onChange={(e) => setStatsPeriod(e.target.value as StatsPeriod)}
-          className="bg-white/20 text-white border border-white/30 rounded-lg px-3 sm:px-4 py-2 font-montserrat text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 [&>option]:bg-[#001141] [&>option]:text-white w-full sm:w-auto min-w-0"
+          className="w-full min-w-0 rounded-lg border border-line bg-app px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent-admin/40 sm:w-auto"
         >
-          <optgroup label="Passé" className="bg-[#001141] text-white">
-            <option value="lastmonth" className="bg-[#001141] text-white">Mois précédent</option>
-            <option value="3months" className="bg-[#001141] text-white">3 derniers mois</option>
-            <option value="6months" className="bg-[#001141] text-white">6 derniers mois</option>
-            <option value="1year" className="bg-[#001141] text-white">1 dernière année</option>
+          <optgroup label="Passé" className="bg-solid text-ink">
+            <option value="lastmonth" className="bg-solid text-ink">Mois précédent</option>
+            <option value="3months" className="bg-solid text-ink">3 derniers mois</option>
+            <option value="6months" className="bg-solid text-ink">6 derniers mois</option>
+            <option value="1year" className="bg-solid text-ink">1 dernière année</option>
           </optgroup>
-          <optgroup label="Présent" className="bg-[#001141] text-white">
-            <option value="currentmonth" className="bg-[#001141] text-white">Mois en cours</option>
+          <optgroup label="Présent" className="bg-solid text-ink">
+            <option value="currentmonth" className="bg-solid text-ink">Mois en cours</option>
           </optgroup>
-          <optgroup label="Futur" className="bg-[#001141] text-white">
-            <option value="nextmonth" className="bg-[#001141] text-white">Mois prochain</option>
-            <option value="next3months" className="bg-[#001141] text-white">3 prochains mois</option>
-            <option value="next6months" className="bg-[#001141] text-white">6 prochains mois</option>
-            <option value="next1year" className="bg-[#001141] text-white">1 prochaine année</option>
+          <optgroup label="Futur" className="bg-solid text-ink">
+            <option value="nextmonth" className="bg-solid text-ink">Mois prochain</option>
+            <option value="next3months" className="bg-solid text-ink">3 prochains mois</option>
+            <option value="next6months" className="bg-solid text-ink">6 prochains mois</option>
+            <option value="next1year" className="bg-solid text-ink">1 prochaine année</option>
           </optgroup>
         </select>
       </div>
@@ -53,45 +53,45 @@ export function GlobalStats() {
       {stats && !statsLoading && (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white/10 rounded-lg p-4">
-              <div className="text-white/70 text-sm font-montserrat mb-1">Véhicules</div>
-              <div className="text-white text-2xl font-montserrat font-bold">
+            <div className="rounded-xl border border-line bg-app p-4">
+              <div className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-ink">Véhicules</div>
+              <div className="text-2xl font-semibold tracking-tight text-ink">
                 {stats.totalVehicles}
               </div>
             </div>
 
-            <div className="bg-white/10 rounded-lg p-4">
-              <div className="text-white/70 text-sm font-montserrat mb-1">Jours réservés</div>
-              <div className="text-white text-2xl font-montserrat font-bold">
+            <div className="rounded-xl border border-line bg-app p-4">
+              <div className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-ink">Jours réservés</div>
+              <div className="text-2xl font-semibold tracking-tight text-ink">
                 {stats.bookedDays}
-                <span className="text-sm font-normal text-white/70 ml-1">
+                <span className="text-sm font-normal text-ink/70 ml-1">
                   / {stats.totalVehicleDays}
                 </span>
               </div>
             </div>
 
-            <div className="bg-white/10 rounded-lg p-4">
-              <div className="text-white/70 text-sm font-montserrat mb-1">Taux de remplissage</div>
-              <div className="text-white text-2xl font-montserrat font-bold">
+            <div className="rounded-xl border border-line bg-app p-4">
+              <div className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-ink">Taux de remplissage</div>
+              <div className="text-2xl font-semibold tracking-tight text-ink">
                 {stats.fillRate}%
               </div>
-              <div className="mt-2 w-full bg-white/20 rounded-full h-2">
+              <div className="mt-3 h-1.5 w-full rounded-full bg-tint/15">
                 <div
-                  className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                  className="h-1.5 rounded-full bg-accent-admin transition-all duration-300"
                   style={{ width: `${Math.min(stats.fillRate, 100)}%` }}
                 ></div>
               </div>
             </div>
 
-            <div className="bg-white/10 rounded-lg p-4">
-              <div className="text-white/70 text-sm font-montserrat mb-1">Chiffre d&apos;affaires</div>
-              <div className="text-white text-2xl font-montserrat font-bold">
+            <div className="rounded-xl border border-line bg-app p-4">
+              <div className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-ink">Chiffre d&apos;affaires</div>
+              <div className="text-2xl font-semibold tracking-tight text-ink">
                 {stats.revenue.toFixed(2)}€
               </div>
             </div>
           </div>
 
-          <div className="mt-4 text-xs text-white/60 font-montserrat">
+          <div className="mt-4 text-xs text-muted-ink">
             Période : {new Date(stats.startDate).toLocaleDateString('fr-FR')} - {new Date(stats.endDate).toLocaleDateString('fr-FR')}
           </div>
         </>

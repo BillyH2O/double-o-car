@@ -110,7 +110,7 @@
     "description2": "Bij Double-O Car zijn we trots op het bieden van een uitzonderlijke huurervaring. Ons toegewijde team staat klaar om naar al uw behoeften te luisteren en u gedurende uw huurperiode te begeleiden. Of u nu een voertuig nodig heeft voor een weekend of voor een lange periode, wij hebben de oplossing die bij uw verwachtingen past."
   },
   "cta": {
-    "badge": "CTA",
+    "badge": "Online reserveren",
     "title": "Waar wacht u op?",
     "description": "Boek uw voertuig online en geniet van onze beste aanbiedingen",
     "button": "Reserveren"
@@ -182,7 +182,9 @@
     "searchCriteria": "Zoekcriteria",
     "departure": "Vertrek",
     "return": "Terugkeer",
-    "period": "Periode"
+    "period": "Periode",
+    "resultsCount": "{count, plural, =0 {Geen voertuigen beschikbaar} one {# voertuig beschikbaar} other {# voertuigen beschikbaar}}",
+    "view": "Bekijken"
   },
   "vehicleFilters": {
     "title": "Filters",
@@ -198,7 +200,8 @@
       "ELECTRIC": "Elektrisch",
       "HYBRID": "Hybride",
       "HYBRID_PLUGIN": "Plug-in hybride"
-    }
+    },
+    "reset": "Wissen"
   },
   "about": {
     "title": "Wie wij zijn",
@@ -459,6 +462,11 @@
     "description": "Sorry, de pagina die u zoekt bestaat niet of is verplaatst.",
     "backToHome": "Terug naar de startpagina",
     "viewVehicles": "Bekijk onze voertuigen"
+  },
+  "featured": {
+    "eyebrow": "Onze vloot",
+    "title": "Uitgelichte voertuigen",
+    "description": "Recente, goed onderhouden auto's, klaar voor vertrek vanuit Marrakech.",
+    "cta": "Alle voertuigen bekijken"
   }
 }
-

@@ -38,28 +38,28 @@ export default function DatePickerModal({
   const today = new Date().toISOString().split('T')[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 p-6 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md">
+      <div className="glass-solid rounded-2xl shadow-[0_30px_80px_-20px_rgba(0,60,240,0.55)] text-white w-full max-w-lg mx-4 p-6 relative">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+          className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
-        <h2 className="text-xl font-montserrat font-bold text-black mb-6">{t("selectDates")}</h2>
+        <h2 className="text-xl font-montserrat font-bold text-white mb-6">{t("selectDates")}</h2>
 
         <div className="space-y-6">
           {/* Start Date */}
           <div>
-            <label className="block text-sm text-gray-600 mb-2 font-montserrat font-semibold">
+            <label className="block text-sm text-white/60 mb-2 font-montserrat font-semibold">
               {t("startDate")}
             </label>
-            <div className="flex items-center gap-3 border border-gray-200 rounded-lg p-3 focus-within:border-[#003CF0] transition-colors">
-              <Image src="/calendar.png" alt="Calendar" width={20} height={20} />
+            <div className="flex items-center gap-3 border border-[rgb(150_175_255/0.16)] bg-black/40 rounded-lg p-3 focus-within:border-[#4d7bff] transition-colors">
+              <Image className="brightness-0 invert opacity-80" src="/calendar.png" alt="Calendar" width={20} height={20} />
               <input
                 type="date"
                 value={startDate}
@@ -72,27 +72,27 @@ export default function DatePickerModal({
                   }
                 }}
                 min={today}
-                className="flex-1 outline-none text-black font-montserrat"
+                className="flex-1 bg-transparent outline-none text-white font-montserrat [color-scheme:dark] placeholder:text-white/35"
               />
             </div>
             <div className="mt-2">
-              <label className="block text-xs text-gray-500 mb-1 font-montserrat">{t("time")}</label>
+              <label className="block text-xs text-white/50 mb-1 font-montserrat">{t("time")}</label>
               <input
                 type="time"
                 value={startTime}
                 onChange={(e) => onStartTimeChange(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg p-2 outline-none focus:border-[#003CF0] transition-colors text-black font-montserrat"
+                className="w-full border border-[rgb(150_175_255/0.16)] bg-black/40 rounded-lg p-2 outline-none focus:border-[#4d7bff] transition-colors text-white [color-scheme:dark] font-montserrat"
               />
             </div>
           </div>
 
           {/* End Date */}
           <div>
-            <label className="block text-sm text-gray-600 mb-2 font-montserrat font-semibold">
+            <label className="block text-sm text-white/60 mb-2 font-montserrat font-semibold">
               {t("endDate")}
             </label>
-            <div className="flex items-center gap-3 border border-gray-200 rounded-lg p-3 focus-within:border-[#003CF0] transition-colors">
-              <Image src="/calendar.png" alt="Calendar" width={20} height={20} />
+            <div className="flex items-center gap-3 border border-[rgb(150_175_255/0.16)] bg-black/40 rounded-lg p-3 focus-within:border-[#4d7bff] transition-colors">
+              <Image className="brightness-0 invert opacity-80" src="/calendar.png" alt="Calendar" width={20} height={20} />
               <input
                 type="date"
                 value={endDate}
@@ -106,16 +106,16 @@ export default function DatePickerModal({
                   }
                 }}
                 min={startDate || today}
-                className="flex-1 outline-none text-black font-montserrat"
+                className="flex-1 bg-transparent outline-none text-white font-montserrat [color-scheme:dark] placeholder:text-white/35"
               />
             </div>
             <div className="mt-2">
-              <label className="block text-xs text-gray-500 mb-1 font-montserrat">{t("time")}</label>
+              <label className="block text-xs text-white/50 mb-1 font-montserrat">{t("time")}</label>
               <input
                 type="time"
                 value={endTime}
                 onChange={(e) => onEndTimeChange(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg p-2 outline-none focus:border-[#003CF0] transition-colors text-black font-montserrat"
+                className="w-full border border-[rgb(150_175_255/0.16)] bg-black/40 rounded-lg p-2 outline-none focus:border-[#4d7bff] transition-colors text-white [color-scheme:dark] font-montserrat"
               />
             </div>
           </div>
@@ -127,7 +127,7 @@ export default function DatePickerModal({
             onConfirm();
             onClose();
           }}
-          className="w-full bg-[#003CF0] hover:bg-[#0034D0] text-white py-3 rounded-lg transition-colors font-montserrat font-semibold mt-6"
+          className="btn-glow w-full py-3 rounded-lg transition-colors font-montserrat font-semibold mt-6"
         >
           {t("confirm")}
         </button>

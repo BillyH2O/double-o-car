@@ -27,7 +27,7 @@ export default function NotFound() {
   };
   
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex flex-col">
+    <div className="min-h-screen site-bg flex flex-col">
       <div className="flex-1 flex items-center justify-center px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <h1 className="text-6xl sm:text-8xl md:text-9xl font-bold font-montserrat text-white mb-4">
@@ -41,12 +41,12 @@ export default function NotFound() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href={`/${locale}`}>
-              <Button className="bg-[#003CF0] hover:cursor-pointer hover:bg-[#0031c0] text-white px-6 py-3 rounded-lg font-montserrat font-semibold">
+              <Button className="btn-glow hover:cursor-pointer px-6 py-3 rounded-lg font-montserrat font-semibold">
                 {t.backToHome}
               </Button>
             </Link>
             <Link href={`/${locale}/vehicules`}>
-              <Button variant="outline" className="hover:cursor-pointer text-black border-white/30 hover:bg-white/80 px-6 py-3 rounded-lg font-montserrat font-semibold">
+              <Button variant="outline" className="glass hover:cursor-pointer text-white hover:bg-white/10 hover:text-white px-6 py-3 rounded-lg font-montserrat font-semibold">
                 {t.viewVehicles}
               </Button>
             </Link>

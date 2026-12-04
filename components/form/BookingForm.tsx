@@ -170,7 +170,7 @@ export default function BookingForm({ onSearch }: BookingFormProps) {
         {/* Search Button */}
         <button
           onClick={handleSearch}
-          className="w-full bg-[#003CF0] hover:bg-[#0034D0] text-white py-4 sm:py-5 md:py-6 rounded-[30px] transition-colors font-montserrat font-semibold text-base sm:text-lg md:text-xl"
+          className="keep-white w-full bg-[#003CF0] hover:bg-[#0034D0] text-white py-4 sm:py-5 md:py-6 rounded-[30px] transition-colors font-montserrat font-semibold text-base sm:text-lg md:text-xl"
         >
           {t("searchCar")}
         </button>

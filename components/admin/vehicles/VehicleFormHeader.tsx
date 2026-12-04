@@ -9,7 +9,7 @@ export function VehicleFormHeader({ isNew }: VehicleFormHeaderProps) {
     <AdminHeader
       title={isNew ? 'Nouveau véhicule' : 'Modifier le véhicule'}
       backUrl="/admin/vehicles"
+      backLabel="Véhicules"
     />
   )
 }
-

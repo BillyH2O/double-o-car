@@ -23,7 +23,7 @@ const QRContact = ({
           alt="QR Code - Contact direct"
           width={500}
           height={500}
-          className="w-[400px] h-[400px] sm:w-[540px] sm:h-[540px] md:w-[580px] md:h-[580px] rounded-xl object-contain bg-white p-4"
+          className="w-[400px] h-[400px] sm:w-[540px] sm:h-[540px] md:w-[580px] md:h-[580px] rounded-3xl object-contain bg-white p-4 ring-1 ring-[#4d7bff]/40 shadow-[0_30px_90px_-20px_rgba(0,60,240,0.85)]"
           priority
         />
       </div>

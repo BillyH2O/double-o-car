@@ -36,7 +36,7 @@ function VehiculeDetailPageContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex items-center justify-center">
+      <div className="min-h-screen site-bg flex items-center justify-center">
         <Loader />
       </div>
     );
@@ -47,14 +47,15 @@ function VehiculeDetailPageContent() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black">
+    <div className="min-h-screen site-bg">
       <Navbar />
 
       <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6">
-        <div className="container mx-auto max-w-7xl">
+        <div className="container mx-auto max-w-6xl">
           <VehicleDetailHeader vehicle={vehicle} />
 
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+          {/* Mobile : réservation puis détails. Grand écran : détails à gauche, réservation fixe à droite. */}
+          <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-8">
             <VehicleDetailSidebar
               vehicle={vehicle}
               slug={slug}
@@ -64,17 +65,15 @@ function VehiculeDetailPageContent() {
               returnLocation={returnLocation}
             />
 
-            <main className="flex-1 min-w-0 space-y-6">
+            <main className="min-w-0 space-y-5 lg:col-start-1 lg:row-start-1">
               <VehicleDetailTitle vehicle={vehicle} />
               <VehicleImage vehicle={vehicle} />
-
               <VehicleDescription vehicle={vehicle} />
               <VehicleFeatures vehicle={vehicle} />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <VehicleCharacteristics vehicle={vehicle} car={car} />
                 <VehiclePricing vehicle={vehicle} car={car} />
               </div>
-              
             </main>
           </div>
         </div>
@@ -88,7 +87,7 @@ function VehiculeDetailPageContent() {
 export default function VehiculeDetailPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex items-center justify-center">
+      <div className="min-h-screen site-bg flex items-center justify-center">
         <Loader />
       </div>
     }>

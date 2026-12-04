@@ -18,7 +18,7 @@ export function AvailabilityPeriodsList({
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <h3 className="text-white text-base sm:text-lg font-montserrat font-semibold">Périodes d&apos;indisponibilité</h3>
+        <h3 className="text-ink text-base sm:text-lg font-montserrat font-semibold">Périodes d&apos;indisponibilité</h3>
         {showAddButton && (
           <button
             onClick={onAddClick}
@@ -38,12 +38,12 @@ export function AvailabilityPeriodsList({
               key={`booking-${booking.id}`}
               className="bg-blue-500/20 border border-blue-500/50 rounded-lg p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
             >
-              <div className="text-white font-montserrat text-sm flex-1 min-w-0">
+              <div className="text-ink font-montserrat text-sm flex-1 min-w-0">
                 <div className="font-semibold wrap-break-word">
                   {new Date(booking.startDate).toLocaleDateString('fr-FR')} -{' '}
                   {new Date(booking.endDate).toLocaleDateString('fr-FR')}
                 </div>
-                <div className="text-white/80 text-xs mt-1">
+                <div className="text-ink/80 text-xs mt-1">
                   Réservation {booking.status === 'CONFIRMED' ? 'confirmée' : 'active'} #{booking.id.substring(0, 8)}
                 </div>
               </div>
@@ -64,13 +64,13 @@ export function AvailabilityPeriodsList({
                   : 'bg-red-500/20 border-red-500/50'
               } border rounded-lg p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2`}
             >
-              <div className="text-white font-montserrat text-sm flex-1 min-w-0">
+              <div className="text-ink font-montserrat text-sm flex-1 min-w-0">
                 <div className="font-semibold wrap-break-word">
                   {new Date(period.startDate).toLocaleDateString('fr-FR')} -{' '}
                   {new Date(period.endDate).toLocaleDateString('fr-FR')}
                 </div>
                 {period.reason && (
-                  <div className="text-white/80 text-xs mt-1 wrap-break-word">{period.reason}</div>
+                  <div className="text-ink/80 text-xs mt-1 wrap-break-word">{period.reason}</div>
                 )}
               </div>
               <div className="flex items-center gap-2">
@@ -89,7 +89,7 @@ export function AvailabilityPeriodsList({
                     period.isFormalBooking 
                       ? 'bg-blue-600 hover:bg-blue-700' 
                       : 'bg-red-600 hover:bg-red-700'
-                  } text-white px-3 py-1 rounded text-xs font-montserrat shrink-0 w-full sm:w-auto`}
+                  } text-ink px-3 py-1 rounded text-xs font-montserrat shrink-0 w-full sm:w-auto`}
                 >
                   Supprimer
                 </button>

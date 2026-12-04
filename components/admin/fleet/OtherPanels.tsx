@@ -53,7 +53,7 @@ export function VehiclePanel({ vehicle: v, bookings, blocks, options, now, mutat
       subtitle={
         <span className="flex flex-wrap items-center gap-2">
           <StatusChip tone={v.state.tone} />
-          {v.licensePlate && <span className="font-mono text-xs text-white/60">{v.licensePlate}</span>}
+          {v.licensePlate && <span className="font-mono text-xs text-ink/60">{v.licensePlate}</span>}
         </span>
       }
       footer={
@@ -66,7 +66,7 @@ export function VehiclePanel({ vehicle: v, bookings, blocks, options, now, mutat
       <ErrorNote message={error} />
       {v.image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={v.image} alt="" className="mb-4 h-36 w-full rounded-2xl bg-white/5 object-contain" />
+        <img src={v.image} alt="" className="mb-4 h-36 w-full rounded-2xl bg-tint/5 object-contain" />
       )}
 
       <Section title="Fiche flotte" action={saved ? <span className="text-xs text-emerald-300">Enregistré</span> : undefined}>
@@ -96,7 +96,7 @@ export function VehiclePanel({ vehicle: v, bookings, blocks, options, now, mutat
 
       <Section title="Mise en location">
         <div className="flex items-center justify-between gap-3 text-sm">
-          <span className="text-white/70">
+          <span className="text-ink/70">
             {v.isAvailable ? 'Le véhicule est proposé à la location sur le site.' : 'Le véhicule est retiré de la location (hors service).'}
           </span>
           <Btn variant={v.isAvailable ? 'danger' : 'success'} disabled={busy} onClick={() => save({ isAvailable: !v.isAvailable })}>
@@ -106,14 +106,14 @@ export function VehiclePanel({ vehicle: v, bookings, blocks, options, now, mutat
       </Section>
 
       <Section title={`Réservations à venir (${upcoming.length})`}>
-        {upcoming.length === 0 && <p className="text-sm text-white/50">Aucune réservation à venir sur la période chargée.</p>}
-        <ul className="divide-y divide-white/[0.07]">
+        {upcoming.length === 0 && <p className="text-sm text-ink/50">Aucune réservation à venir sur la période chargée.</p>}
+        <ul className="divide-y divide-tint/[0.07]">
           {upcoming.map((b) => (
             <li key={b.id}>
-              <button type="button" onClick={() => onSelect({ kind: 'booking', id: b.id })} className="flex w-full items-center justify-between gap-3 py-2 text-left text-sm hover:text-white">
+              <button type="button" onClick={() => onSelect({ kind: 'booking', id: b.id })} className="flex w-full items-center justify-between gap-3 py-2 text-left text-sm hover:text-ink">
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{b.customer.name || 'Client sans nom'}</span>
-                  <span className="block text-xs text-white/50">{fmtDateTime(b.startDate)} → {fmtDateTime(b.endDate)}</span>
+                  <span className="block text-xs text-ink/50">{fmtDateTime(b.startDate)} → {fmtDateTime(b.endDate)}</span>
                 </span>
                 <StatusChip tone={bookingTone(b, now)} />
               </button>
@@ -124,13 +124,13 @@ export function VehiclePanel({ vehicle: v, bookings, blocks, options, now, mutat
 
       {vehicleBlocks.length > 0 && (
         <Section title="Immobilisations">
-          <ul className="divide-y divide-white/[0.07]">
+          <ul className="divide-y divide-tint/[0.07]">
             {vehicleBlocks.map((p) => (
               <li key={p.id}>
                 <button type="button" onClick={() => onSelect({ kind: 'block', id: p.id })} className="flex w-full items-center justify-between gap-3 py-2 text-left text-sm">
                   <span>
                     <span className="block font-medium">{p.reason || 'Indisponible'}</span>
-                    <span className="block text-xs text-white/50">{fmtDateTime(p.startDate)} → {fmtDateTime(p.endDate)}</span>
+                    <span className="block text-xs text-ink/50">{fmtDateTime(p.startDate)} → {fmtDateTime(p.endDate)}</span>
                   </span>
                   <StatusChip tone="blocked" label="Bloqué" />
                 </button>
@@ -140,7 +140,7 @@ export function VehiclePanel({ vehicle: v, bookings, blocks, options, now, mutat
         </Section>
       )}
 
-      <Link href={`/admin/vehicles/${v.id}`} className="block text-center text-sm text-white/60 underline decoration-white/30 underline-offset-2 hover:text-white">
+      <Link href={`/admin/vehicles/${v.id}`} className="block text-center text-sm text-ink/60 underline decoration-ink/30 underline-offset-2 hover:text-ink">
         Modifier la fiche complète du véhicule
       </Link>
     </Drawer>
@@ -194,7 +194,7 @@ export function BlockForm({ vehicle, start, mutate, onClose, onDone }: {
     >
       <form id="fleet-block-form" onSubmit={submit} className="space-y-4">
         <ErrorNote message={error} />
-        <p className="text-sm text-white/60">Le véhicule n&apos;est plus réservable sur cette période, ni sur le site ni depuis le planning.</p>
+        <p className="text-sm text-ink/60">Le véhicule n&apos;est plus réservable sur cette période, ni sur le site ni depuis le planning.</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Du"><input type="datetime-local" className={inputCls} value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} required /></Field>
           <Field label="Au"><input type="datetime-local" className={inputCls} value={form.end} min={form.start} onChange={(e) => setForm({ ...form, end: e.target.value })} required /></Field>
@@ -206,7 +206,7 @@ export function BlockForm({ vehicle, start, mutate, onClose, onDone }: {
         <div className="flex flex-wrap gap-1.5">
           {BLOCK_REASONS.map((r) => (
             <button key={r} type="button" onClick={() => setForm({ ...form, reason: r })}
-              className={`rounded-full px-2.5 py-1 text-xs ring-1 ring-inset transition-colors ${form.reason === r ? 'bg-white text-[#0a1640] ring-white' : 'bg-white/[0.06] text-white/70 ring-white/10 hover:bg-white/10'}`}>
+              className={`rounded-full px-2.5 py-1 text-xs ring-1 ring-inset transition-colors ${form.reason === r ? 'bg-tint text-[#0a1640] ring-tint' : 'bg-tint/[0.06] text-ink/70 ring-tint/10 hover:bg-tint/10'}`}>
               {r}
             </button>
           ))}
@@ -251,7 +251,7 @@ export function BlockPanel({ block, vehicle, mutate, onClose, onSelect }: {
       <Section title="Période">
         <Row label="Véhicule">
           {vehicle ? (
-            <button type="button" className="underline decoration-white/30 underline-offset-2" onClick={() => onSelect({ kind: 'vehicle', id: vehicle.id })}>
+            <button type="button" className="underline decoration-ink/30 underline-offset-2" onClick={() => onSelect({ kind: 'vehicle', id: vehicle.id })}>
               {vehicle.brand} {vehicle.model}
             </button>
           ) : '—'}
@@ -286,8 +286,8 @@ export function TodayPanel({ kpis, bookings, vehicles, now, onClose, onSelect }:
   const late = bookings.filter((b) => bookingTone(b, now) === 'late')
 
   const list = (items: FleetBooking[], kind: 'dep' | 'ret' | 'late') => (
-    <ul className="divide-y divide-white/[0.07]">
-      {items.length === 0 && <li className="py-2 text-sm text-white/45">Rien de prévu.</li>}
+    <ul className="divide-y divide-tint/[0.07]">
+      {items.length === 0 && <li className="py-2 text-sm text-ink/45">Rien de prévu.</li>}
       {items
         .sort((a, b) => (kind === 'dep' ? a.startDate.localeCompare(b.startDate) : a.endDate.localeCompare(b.endDate)))
         .map((b) => {
@@ -296,12 +296,12 @@ export function TodayPanel({ kpis, bookings, vehicles, now, onClose, onSelect }:
           return (
             <li key={b.id}>
               <button type="button" onClick={() => onSelect({ kind: 'booking', id: b.id })} className="flex w-full items-center gap-3 py-2.5 text-left">
-                <span className="w-12 shrink-0 font-mono text-sm tabular-nums text-white/70">
+                <span className="w-12 shrink-0 font-mono text-sm tabular-nums text-ink/70">
                   {kind === 'dep' ? fmtTime(b.startDate) : kind === 'ret' ? fmtTime(b.endDate) : fmtTime(b.endDate)}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className={`block truncate text-sm font-medium ${done ? 'text-white/45 line-through' : ''}`}>{b.customer.name || 'Client sans nom'}</span>
-                  <span className="block truncate text-xs text-white/50">
+                  <span className={`block truncate text-sm font-medium ${done ? 'text-ink/45 line-through' : ''}`}>{b.customer.name || 'Client sans nom'}</span>
+                  <span className="block truncate text-xs text-ink/50">
                     {v ? `${v.licensePlate ? `${v.licensePlate} · ` : ''}${v.brand} ${v.model}` : b.vehicleLabel}
                     {kind === 'late' && ` · prévu ${fmtDateTime(b.endDate)}`}
                   </span>

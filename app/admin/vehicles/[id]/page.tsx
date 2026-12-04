@@ -6,16 +6,15 @@ import { useVehicleForm } from "@/hooks/useVehicleForm"
 import { useVehicleSubmit } from "@/hooks/useVehicleSubmit"
 import { useBrands } from "@/hooks/useBrands"
 import Loader from "@/components/ui/Loader"
-import Footer from "@/components/layout/footer"
 import { VehicleFormHeader } from "@/components/admin/vehicles/VehicleFormHeader"
 import { BrandSelector } from "@/components/admin/vehicles/form/BrandSelector"
-import { BasicInfoFields } from "@/components/admin/vehicles/form/BasicInfoFields"
+import { IdentityFields, PricingFields, SpecsFields } from "@/components/admin/vehicles/form/BasicInfoFields"
 import { ImageFields } from "@/components/admin/vehicles/form/ImageFields"
-import { DescriptionField } from "@/components/admin/vehicles/form/DescriptionField"
 import { FeaturesField } from "@/components/admin/vehicles/form/FeaturesField"
 import { TranslationFields } from "@/components/admin/vehicles/form/TranslationFields"
 import { AvailabilityField } from "@/components/admin/vehicles/form/AvailabilityField"
 import { FormActions } from "@/components/admin/vehicles/form/FormActions"
+import { FormSection } from "@/components/admin/vehicles/form/styles"
 
 export default function EditVehiclePage() {
   const params = useParams()
@@ -27,8 +26,6 @@ export default function EditVehiclePage() {
   const {
     formData,
     updateField,
-    addFeature,
-    removeFeature,
     addImage,
     removeImage,
     updateTranslation,
@@ -55,68 +52,65 @@ export default function EditVehiclePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex items-center justify-center">
+      <div className="flex min-h-[50vh] items-center justify-center">
         <Loader />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black flex flex-col">
+    <div className="mx-auto max-w-6xl">
       <VehicleFormHeader isNew={isNew} />
-
-      {/* Main Content */}
-      <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6">
-        <div className="container mx-auto max-w-4xl">
-          <form onSubmit={handleSubmit} className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 sm:p-8 space-y-6">
-            {error && (
-              <div className="bg-red-500/20 border border-red-500 rounded-lg p-4">
-                <p className="text-red-200 font-montserrat">{error}</p>
-              </div>
-            )}
-
-            {/* Informations de base */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <BrandSelector
-                formData={formData}
-                brands={brands}
-                updateField={updateField}
-                createBrand={createBrand}
-              />
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-4">
+          {error && (
+            <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-3">
+              <p className="text-sm text-red-300">{error}</p>
             </div>
+          )}
 
-            <BasicInfoFields formData={formData} updateField={updateField} />
+          <FormSection title="Informations">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <BrandSelector formData={formData} brands={brands} updateField={updateField} createBrand={createBrand} />
+              <IdentityFields formData={formData} updateField={updateField} />
+            </div>
+          </FormSection>
 
-            <ImageFields
-              formData={formData}
-              updateField={updateField}
-              addImage={addImage}
-              removeImage={removeImage}
-            />
+          <FormSection title="Tarifs">
+            <PricingFields formData={formData} updateField={updateField} />
+          </FormSection>
 
-            <DescriptionField formData={formData} updateField={updateField} />
+          <FormSection title="Caractéristiques">
+            <SpecsFields formData={formData} updateField={updateField} />
+          </FormSection>
 
-            <FeaturesField
-              formData={formData}
-              addFeature={addFeature}
-              removeFeature={removeFeature}
-            />
+          <FormSection title="Équipements" description="Un clic ajoute l'équipement en français, anglais et néerlandais.">
+            <FeaturesField formData={formData} updateField={updateField} />
+          </FormSection>
 
+          <FormSection title="Description" description="Texte affiché sur la fiche du véhicule, dans chaque langue.">
             <TranslationFields
               formData={formData}
+              updateField={updateField}
               updateTranslation={updateTranslation}
               addTranslationFeature={addTranslationFeature}
               removeTranslationFeature={removeTranslationFeature}
             />
-
-            <AvailabilityField formData={formData} updateField={updateField} />
-
-            <FormActions isNew={isNew} saving={saving} />
-          </form>
+          </FormSection>
         </div>
-      </section>
-      <div className="mt-auto"><Footer /></div>
+
+        <aside className="space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
+          <FormSection title="Photos">
+            <ImageFields formData={formData} updateField={updateField} addImage={addImage} removeImage={removeImage} />
+          </FormSection>
+          <FormSection title="Publication">
+            <div className="space-y-3">
+              <AvailabilityField formData={formData} updateField={updateField} />
+              <FormActions isNew={isNew} saving={saving} />
+            </div>
+          </FormSection>
+        </aside>
+      </form>
     </div>
   )
 }
-

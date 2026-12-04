@@ -24,6 +24,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { navbarData } from "@/data/layout/footer/navbar";
 import { LanguageSelector } from "@/components/ui/language-selector";
+import { SiteThemeToggle } from "@/components/layout/theme/SiteThemeToggle";
 
 type NavbarProps = {
   solid?: boolean
@@ -90,7 +91,7 @@ export const Navbar = ({ solid = false }: NavbarProps) => {
   return (
     <section
       className={`py-4 px-4 md:px-10 xl:px-20 w-full fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isSolid ? "bg-black/5 backdrop-blur-xl shadow-sm" : "bg-black"
+        isSolid ? "site-nav-solid bg-black/55 backdrop-blur-xl border-b border-[rgb(150_175_255/0.12)] shadow-[0_10px_40px_-20px_rgba(0,60,240,0.6)]" : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="container mx-auto">
@@ -105,7 +106,14 @@ export const Navbar = ({ solid = false }: NavbarProps) => {
               alt={t("logoAlt")} 
               width={navbarData.logo.width} 
               height={navbarData.logo.height}
-              className="h-14 w-auto sm:h-12 md:h-14"
+              className="theme-dark-only h-14 w-auto sm:h-12 md:h-14"
+            />
+<Image 
+              src="/logo-light.png" 
+              alt={t("logoAlt")} 
+              width={navbarData.logo.width} 
+              height={navbarData.logo.height}
+              className="theme-light-only h-14 w-auto sm:h-12 md:h-14"
             />
           </a>
           <NavigationMenu className="hidden lg:block">
@@ -126,7 +134,7 @@ export const Navbar = ({ solid = false }: NavbarProps) => {
                   ) : (
                     <NavigationMenuLink
                       href={item.href}
-                      className={`${navigationMenuTriggerStyle()} text-lg! bg-transparent hover:bg-transparent focus:bg-transparent data-active:bg-transparent transition-colors duration-300 text-white hover:text-white/50 data-active:text-white`}
+                      className={`${navigationMenuTriggerStyle()} text-base! font-medium bg-transparent hover:bg-transparent focus:bg-transparent data-active:bg-transparent transition-colors duration-300 text-white/75 hover:text-white data-active:text-white`}
                     >
                       {item.label}
                     </NavigationMenuLink>
@@ -137,25 +145,28 @@ export const Navbar = ({ solid = false }: NavbarProps) => {
           </NavigationMenu>
           </div>
           <div className="hidden items-center gap-4 lg:flex">
+            <SiteThemeToggle />
             <LanguageSelector />
             <Link href={navbarData.buttons.CTA1.href}>
-              <Button variant={navbarData.buttons.CTA1.variant as "outline" | "default"} className="hover:cursor-pointer bg-[#003CF0] hover:bg-[#003CF0] text-white">
+              <Button variant={navbarData.buttons.CTA1.variant as "outline" | "default"} className="btn-glow rounded-xl border-0 px-5 hover:cursor-pointer">
                 {t("reserveButton")}
               </Button>
             </Link>
             <Link href={navbarData.buttons.CTA2.href}>
-              <Button variant={navbarData.buttons.CTA2.variant as "outline" | "default"} className="text-white hover:cursor-pointer">
+              <Button variant={navbarData.buttons.CTA2.variant as "outline" | "default"} className="glass rounded-xl text-white hover:cursor-pointer hover:bg-white/10 hover:text-white">
                 {t("contactButton")}
               </Button>
             </Link>
           </div>
+          <div className="flex items-center gap-2 lg:hidden">
+          <SiteThemeToggle />
           <Sheet>
-            <SheetTrigger asChild className="lg:hidden bg-black hover:bg-black/80 border-none">
+            <SheetTrigger asChild className="lg:hidden glass rounded-xl hover:bg-white/10">
               <Button variant="outline" size="icon">
                 <MenuIcon className="h-4 w-4 text-white" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="top" className="max-h-screen bg-black overflow-auto">
+            <SheetContent side="top" className="site-sheet max-h-screen overflow-auto border-b border-[rgb(150_175_255/0.14)] bg-black/85 backdrop-blur-2xl">
               <SheetHeader>
                 <SheetTitle>
                   <a
@@ -167,16 +178,23 @@ export const Navbar = ({ solid = false }: NavbarProps) => {
                       alt={t("logoAlt")}
                       width={navbarData.logo.width}
                       height={navbarData.logo.height}
-                      className="h-14 sm:h-16 w-auto"
+                      className="theme-dark-only h-14 sm:h-16 w-auto"
+                    />
+<Image
+                      src="/logo-light.png"
+                      alt={t("logoAlt")}
+                      width={navbarData.logo.width}
+                      height={navbarData.logo.height}
+                      className="theme-light-only h-14 sm:h-16 w-auto"
                     />
                   </a>
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col p-4">
                 
-                <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-1">
                   {mobileMenuItems.map((item, index) => (
-                    <a key={index} href={item.href} className="font-medium text-white hover:text-white/50 transition-colors">
+                    <a key={index} href={item.href} className="rounded-xl px-3 py-2 text-lg font-medium text-white/85 transition-colors hover:bg-white/5 hover:text-white">
                       {item.label}
                     </a>
                   ))}
@@ -184,12 +202,12 @@ export const Navbar = ({ solid = false }: NavbarProps) => {
                 <div className="mt-6 flex flex-col gap-4">
                   <LanguageSelector mobile />
                   <Link href={navbarData.buttons.CTA1.href}>
-                    <Button variant={navbarData.buttons.CTA1.variant as "outline" | "default"} className="w-full bg-[#003CF0] hover:bg-[#003CF0] text-white hover:cursor-pointer">
+                    <Button variant={navbarData.buttons.CTA1.variant as "outline" | "default"} className="btn-glow w-full rounded-xl border-0 hover:cursor-pointer">
                       {t("reserveButton")}
                     </Button>
                   </Link>
                   <Link href={navbarData.buttons.CTA2.href}>
-                    <Button variant={navbarData.buttons.CTA2.variant as "outline" | "default"} className="w-full text-white hover:cursor-pointer">
+                    <Button variant={navbarData.buttons.CTA2.variant as "outline" | "default"} className="glass w-full rounded-xl text-white hover:cursor-pointer hover:bg-white/10 hover:text-white">
                       {t("contactButton")}
                     </Button>
                   </Link>
@@ -197,6 +215,7 @@ export const Navbar = ({ solid = false }: NavbarProps) => {
               </div>
             </SheetContent>
           </Sheet>
+          </div>
         </nav>
       </div>
     </section>

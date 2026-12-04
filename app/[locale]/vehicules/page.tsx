@@ -9,11 +9,13 @@ import { useVehicleBrands } from "@/hooks/useVehicleBrands";
 import SearchForm from "@/components/form/SearchForm";
 import VehicleFilters from "@/components/vehicles/VehicleFilters";
 import VehicleList from "@/components/vehicles/VehicleList";
-import SearchCriteria from "@/components/vehicles/SearchCriteria";
 import { Navbar } from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import Loader from "@/components/ui/Loader";
+import { useTranslations } from "next-intl";
 function VehiculesPageContent() {
+  const t = useTranslations("vehicle");
+  const tNav = useTranslations("navbar");
   // Hooks personnalisés pour la logique métier
   const {
     filters,
@@ -50,48 +52,35 @@ function VehiculesPageContent() {
   });
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black">
+    <div className="min-h-screen site-bg">
       <Navbar />
 
-      {/* Results Section */}
       <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6">
         <div className="container mx-auto max-w-7xl">
-          {/* Layout: Sidebar + Main Content */}
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-            {/* Sidebar - Formulaire de recherche, critères et filtres */}
-            <aside className="w-full lg:w-80 xl:w-96 shrink-0 space-y-6">
-              {/* Search Form */}
-              <div>
-                <SearchForm redirectTo="/vehicules" />
-              </div>
+          <header className="mb-5 sm:mb-6">
+            <h1 className="text-glow-blue font-montserrat text-3xl font-bold tracking-tight sm:text-4xl">{tNav("vehiclesLabel")}</h1>
+          </header>
 
-              {/* Informations de recherche */}
-              <SearchCriteria
-                pickupLocation={urlPickupLocation}
-                returnLocation={urlReturnLocation}
-                startDate={urlStartDate}
-                endDate={urlEndDate}
-              />
+          {/* Recherche (lieu, dates) sur une ligne */}
+          <SearchForm redirectTo="/vehicules" horizontal />
 
-              {/* Filtres */}
-              <VehicleFilters
-                filters={filters}
-                onFiltersChange={setFilters}
-                allBrands={allBrands}
-              />
-            </aside>
-
-            {/* Main Content - Liste des véhicules */}
-            <main className="flex-1 min-w-0">
-              <VehicleList
-                cars={cars}
-                vehicles={vehicles}
-                onVehicleClick={navigateToVehicle}
-                loading={loading}
-                error={error}
-              />
-            </main>
+          {/* Filtres + nombre de résultats */}
+          <div className="mt-4 mb-5 flex flex-col gap-3 sm:mt-5 sm:mb-6 lg:flex-row lg:items-center lg:justify-between">
+            <VehicleFilters filters={filters} onFiltersChange={setFilters} allBrands={allBrands} />
+            {!loading && !error && (
+              <p className="shrink-0 font-montserrat text-sm text-white/60 lg:ml-auto" aria-live="polite">
+                {t("resultsCount", { count: cars.length })}
+              </p>
+            )}
           </div>
+
+          <VehicleList
+            cars={cars}
+            vehicles={vehicles}
+            onVehicleClick={navigateToVehicle}
+            loading={loading}
+            error={error}
+          />
         </div>
       </section>
       <Footer />
@@ -102,10 +91,10 @@ function VehiculesPageContent() {
 export default function VehiculesPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-linear-to-b from-[#001141] via-[#001a5c] to-black">
+      <div className="min-h-screen site-bg">
         <Navbar />
         <div className="pt-24 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6">
-          <div className="container mx-auto max-w-7xl">
+          <div className="container mx-auto max-w-6xl">
             <div className="flex items-center justify-center min-h-[400px]">
               <Loader />
             </div>

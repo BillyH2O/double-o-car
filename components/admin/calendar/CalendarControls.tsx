@@ -18,24 +18,24 @@ export function CalendarControls({ currentMonth, compact, locale = 'fr', onMonth
       <button
         onClick={() => onMonthChange(navigateMonth(currentMonth, 'prev'))}
         className={compact 
-          ? "bg-white/20 hover:bg-white/30 text-white p-2 rounded text-xs font-montserrat shrink-0"
-          : "bg-white/20 hover:bg-white/30 text-white px-3 sm:px-4 py-2 rounded-lg font-montserrat shrink-0"
+          ? "bg-tint/20 hover:bg-tint/30 text-ink p-2 rounded text-xs font-montserrat shrink-0"
+          : "bg-tint/20 hover:bg-tint/30 text-ink px-3 sm:px-4 py-2 rounded-lg font-montserrat shrink-0"
         }
         aria-label="Previous month"
       >
         ←
       </button>
       <h2 className={compact 
-        ? "text-white text-sm font-montserrat font-semibold text-center flex-1"
-        : "text-white text-base sm:text-xl font-montserrat font-semibold text-center flex-1 min-w-0"
+        ? "text-ink text-sm font-montserrat font-semibold text-center flex-1"
+        : "text-ink text-base sm:text-xl font-montserrat font-semibold text-center flex-1 min-w-0"
       }>
         {monthName} {currentMonth.getFullYear()}
       </h2>
       <button
         onClick={() => onMonthChange(navigateMonth(currentMonth, 'next'))}
         className={compact 
-          ? "bg-white/20 hover:bg-white/30 text-white p-2 rounded text-xs font-montserrat shrink-0"
-          : "bg-white/20 hover:bg-white/30 text-white px-3 sm:px-4 py-2 rounded-lg font-montserrat shrink-0"
+          ? "bg-tint/20 hover:bg-tint/30 text-ink p-2 rounded text-xs font-montserrat shrink-0"
+          : "bg-tint/20 hover:bg-tint/30 text-ink px-3 sm:px-4 py-2 rounded-lg font-montserrat shrink-0"
         }
         aria-label="Next month"
       >

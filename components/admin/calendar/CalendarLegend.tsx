@@ -19,14 +19,14 @@ export function CalendarLegend({ compact, locale = 'fr' }: CalendarLegendProps) 
       : "flex gap-4 text-sm font-montserrat"
     }>
       <div className="flex items-center gap-1.5">
-        <div className={compact ? "w-3 h-3 bg-red-500 rounded" : "w-4 h-4 bg-red-500 rounded"}></div>
-        <span className={compact ? "text-white/80" : "text-white"}>
+        <div className={compact ? "w-3 h-3 rounded bg-red-500/15 ring-1 ring-inset ring-red-400/40" : "w-4 h-4 bg-red-500 rounded"}></div>
+        <span className={compact ? "text-ink/80" : "text-ink"}>
           {compact ? reserved : reservedUnavailable}
         </span>
       </div>
       <div className="flex items-center gap-1.5">
-        <div className={compact ? "w-3 h-3 bg-green-500 rounded" : "w-4 h-4 bg-green-500 rounded"}></div>
-        <span className={compact ? "text-white/80" : "text-white"}>{available}</span>
+        <div className={compact ? "w-3 h-3 rounded bg-emerald-400/15 ring-1 ring-inset ring-emerald-300/50" : "w-4 h-4 bg-green-500 rounded"}></div>
+        <span className={compact ? "text-ink/80" : "text-ink"}>{available}</span>
       </div>
     </div>
   )

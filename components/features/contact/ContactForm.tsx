@@ -70,7 +70,7 @@ const ContactForm = ({
             type="text" 
             required 
             placeholder={t('lastNamePlaceholder')} 
-            className="h-11 rounded-xl border-2 border-white/20 bg-white/10 backdrop-blur-sm text-white placeholder:text-white/60 px-4 outline-none focus:border-[#003CF0] transition-colors" 
+            className="h-11 rounded-xl border border-[rgb(150_175_255/0.16)] bg-black/40 text-white placeholder:text-white/40 px-4 outline-none focus:border-[#4d7bff] focus:ring-2 focus:ring-[#4d7bff]/30 transition-colors" 
           />
         </div>
         <div className="flex flex-col gap-2">
@@ -81,7 +81,7 @@ const ContactForm = ({
             type="text" 
             required 
             placeholder={t('firstNamePlaceholder')} 
-            className="h-11 rounded-xl border-2 border-white/20 bg-white/10 backdrop-blur-sm text-white placeholder:text-white/60 px-4 outline-none focus:border-[#003CF0] transition-colors" 
+            className="h-11 rounded-xl border border-[rgb(150_175_255/0.16)] bg-black/40 text-white placeholder:text-white/40 px-4 outline-none focus:border-[#4d7bff] focus:ring-2 focus:ring-[#4d7bff]/30 transition-colors" 
           />
         </div>
         <div className="flex flex-col gap-2 md:col-span-2">
@@ -92,7 +92,7 @@ const ContactForm = ({
             type="email" 
             required 
             placeholder={t('emailPlaceholder')} 
-            className="h-11 rounded-xl border-2 border-white/20 bg-white/10 backdrop-blur-sm text-white placeholder:text-white/60 px-4 outline-none focus:border-[#003CF0] transition-colors" 
+            className="h-11 rounded-xl border border-[rgb(150_175_255/0.16)] bg-black/40 text-white placeholder:text-white/40 px-4 outline-none focus:border-[#4d7bff] focus:ring-2 focus:ring-[#4d7bff]/30 transition-colors" 
           />
         </div>
         <div className="flex flex-col gap-2 md:col-span-2">
@@ -103,14 +103,14 @@ const ContactForm = ({
             required 
             placeholder={t('messagePlaceholder')} 
             rows={6} 
-            className="rounded-xl border-2 border-white/20 bg-white/10 backdrop-blur-sm text-white placeholder:text-white/60 p-4 outline-none focus:border-[#003CF0] transition-colors resize-none" 
+            className="rounded-xl border border-[rgb(150_175_255/0.16)] bg-black/40 text-white placeholder:text-white/40 p-4 outline-none focus:border-[#4d7bff] focus:ring-2 focus:ring-[#4d7bff]/30 transition-colors resize-none" 
           />
         </div>
         <div className="md:col-span-2 flex justify-end">
           <Button 
             type="submit"
             disabled={sending}
-            className="w-fit bg-[#003CF0] hover:bg-[#0034D0] text-white px-8 py-6 rounded-full font-semibold text-base hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="btn-glow w-fit px-8 py-6 rounded-full font-semibold text-base hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {sending ? t('sending') : t('send')}
           </Button>

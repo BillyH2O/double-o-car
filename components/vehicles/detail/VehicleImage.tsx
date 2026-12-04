@@ -5,30 +5,24 @@ interface VehicleImageProps {
   vehicle: Vehicle
 }
 
+/** Photo du véhicule dans une carte à hauteur limitée (pas de photo géante sur grand écran). */
 export function VehicleImage({ vehicle }: VehicleImageProps) {
   return (
-    <div className="rounded-2xl sm:rounded-3xl p-4 sm:p-12">
-      <div className="relative w-full aspect-video flex items-end justify-center">
-        {/* Ellipse en arrière-plan, positionnée en bas */}
-        <div className="absolute -bottom-4 sm:-bottom-6 md:-bottom-8 left-1/2 -translate-x-1/2 w-full h-[40%]">
-          <Image 
-            src="/elipse.png" 
-            alt="" 
-            fill 
-            className="object-contain opacity-60" 
-          />
+    <div className="glass relative overflow-hidden rounded-2xl px-4 pb-6 pt-4 sm:px-8 sm:pb-8 sm:pt-6">
+      <div className="pointer-events-none absolute inset-x-[15%] bottom-[8%] h-1/2 rounded-full bg-[#003CF0]/35 blur-[70px]" />
+      <div className="relative mx-auto h-[200px] w-full sm:h-[280px] lg:h-[320px]">
+        <div className="absolute inset-x-[8%] -bottom-3 h-[30%]">
+          <Image src="/elipse.png" alt="" fill className="object-contain opacity-70 mix-blend-screen" />
         </div>
-        {/* Image de la voiture au-dessus de l'ellipse */}
-        <div className="relative w-full h-full z-10 flex items-end justify-center">
-          <Image
-            src={vehicle.image}
-            alt={`${vehicle.brand} ${vehicle.model}`}
-            fill
-            className="object-contain rounded-xl"
-          />
-        </div>
+        <Image
+          src={vehicle.image}
+          alt={`${vehicle.brand} ${vehicle.model}`}
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 720px"
+          className="relative z-10 object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
+        />
       </div>
     </div>
   )
 }
-

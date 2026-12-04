@@ -118,8 +118,8 @@ export function BookingForm({ vehicles, booking, defaults, mutate, onClose, onDo
           </Field>
         </div>
 
-        <fieldset className="space-y-3 rounded-2xl bg-white/[0.04] p-3.5 ring-1 ring-white/[0.08]">
-          <legend className="px-1 text-[11px] font-semibold uppercase tracking-wider text-white/45">Client</legend>
+        <fieldset className="space-y-3 rounded-2xl bg-tint/[0.04] p-3.5 ring-1 ring-tint/[0.08]">
+          <legend className="px-1 text-[11px] font-semibold uppercase tracking-wider text-ink/45">Client</legend>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Prénom"><input className={inputCls} value={form.firstName} onChange={set('firstName')} autoComplete="off" /></Field>
             <Field label="Nom"><input className={inputCls} value={form.lastName} onChange={set('lastName')} autoComplete="off" /></Field>
@@ -130,8 +130,8 @@ export function BookingForm({ vehicles, booking, defaults, mutate, onClose, onDo
           </div>
         </fieldset>
 
-        <fieldset className="space-y-3 rounded-2xl bg-white/[0.04] p-3.5 ring-1 ring-white/[0.08]">
-          <legend className="px-1 text-[11px] font-semibold uppercase tracking-wider text-white/45">Tarif et paiement</legend>
+        <fieldset className="space-y-3 rounded-2xl bg-tint/[0.04] p-3.5 ring-1 ring-tint/[0.08]">
+          <legend className="px-1 text-[11px] font-semibold uppercase tracking-wider text-ink/45">Tarif et paiement</legend>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Montant (€)" hint={vehicle ? `${days} j × ${money(vehicle.pricePerDay)} = ${money(suggested)}` : undefined}>
               <input type="number" step="0.01" min={0} className={inputCls} value={form.totalPrice} placeholder={String(suggested || '')} onChange={set('totalPrice')} />
@@ -163,7 +163,7 @@ export function BookingForm({ vehicles, booking, defaults, mutate, onClose, onDo
                   className={`rounded-xl px-3 py-2.5 text-sm font-semibold ring-1 ring-inset transition-colors ${
                     form.status === s
                       ? s === 'CONFIRMED' ? 'bg-orange-500 text-white ring-orange-400' : 'bg-yellow-300 text-yellow-950 ring-yellow-200'
-                      : 'bg-white/[0.06] text-white/70 ring-white/10 hover:bg-white/10'
+                      : 'bg-tint/[0.06] text-ink/70 ring-tint/10 hover:bg-tint/10'
                   }`}
                 >
                   {s === 'CONFIRMED' ? 'Confirmée' : 'En attente'}
