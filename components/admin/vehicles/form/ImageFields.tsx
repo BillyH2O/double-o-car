@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- aperçus d'admin : URL quelconques (Blob, anciens liens), pas d'optimisation utile */
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { VehicleFormData } from "@/lib/services/vehicleService"
 import { uploadVehicleImage } from "@/lib/imageUpload"
 
@@ -29,6 +29,7 @@ export function ImageFields({ formData, updateField, addImage, removeImage }: Im
   const [showLinks, setShowLinks] = useState(false)
   const [newLink, setNewLink] = useState("")
   const [dragOver, setDragOver] = useState<"main" | "gallery" | null>(null)
+  const [showLibrary, setShowLibrary] = useState(false)
   const mainInput = useRef<HTMLInputElement>(null)
   const galleryInput = useRef<HTMLInputElement>(null)
   const seq = useRef(0)
@@ -228,6 +229,26 @@ export function ImageFields({ formData, updateField, addImage, removeImage }: Im
           </button>
         </div>
         <input ref={galleryInput} type="file" accept={ACCEPT} multiple className="hidden" onChange={onPick("gallery")} />
+
+        <button
+          type="button"
+          onClick={() => setShowLibrary((s) => !s)}
+          className="mt-3 inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm font-semibold text-white/80 font-montserrat hover:bg-white/10 hover:text-white"
+        >
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.6-4.6a2 2 0 012.8 0L16 16m-2-2l1.6-1.6a2 2 0 012.8 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          {showLibrary ? "Fermer les photos du site" : "Photos déjà sur le site"}
+        </button>
+        {showLibrary && (
+          <PhotoLibrary
+            selected={[formData.image, ...formData.images].filter(Boolean)}
+            onPick={(url) => {
+              if (!formData.image) updateField("image", url)
+              else addImage(url)
+            }}
+          />
+        )}
       </div>
 
       {error && (
@@ -268,6 +289,84 @@ function Spinner({ label }: { label?: string }) {
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
       <span className="h-7 w-7 animate-spin rounded-full border-2 border-white/30 border-t-white" />
       {label && <span className="text-sm font-semibold text-white font-montserrat">{label}</span>}
+    </div>
+  )
+}
+
+interface LibraryPhoto {
+  url: string
+  usedBy: string[]
+}
+
+/** Photos déjà présentes sur le site (autres véhicules, envois précédents) : un clic les ajoute. */
+function PhotoLibrary({ selected, onPick }: { selected: string[]; onPick: (url: string) => void }) {
+  const [photos, setPhotos] = useState<LibraryPhoto[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [broken, setBroken] = useState<Set<string>>(() => new Set())
+
+  useEffect(() => {
+    let alive = true
+    fetch("/api/admin/photos", { cache: "no-store" })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(data.error || `Erreur ${res.status}`)
+        if (alive) setPhotos(data.photos as LibraryPhoto[])
+      })
+      .catch((err) => alive && setError(err instanceof Error ? err.message : "Chargement impossible"))
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const visible = photos?.filter((p) => !broken.has(p.url)) ?? []
+
+  return (
+    <div className="mt-3 rounded-2xl border border-white/15 bg-white/[0.03] p-3">
+      <p className="mb-3 text-xs text-white/50 font-montserrat">
+        Cliquez sur une photo pour l&apos;ajouter{selected.length ? " à la galerie" : " comme photo principale"}.
+      </p>
+      {error ? (
+        <p className="text-sm text-red-200 font-montserrat">{error}</p>
+      ) : !photos ? (
+        <div className="relative h-24">
+          <Spinner />
+        </div>
+      ) : visible.length === 0 ? (
+        <p className="text-sm text-white/60 font-montserrat">Aucune photo pour l&apos;instant.</p>
+      ) : (
+        <div className="grid max-h-80 grid-cols-3 gap-3 overflow-y-auto sm:grid-cols-4 md:grid-cols-5">
+          {visible.map((p) => {
+            const used = selected.includes(p.url)
+            return (
+              <button
+                key={p.url}
+                type="button"
+                disabled={used}
+                onClick={() => onPick(p.url)}
+                title={p.usedBy.length ? `Utilisée par : ${p.usedBy.join(", ")}` : "Photo envoyée, pas encore utilisée"}
+                className="group relative aspect-square overflow-hidden rounded-xl bg-black/30 ring-1 ring-white/10 transition hover:ring-2 hover:ring-blue-400 disabled:cursor-default disabled:hover:ring-white/10"
+              >
+                <img
+                  src={p.url}
+                  alt=""
+                  loading="lazy"
+                  onError={() => setBroken((b) => new Set(b).add(p.url))}
+                  className={`h-full w-full object-cover ${used ? "opacity-40" : ""}`}
+                />
+                {used ? (
+                  <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold text-white font-montserrat">
+                    ✓ Déjà ajoutée
+                  </span>
+                ) : (
+                  <span className="absolute inset-x-0 bottom-0 truncate bg-black/60 px-1.5 py-1 text-[10px] text-white/80 font-montserrat">
+                    {p.usedBy[0] ?? "Non utilisée"}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
