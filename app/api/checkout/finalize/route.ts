@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { stripe, isStripeConfigured } from '@/lib/stripe'
 import type Stripe from 'stripe'
+import { contractNumberFor } from '@/lib/fleet/availability'
 
 export async function GET(req: NextRequest) {
   try {
@@ -59,6 +60,10 @@ export async function GET(req: NextRequest) {
 
     // Mettre à jour la réservation
     console.log('[checkout/finalize] Mise à jour de la réservation:', bookingId)
+    // La page de succès peut être rechargée : ne pas ramener à "confirmée" une location déjà partie ou rendue
+    const existing = await prisma.booking.findUnique({ where: { id: bookingId }, select: { status: true } })
+    const alreadyHandled = existing !== null && existing.status !== 'PENDING'
+
     const booking = await prisma.booking.update({
       where: { id: bookingId },
       data: {
@@ -67,12 +72,22 @@ export async function GET(req: NextRequest) {
         guestLastName: lastName || undefined,
         guestPhone: cd?.phone || undefined,
         stripePaymentIntentId: paymentIntentId || undefined,
-        status: 'CONFIRMED',
+        ...(!alreadyHandled && {
+          status: 'CONFIRMED' as const,
+          amountPaid: (session.amount_total ?? 0) / 100,
+        }),
       },
       include: {
         vehicle: true,
       },
     })
+
+    if (!booking.contractNumber) {
+      await prisma.booking.update({
+        where: { id: booking.id },
+        data: { contractNumber: contractNumberFor(booking.id, booking.startDate) },
+      })
+    }
 
     console.log('[checkout/finalize] Réservation mise à jour avec succès:', {
       bookingId: booking.id,

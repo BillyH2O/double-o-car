@@ -8,6 +8,21 @@ interface BasicInfoFieldsProps {
 export function BasicInfoFields({ formData, updateField }: BasicInfoFieldsProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="md:col-span-2">
+        <label htmlFor="licensePlate" className="block text-white font-montserrat font-semibold mb-2">Immatriculation</label>
+        <input
+          id="licensePlate"
+          type="text"
+          value={formData.licensePlate}
+          onChange={(e) => updateField('licensePlate', e.target.value.toUpperCase())}
+          placeholder="Ex : 50865-D-26"
+          autoComplete="off"
+          spellCheck={false}
+          className="w-full md:w-1/2 px-4 py-2 rounded-lg bg-white/20 text-white font-mono tracking-wider uppercase placeholder:normal-case placeholder:font-montserrat placeholder:tracking-normal placeholder:text-white/40 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <p className="mt-1 text-xs text-white/50 font-montserrat">Visible uniquement dans l&apos;admin (planning, réservations), jamais sur le site.</p>
+      </div>
+
       <div>
         <label className="block text-white font-montserrat font-semibold mb-2">Modèle *</label>
         <input

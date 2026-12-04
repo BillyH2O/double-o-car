@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { generateSlug } from '@/lib/utils/slug'
+import { findPlateOwner, normalizePlate, plateTakenMessage } from '@/lib/vehiclePlate'
 
 // GET - Récupérer tous les véhicules
 export async function GET() {
@@ -46,6 +47,7 @@ export async function POST(req: NextRequest) {
       isAvailable,
       translations,
     } = body
+    const licensePlate = normalizePlate(body.licensePlate)
 
     // Validation des champs requis
     if (!brand || !model || !year || !pricePerDay || !fuelType || !transmission || !seats || !doors || !image) {
@@ -53,6 +55,13 @@ export async function POST(req: NextRequest) {
         { error: 'Champs requis manquants' },
         { status: 400 }
       )
+    }
+
+    if (licensePlate) {
+      const owner = await findPlateOwner(licensePlate)
+      if (owner) {
+        return NextResponse.json({ error: plateTakenMessage(owner) }, { status: 409 })
+      }
     }
 
     // Générer le slug
@@ -98,6 +107,7 @@ export async function POST(req: NextRequest) {
           bio: bio || null,
           features: features || [],
           isAvailable: isAvailable !== undefined ? isAvailable : true,
+          licensePlate,
           slug: uniqueSlug,
         },
       })
@@ -147,6 +157,7 @@ export async function POST(req: NextRequest) {
         bio: bio || null,
         features: features || [],
         isAvailable: isAvailable !== undefined ? isAvailable : true,
+        licensePlate,
         slug,
       },
     })

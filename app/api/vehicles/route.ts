@@ -150,7 +150,7 @@ export async function GET(request: Request) {
       
       // Retirer les relations non nécessaires pour la réponse
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { translations: _translations, bookings: _bookings, availability: _availability, ...vehicleData } = vehicleWithTranslation as { [key: string]: unknown }
+      const { translations: _translations, bookings: _bookings, availability: _availability, licensePlate: _licensePlate, agency: _agency, ...vehicleData } = vehicleWithTranslation as { [key: string]: unknown }
       return vehicleData
     })
 

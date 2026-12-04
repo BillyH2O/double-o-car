@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { stripe, isStripeConfigured } from '@/lib/stripe'
 import { COMPANY } from '@/lib/legal/company'
+import { assertVehicleFree, FleetConflictError, lockVehicle } from '@/lib/fleet/availability'
 
 function getBaseUrl() {
   // En production, utiliser l'URL du site déployé
@@ -70,18 +71,31 @@ export async function POST(req: NextRequest) {
     const pricePerDay = Number(vehicle.pricePerDay)
     const totalPrice = pricePerDay * days
 
-    // Créer une réservation en attente dans la base de données
-    const booking = await prisma.booking.create({
-      data: {
-        vehicleId: vehicle.id,
-        startDate: start,
-        endDate: end,
-        totalPrice: totalPrice,
-        status: 'PENDING',
-        pickupLocation: pickupLocation || undefined,
-        dropoffLocation: returnLocation || undefined,
-      },
-    })
+    // Créer une réservation en attente, seulement si le véhicule est libre sur la période
+    // (contrôle et création dans la même transaction, véhicule verrouillé : pas de double réservation)
+    let booking
+    try {
+      booking = await prisma.$transaction(async (tx) => {
+        await lockVehicle(tx, vehicle.id)
+        await assertVehicleFree(tx, { vehicleId: vehicle.id, start, end })
+        return tx.booking.create({
+          data: {
+            vehicleId: vehicle.id,
+            startDate: start,
+            endDate: end,
+            totalPrice: totalPrice,
+            status: 'PENDING',
+            pickupLocation: pickupLocation || undefined,
+            dropoffLocation: returnLocation || undefined,
+          },
+        })
+      })
+    } catch (err) {
+      if (err instanceof FleetConflictError) {
+        return new Response('Vehicle not available for these dates', { status: 409 })
+      }
+      throw err
+    }
 
     // Si Stripe n'est pas configuré, rediriger vers WhatsApp
     if (!isStripeConfigured() || !stripe) {

@@ -10,14 +10,11 @@ interface AdminHeaderProps {
 }
 
 export function AdminHeader({ title, backUrl, rightAction }: AdminHeaderProps) {
-  const btnNameDesktop = "Retour au site"
-  const btnNameMobile = "Retour"
-  const btnName = typeof window !== "undefined" && window.innerWidth < 600 ? btnNameMobile : btnNameDesktop
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-sm border-b border-white/10">
       <div className="container mx-auto flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
         {/* Logo */}
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-4">
         <Link href="/admin" className="flex items-center">
           <Image 
             src="/logo.png" 
@@ -29,7 +26,7 @@ export function AdminHeader({ title, backUrl, rightAction }: AdminHeaderProps) {
         </Link>
         
         {/* Titre au centre */}
-          <h1 className="text-white text-sm sm:text-xl font-montserrat font-bold">{title}</h1>
+          <h1 className="truncate text-white text-sm sm:text-xl font-montserrat font-bold">{title}</h1>
         </div>
         {/* Bouton retour au site */}
         <div className="flex items-center gap-4">
@@ -38,7 +35,8 @@ export function AdminHeader({ title, backUrl, rightAction }: AdminHeaderProps) {
             href={backUrl || "/"}
             className="bg-red-900 hover:bg-red-800 text-white px-4 py-2 rounded-lg font-montserrat font-semibold text-sm transition-colors"
           >
-            {btnName}
+            <span className="sm:hidden">Retour</span>
+            <span className="hidden sm:inline">Retour au site</span>
           </Link>
         </div>
       </div>

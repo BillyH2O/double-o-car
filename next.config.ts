@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "*.cloudinary.com",
       },
+      {
+        // Photos envoyées depuis l'admin (Vercel Blob)
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+      },
     ],
   },
 };

@@ -31,6 +31,9 @@ export interface Vehicle {
   bio: string | null
   features: string[]
   isAvailable: boolean
+  licensePlate?: string | null
+  category?: string | null
+  agency?: string | null
   createdAt: Date | string
   updatedAt: Date | string
 }

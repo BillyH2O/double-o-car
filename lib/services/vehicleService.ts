@@ -23,6 +23,7 @@ export interface VehicleFormData {
   bio: string
   features: string[]
   isAvailable: boolean
+  licensePlate: string
   translations: VehicleTranslation[]
 }
 
@@ -42,6 +43,7 @@ export interface VehiclePayload {
   bio: string
   features: string[]
   isAvailable: boolean
+  licensePlate: string | null
   translations?: VehicleTranslation[]
 }
 
@@ -101,6 +103,7 @@ class VehicleService {
       pricePerMonth: formData.pricePerMonth ? parseFloat(formData.pricePerMonth) : null,
       seats: parseInt(formData.seats),
       doors: parseInt(formData.doors),
+      licensePlate: formData.licensePlate.trim() || null,
       translations: formData.translations.filter(t => t.bio || t.features.length > 0),
     }
   }
@@ -127,6 +130,7 @@ class VehicleService {
       bio: vehicle.bio || '',
       features: vehicle.features || [],
       isAvailable: vehicle.isAvailable,
+      licensePlate: vehicle.licensePlate ?? '',
       translations: [
         {
           locale: 'en',

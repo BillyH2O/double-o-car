@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { isVehicleFree } from '@/lib/fleet/availability'
 
 export async function GET(
   request: Request,
@@ -21,20 +22,7 @@ export async function GET(
     // Récupérer le véhicule avec ses relations
     const vehicle = await prisma.vehicle.findUnique({
       where: { slug },
-      include: {
-        bookings: {
-          where: {
-            status: {
-              in: ['CONFIRMED', 'ACTIVE', 'COMPLETED'], // Exclure PENDING et CANCELLED
-            },
-          },
-        },
-        availability: {
-          where: {
-            isAvailable: false,
-          },
-        },
-      },
+      select: { id: true, isAvailable: true },
     })
 
     if (!vehicle) {
@@ -55,51 +43,15 @@ export async function GET(
     const start = new Date(startDate)
     const end = new Date(endDate)
 
-    // Vérifier les réservations qui chevauchent la période
-    const hasConflictingBooking = vehicle.bookings.some((booking: { startDate: Date | string; endDate: Date | string }) => {
-      const bookingStart = new Date(booking.startDate)
-      const bookingEnd = new Date(booking.endDate)
-
-      return (
-        (bookingStart <= start && bookingEnd >= start) ||
-        (bookingStart >= start && bookingStart <= end) ||
-        (bookingStart <= start && bookingEnd >= end)
-      )
-    })
-
-    if (hasConflictingBooking) {
+    // Même contrôle que le planning admin et le paiement : réservations confirmées, en cours,
+    // en attente, retards (véhicule pas encore rendu) et immobilisations.
+    const check = await isVehicleFree(prisma, { vehicleId: vehicle.id, start, end })
+    if (!check.available) {
       return NextResponse.json({
         available: false,
-        reason: 'Véhicule déjà réservé pour cette période',
-      })
-    }
-
-    // Vérifier les périodes d'indisponibilité
-    const hasUnavailability = vehicle.availability.some((period: { startDate: Date | string; endDate: Date | string; reason?: string | null }) => {
-      const periodStart = new Date(period.startDate)
-      const periodEnd = new Date(period.endDate)
-
-      return (
-        (periodStart <= start && periodEnd >= start) ||
-        (periodStart >= start && periodStart <= end) ||
-        (periodStart <= start && periodEnd >= end)
-      )
-    })
-
-    if (hasUnavailability) {
-      const unavailablePeriod = vehicle.availability.find((period: { startDate: Date | string; endDate: Date | string; reason?: string | null }) => {
-        const periodStart = new Date(period.startDate)
-        const periodEnd = new Date(period.endDate)
-        return (
-          (periodStart <= start && periodEnd >= start) ||
-          (periodStart >= start && periodStart <= end) ||
-          (periodStart <= start && periodEnd >= end)
-        )
-      })
-      
-      return NextResponse.json({
-        available: false,
-        reason: unavailablePeriod?.reason || 'Véhicule indisponible pour cette période',
+        reason: check.reason?.startsWith('Ce véhicule est indisponible')
+          ? 'Véhicule indisponible pour cette période'
+          : 'Véhicule déjà réservé pour cette période',
       })
     }
 

@@ -41,7 +41,11 @@ export async function GET(
     // Transformer le véhicule avec la traduction pour la locale demandée
     const vehicleWithTranslation = transformVehicleWithTranslation(vehicle, locale)
 
-    return NextResponse.json(vehicleWithTranslation)
+    // L'immatriculation et l'agence restent internes à l'admin
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { licensePlate: _licensePlate, agency: _agency, ...publicVehicle } = vehicleWithTranslation as typeof vehicleWithTranslation & { licensePlate?: unknown; agency?: unknown }
+
+    return NextResponse.json(publicVehicle)
   } catch (error) {
     console.error('Erreur lors de la récupération du véhicule:', error)
     return NextResponse.json(

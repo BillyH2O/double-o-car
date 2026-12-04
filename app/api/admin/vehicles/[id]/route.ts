@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { generateSlug } from '@/lib/utils/slug'
+import { findPlateOwner, normalizePlate, plateTakenMessage } from '@/lib/vehiclePlate'
 
 // GET - Récupérer un véhicule par ID
 export async function GET(
@@ -74,6 +75,15 @@ export async function PUT(
       )
     }
 
+    // Immatriculation : absente du corps = inchangée, vide = retirée
+    const licensePlate = body.licensePlate === undefined ? undefined : normalizePlate(body.licensePlate)
+    if (licensePlate) {
+      const owner = await findPlateOwner(licensePlate, id)
+      if (owner) {
+        return NextResponse.json({ error: plateTakenMessage(owner) }, { status: 409 })
+      }
+    }
+
     // Trouver ou créer la marque si elle a changé
     let brandId: string | null = null
     const finalBrand = brand || existingVehicle.brand
@@ -129,6 +139,7 @@ export async function PUT(
         ...(bio !== undefined && { bio }),
         ...(features !== undefined && { features }),
         ...(isAvailable !== undefined && { isAvailable }),
+        ...(licensePlate !== undefined && { licensePlate }),
         slug: finalSlug,
       },
     })

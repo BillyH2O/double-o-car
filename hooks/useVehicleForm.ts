@@ -18,6 +18,7 @@ const initialFormData: VehicleFormData = {
   bio: '',
   features: [],
   isAvailable: true,
+  licensePlate: '',
   translations: [
     { locale: 'en', bio: '', features: [] },
     { locale: 'nl', bio: '', features: [] },

@@ -6,6 +6,26 @@ export function AdminDashboard() {
 
   return (
     <div className="space-y-6">
+      {/* Centre de pilotage de la flotte */}
+      <button
+        onClick={() => router.push('/admin/planning')}
+        className="group relative w-full overflow-hidden rounded-2xl bg-linear-to-r from-[#003CF0] to-[#2a5bff] p-6 sm:p-8 text-left text-white shadow-[0_20px_50px_-20px_rgba(0,60,240,0.9)] transition-transform hover:-translate-y-0.5 hover:cursor-pointer"
+      >
+        <div className="flex items-center justify-between gap-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/70">Centre de pilotage</p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-montserrat font-semibold">Planning de la flotte</h2>
+            <p className="mt-2 max-w-md text-sm text-white/80 font-montserrat">
+              Disponibilités en temps réel, locations en cours, départs et retours du jour, retards.
+            </p>
+          </div>
+          <svg className="h-12 w-12 shrink-0 opacity-90 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="17" rx="2" />
+            <path strokeLinecap="round" d="M3 9h18M8 2v4M16 2v4M7 13h6M10 17h7" />
+          </svg>
+        </div>
+      </button>
+
       {/* Statistiques globales */}
       <GlobalStats />
 

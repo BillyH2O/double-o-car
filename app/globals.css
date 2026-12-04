@@ -260,3 +260,18 @@ body {
 html.cookie-banner-visible .whatsapp-float {
   bottom: 12rem;
 }
+/* Planning de flotte (admin) */
+.fleet-stripes {
+  background-color: rgb(71 85 105);
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0 7px, transparent 7px 14px);
+}
+@keyframes fleet-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0); }
+}
+.fleet-pulse {
+  animation: fleet-pulse 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleet-pulse { animation: none; }
+}

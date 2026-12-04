@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useAdminVehicles } from "@/hooks/useAdminVehicles"
 import { useDeleteVehicle } from "@/hooks/useDeleteVehicle"
@@ -12,6 +13,28 @@ export default function AdminVehiclesPage() {
   const router = useRouter()
   const { vehicles, loading, error, refetch } = useAdminVehicles()
   const { deleteVehicle } = useDeleteVehicle()
+  const [duplicatingId, setDuplicatingId] = useState<string | null>(null)
+  const [highlightId, setHighlightId] = useState<string | null>(null)
+
+  const handleDuplicate = async (id: string) => {
+    setDuplicatingId(id)
+    try {
+      const res = await fetch(`/api/admin/vehicles/${id}/duplicate`, { method: 'POST' })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'Impossible de dupliquer ce véhicule')
+      await refetch()
+      setHighlightId(data.id)
+      // Amène la copie à l'écran, puis retire la mise en évidence
+      setTimeout(() => {
+        document.getElementById(`vehicle-${data.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }, 100)
+      setTimeout(() => setHighlightId(null), 2500)
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Impossible de dupliquer ce véhicule')
+    } finally {
+      setDuplicatingId(null)
+    }
+  }
 
   const handleDelete = async (id: string) => {
     if (confirm('Êtes-vous sûr de vouloir supprimer ce véhicule ?')) {
@@ -53,7 +76,13 @@ export default function AdminVehiclesPage() {
                   + Ajouter
                 </button>
               </div>
-              <VehiclesTable vehicles={vehicles} onDelete={handleDelete} />
+              <VehiclesTable
+                vehicles={vehicles}
+                onDelete={handleDelete}
+                onDuplicate={handleDuplicate}
+                duplicatingId={duplicatingId}
+                highlightId={highlightId}
+              />
             </div>
           )}
         </div>
