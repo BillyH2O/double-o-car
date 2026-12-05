@@ -20,7 +20,7 @@ export default function Home() {
       <Navbar />
 
       {/* Hero Section */}
-      <div className="flex flex-col items-center justify-center gap-24 lg:gap-10">
+      <div className="flex flex-col items-center justify-center gap-8 sm:gap-14 md:gap-20 lg:gap-10">
         
         <HeroSection3 
           backgroundImage="/hero1.png"

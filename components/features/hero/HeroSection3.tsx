@@ -21,7 +21,7 @@ const HeroSection3 = ({
 }: HeroSectionProps) => {
   return (
     <section 
-      className="hero-bg relative w-full bg-cover bg-center cn mb-24 max-h-[350px] sm:max-h-[500px] md:max-h-[600px] pb-28 sm:pb-16 md:pb-36 lg:mb-0 lg:flex lg:max-h-none lg:min-h-[min(100svh,960px)] lg:flex-col lg:justify-center lg:pb-20"
+      className="hero-bg relative w-full bg-cover bg-center cn pb-6 sm:pb-10 md:pb-14 lg:flex lg:max-h-none lg:min-h-[min(100svh,960px)] lg:flex-col lg:justify-center lg:pb-20"
       style={{
         backgroundImage: `url('${backgroundImage}')`,
         ['--hero-light' as string]: lightBackgroundImage ? `url('${lightBackgroundImage}')` : 'none',

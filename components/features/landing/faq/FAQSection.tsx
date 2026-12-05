@@ -1,13 +1,13 @@
 'use client'
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { DynamicIcon, type IconName } from 'lucide-react/dynamic'
+import { Car, CreditCard, FileText, MapPin, ShieldCheck, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 
 type FAQItem = {
     id: string
-    icon: IconName
+    icon: LucideIcon
     question: string
     answer: string
 }
@@ -17,31 +17,31 @@ export default function FAQsThree() {
     const faqItems: FAQItem[] = [
         {
             id: 'item-1',
-            icon: 'clock',
+            icon: MapPin,
             question: t('items.0.question'),
             answer: t('items.0.answer'),
         },
         {
             id: 'item-2',
-            icon: 'credit-card',
+            icon: FileText,
             question: t('items.1.question'),
             answer: t('items.1.answer'),
         },
         {
             id: 'item-3',
-            icon: 'truck',
+            icon: Car,
             question: t('items.2.question'),
             answer: t('items.2.answer'),
         },
         {
             id: 'item-4',
-            icon: 'globe',
+            icon: CreditCard,
             question: t('items.3.question'),
             answer: t('items.3.answer'),
         },
         {
             id: 'item-5',
-            icon: 'package',
+            icon: ShieldCheck,
             question: t('items.4.question'),
             answer: t('items.4.answer'),
         },
@@ -71,17 +71,17 @@ export default function FAQsThree() {
                                     className="glass rounded-2xl border px-4 last:border-b data-[state=open]:border-[#4d7bff]/40">
                                     <AccordionTrigger className="cursor-pointer items-center py-5 hover:no-underline dark:text-white">
                                         <div className="flex items-center gap-3">
-                                            <div className="flex size-8 rounded-lg bg-[#003CF0]/20 ring-1 ring-[#4d7bff]/40">
-                                                <DynamicIcon
-                                                    name={item.icon}
-                                                    className="m-auto size-4 text-[#9db4ff]"
+                                            <div className="keep-white flex size-9 shrink-0 rounded-xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] text-white shadow-[0_8px_24px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20">
+                                                <item.icon
+                                                    aria-hidden
+                                                    className="m-auto size-4"
                                                 />
                                             </div>
                                             <span className="text-base dark:text-white">{item.question}</span>
                                         </div>
                                     </AccordionTrigger>
                                     <AccordionContent className="pb-5">
-                                        <div className="pl-11 pr-2">
+                                        <div className="pl-12 pr-2">
                                             <p className="text-base leading-relaxed text-white/70">{item.answer}</p>
                                         </div>
                                     </AccordionContent>

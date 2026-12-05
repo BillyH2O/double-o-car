@@ -77,7 +77,7 @@ export default function AboutPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="glass rounded-xl p-6 border border-white/20">
-              <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 flex items-center justify-center mb-4 mx-auto">
+              <div className="keep-white w-20 h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 flex items-center justify-center mb-4 mx-auto">
                 <span className="text-white text-2xl font-bold font-montserrat">B</span>
               </div>
               <h3 className="text-xl font-bold font-montserrat text-white text-center mb-2">
@@ -92,7 +92,7 @@ export default function AboutPage() {
             </div>
 
             <div className="glass rounded-xl p-6 border border-white/20">
-              <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 flex items-center justify-center mb-4 mx-auto">
+              <div className="keep-white w-20 h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 flex items-center justify-center mb-4 mx-auto">
                 <span className="text-white text-2xl font-bold font-montserrat">A</span>
               </div>
               <h3 className="text-xl font-bold font-montserrat text-white text-center mb-2">
@@ -107,7 +107,7 @@ export default function AboutPage() {
             </div>
 
             <div className="glass rounded-xl p-6 border border-white/20">
-              <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 flex items-center justify-center mb-4 mx-auto">
+              <div className="keep-white w-20 h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 flex items-center justify-center mb-4 mx-auto">
                 <span className="text-white text-2xl font-bold font-montserrat">H</span>
               </div>
               <h3 className="text-xl font-bold font-montserrat text-white text-center mb-2">
@@ -122,7 +122,7 @@ export default function AboutPage() {
             </div>
 
             <div className="glass rounded-xl p-6 border border-white/20">
-              <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 flex items-center justify-center mb-4 mx-auto">
+              <div className="keep-white w-20 h-20 rounded-2xl bg-linear-to-br from-[#003CF0] to-[#3d6bff] shadow-[0_12px_40px_-8px_rgba(0,60,240,0.9)] ring-1 ring-white/20 flex items-center justify-center mb-4 mx-auto">
                 <span className="text-white text-2xl font-bold font-montserrat">K</span>
               </div>
               <h3 className="text-xl font-bold font-montserrat text-white text-center mb-2">
