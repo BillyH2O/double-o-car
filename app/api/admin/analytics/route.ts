@@ -2,13 +2,13 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { isBookingMirror } from '@/lib/fleet/availability'
 import { requireAdmin } from '@/lib/fleet/server'
-import { RANGES, computeAnalytics, type AnalyticsRange } from '@/lib/analytics/compute'
+import { computeAnalytics, isAnalyticsRange, type AnalyticsRange } from '@/lib/analytics/compute'
 
 export const dynamic = 'force-dynamic'
 
 /**
  * GET /api/admin/analytics?range=30d&tz=-60
- * range : 7d | 30d | 90d | 12m | ytd
+ * range : 7d | 30d | 90d | 12m | ytd | AAAA-MM (un mois précis)
  * tz : décalage du fuseau de l'administrateur en minutes (Date#getTimezoneOffset)
  */
 export async function GET(request: Request) {
@@ -17,8 +17,8 @@ export async function GET(request: Request) {
 
   try {
     const { searchParams } = new URL(request.url)
-    const rangeParam = searchParams.get('range') as AnalyticsRange | null
-    const range: AnalyticsRange = rangeParam && RANGES.includes(rangeParam) ? rangeParam : '30d'
+    const rangeParam = searchParams.get('range')
+    const range: AnalyticsRange = isAnalyticsRange(rangeParam) ? rangeParam : '30d'
     const tz = Number(searchParams.get('tz'))
     const tzOffsetMin = Number.isFinite(tz) && Math.abs(tz) <= 14 * 60 ? tz : 0
 

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowUpRight, BarChart3, CalendarRange, Car, ClipboardList } from "lucide-react"
 import { GlobalStats } from "./GlobalStats"
+import { TodayIndicators } from "./TodayIndicators"
 
 export function AdminDashboard() {
   return (
@@ -24,6 +25,9 @@ export function AdminDashboard() {
           </span>
         </div>
       </Link>
+
+      {/* Activité du jour */}
+      <TodayIndicators />
 
       {/* Statistiques globales */}
       <GlobalStats />

@@ -13,7 +13,13 @@
 import { effectiveEnd, effectiveStart, isLiveBooking, type FleetBookingLike } from '@/lib/fleet/status'
 
 export const RANGES = ['7d', '30d', '90d', '12m', 'ytd'] as const
-export type AnalyticsRange = (typeof RANGES)[number]
+/** Période glissante, ou un mois calendaire précis au format AAAA-MM (ex. 2026-11). */
+export type AnalyticsRange = (typeof RANGES)[number] | `${number}-${number}`
+
+const MONTH_RE = /^(\d{4})-(0[1-9]|1[0-2])$/
+export const isMonthRange = (r: string): r is `${number}-${number}` => MONTH_RE.test(r)
+export const isAnalyticsRange = (r: string | null): r is AnalyticsRange =>
+  !!r && ((RANGES as readonly string[]).includes(r) || isMonthRange(r))
 export type Granularity = 'day' | 'week' | 'month'
 
 const DAY = 86_400_000
@@ -122,6 +128,13 @@ export function rangeBounds(range: AnalyticsRange, now: number, tzOffsetMin: num
   const today = dayOf(now)
   const endDay = today + 1 // exclusif
   let startDay: number
+  if (isMonthRange(range)) {
+    // Mois calendaire : du 1er au dernier jour inclus, comparé aux jours qui le précèdent
+    const [y, m] = range.split('-').map(Number)
+    const first = fromWall(new Date(Date.UTC(y, m - 1, 1)))
+    const next = fromWall(new Date(Date.UTC(y, m, 1)))
+    return { startDay: first, endDay: next, length: next - first, granularity: 'day' as Granularity }
+  }
   switch (range) {
     case '7d':
       startDay = endDay - 7
@@ -142,6 +155,8 @@ export function rangeBounds(range: AnalyticsRange, now: number, tzOffsetMin: num
       startDay = fromWall(new Date(Date.UTC(w.getUTCFullYear(), 0, 1)))
       break
     }
+    default:
+      startDay = endDay - 30
   }
   const length = endDay - startDay
   const granularity: Granularity =
@@ -359,10 +374,10 @@ export function computeAnalytics(input: {
     .sort((a, b) => b.value - a.value)
 
   /* Répartitions (réservations créées dans la période) */
+  // Les locations terminées ne sont pas affichées : seules comptent celles à suivre
   const STATUS_LABELS: Record<string, string> = {
     CONFIRMED: 'Confirmées',
     ACTIVE: 'En cours',
-    COMPLETED: 'Terminées',
     PENDING: 'En attente',
     CANCELLED: 'Annulées',
   }

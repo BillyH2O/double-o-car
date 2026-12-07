@@ -46,7 +46,11 @@ class VehicleAvailabilityService {
   }
 
   async getVehicleAvailability(vehicleId: string): Promise<VehicleAvailabilityResponse> {
-    const response = await fetch(`/api/admin/vehicles/${vehicleId}/availability`)
+    // Hors du panel admin (calendrier « Disponibilités » du site), route publique sans données client
+    const inAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')
+    const response = await fetch(
+      inAdmin ? `/api/admin/vehicles/${vehicleId}/availability` : `/api/vehicles/${vehicleId}/periods`
+    )
     if (!response.ok) {
       throw new Error('Erreur lors de la récupération des périodes')
     }

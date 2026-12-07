@@ -188,7 +188,7 @@ export function ImageFields({ formData, updateField, addImage, removeImage }: Im
         >
           {formData.images.map((img, index) => (
             <div key={`${img}-${index}`} className="group relative aspect-square overflow-hidden rounded-lg bg-black/30 ring-1 ring-white/10">
-              <img src={img} alt={`Photo ${index + 1}`} className="h-full w-full object-cover" />
+              <img src={img} alt={`Photo ${index + 1}`} className="h-full w-full object-contain p-1" />
               <div className="absolute inset-0 flex flex-col justify-between p-1 transition sm:opacity-0 sm:group-hover:bg-black/40 sm:group-hover:opacity-100">
                 <button
                   type="button"

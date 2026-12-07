@@ -26,9 +26,8 @@ export default function AdminLoginPage() {
     <div className="flex min-h-dvh items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
-          <span className="mb-5 flex h-14 w-20 items-center justify-center rounded-2xl bg-[#0a1640] ring-1 ring-white/10">
-            <Image src="/logo.png" alt="Double-O Car" width={64} height={34} className="h-9 w-auto object-contain" />
-          </span>
+          <Image src="/logo.png" alt="Double-O Car" width={567} height={321} sizes="128px" className="admin-logo-dark mb-5 h-14 w-auto max-w-none" />
+          <Image src="/logo-light.png" alt="Double-O Car" width={567} height={321} sizes="128px" className="admin-logo-light mb-5 h-14 w-auto max-w-none" />
           <h1 className="text-2xl font-semibold tracking-tight text-ink">Connexion à l&apos;administration</h1>
           <p className="mt-1.5 text-sm text-muted-ink">Entrez le mot de passe pour accéder au panel.</p>
         </div>

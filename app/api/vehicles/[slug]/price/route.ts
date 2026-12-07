@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { priceRental } from '@/lib/pricing'
 
 export async function GET(
   request: Request,
@@ -42,15 +43,10 @@ export async function GET(
       )
     }
 
-    // Calculer le prix total
-    const pricePerDay = Number(vehicle.pricePerDay)
-    const totalPrice = pricePerDay * days
+    // Prix jour par jour (périodes à prix spécial comprises)
+    const price = await priceRental(vehicle, start, end)
 
-    return NextResponse.json({
-      pricePerDay,
-      totalPrice,
-      days,
-    })
+    return NextResponse.json(price)
   } catch (error) {
     console.error('Erreur lors du calcul du prix:', error)
     return NextResponse.json(

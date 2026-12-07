@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { createPortal } from "react-dom";
 
 interface DatePickerModalProps {
   isOpen: boolean;
@@ -32,13 +33,15 @@ export default function DatePickerModal({
 }: DatePickerModalProps) {
   const t = useTranslations("booking");
   
-  if (!isOpen) return null;
+  // Rendu dans <body> : un parent avec backdrop-filter (cartes .glass) enfermerait sinon
+  // la fenêtre « fixed » dans sa propre boîte, sous les cartes voisines et inclicable.
+  if (!isOpen || typeof document === "undefined") return null;
 
   // Obtenir la date minimale (aujourd'hui)
   const today = new Date().toISOString().split('T')[0];
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md">
+  return createPortal(
+    <div onClick={(e) => e.target === e.currentTarget && onClose()} className="fixed inset-0 z-[100] overflow-y-auto py-6 flex items-center justify-center bg-black/70 backdrop-blur-md">
       <div className="glass-solid rounded-2xl shadow-[0_30px_80px_-20px_rgba(0,60,240,0.55)] text-white w-full max-w-lg mx-4 p-6 relative">
         {/* Close Button */}
         <button
@@ -62,6 +65,7 @@ export default function DatePickerModal({
               <Image className="brightness-0 invert opacity-80" src="/calendar.png" alt="Calendar" width={20} height={20} />
               <input
                 type="date"
+                onClick={(e) => { try { e.currentTarget.showPicker?.() } catch {} }}
                 value={startDate}
                 onChange={(e) => {
                   const newStartDate = e.target.value;
@@ -79,6 +83,7 @@ export default function DatePickerModal({
               <label className="block text-xs text-white/50 mb-1 font-montserrat">{t("time")}</label>
               <input
                 type="time"
+                onClick={(e) => { try { e.currentTarget.showPicker?.() } catch {} }}
                 value={startTime}
                 onChange={(e) => onStartTimeChange(e.target.value)}
                 className="w-full border border-[rgb(150_175_255/0.16)] bg-black/40 rounded-lg p-2 outline-none focus:border-[#4d7bff] transition-colors text-white [color-scheme:dark] font-montserrat"
@@ -95,6 +100,7 @@ export default function DatePickerModal({
               <Image className="brightness-0 invert opacity-80" src="/calendar.png" alt="Calendar" width={20} height={20} />
               <input
                 type="date"
+                onClick={(e) => { try { e.currentTarget.showPicker?.() } catch {} }}
                 value={endDate}
                 onChange={(e) => {
                   const selectedDate = e.target.value;
@@ -113,6 +119,7 @@ export default function DatePickerModal({
               <label className="block text-xs text-white/50 mb-1 font-montserrat">{t("time")}</label>
               <input
                 type="time"
+                onClick={(e) => { try { e.currentTarget.showPicker?.() } catch {} }}
                 value={endTime}
                 onChange={(e) => onEndTimeChange(e.target.value)}
                 className="w-full border border-[rgb(150_175_255/0.16)] bg-black/40 rounded-lg p-2 outline-none focus:border-[#4d7bff] transition-colors text-white [color-scheme:dark] font-montserrat"
@@ -132,7 +139,8 @@ export default function DatePickerModal({
           {t("confirm")}
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

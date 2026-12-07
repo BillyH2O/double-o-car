@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { createPortal } from "react-dom";
 
 interface LocationModalProps {
   isOpen: boolean;
@@ -24,10 +25,12 @@ export default function LocationModal({
 }: LocationModalProps) {
   const t = useTranslations("booking");
   
-  if (!isOpen) return null;
+  // Rendu dans <body> : un parent avec backdrop-filter (cartes .glass) enfermerait sinon
+  // la fenêtre « fixed » dans sa propre boîte, sous les cartes voisines et inclicable.
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md">
+  return createPortal(
+    <div onClick={(e) => e.target === e.currentTarget && onClose()} className="fixed inset-0 z-[100] overflow-y-auto py-6 flex items-center justify-center bg-black/70 backdrop-blur-md">
       <div className="glass-solid rounded-2xl shadow-[0_30px_80px_-20px_rgba(0,60,240,0.55)] text-white w-full max-w-md mx-4 p-6 relative">
         {/* Close Button */}
         <button
@@ -92,7 +95,8 @@ export default function LocationModal({
           {t("confirm")}
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

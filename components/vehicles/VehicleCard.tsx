@@ -46,7 +46,7 @@ export default function VehicleCard({ car, onClick }: VehicleCardProps) {
               width={24}
               height={24}
               onError={() => setLogoOk(false)}
-              className={`h-6 w-6 shrink-0 object-contain ${car.brand === "Dacia" ? "brightness-0 invert" : ""}`}
+              className="brand-logo h-6 w-6 shrink-0 object-contain"
             />
           )}
           <h3 className="truncate font-montserrat text-base text-white/80">

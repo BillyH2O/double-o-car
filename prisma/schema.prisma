@@ -81,6 +81,7 @@ model Vehicle {
   bookings        Booking[]
   availability    VehicleAvailability[]
   translations    VehicleTranslation[]
+  priceRules      VehiclePriceRule[]
   
   @@index([brandId])
   @@map("vehicles")
@@ -132,6 +133,23 @@ model VehicleAvailability {
   @@index([vehicleId])
   @@index([startDate, endDate])
   @@map("vehicle_availability")
+}
+
+// Prix par jour spécial sur une période (saison, vacances, promo...).
+// startDate et endDate sont des jours entiers (minuit UTC), endDate inclus.
+model VehiclePriceRule {
+  id          String   @id @default(cuid())
+  vehicleId   String
+  vehicle     Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  startDate   DateTime @db.Date
+  endDate     DateTime @db.Date
+  pricePerDay Decimal  @db.Decimal(10, 2)
+  label       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([vehicleId, startDate, endDate])
+  @@map("vehicle_price_rules")
 }
 
 // Modèle Booking pour les réservations

@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { priceRental } from '@/lib/pricing'
 import { stripe, isStripeConfigured } from '@/lib/stripe'
 import { COMPANY } from '@/lib/legal/company'
 import { assertVehicleFree, FleetConflictError, lockVehicle } from '@/lib/fleet/availability'
@@ -68,8 +69,8 @@ export async function POST(req: NextRequest) {
       return new Response('Invalid date range', { status: 400 })
     }
 
-    const pricePerDay = Number(vehicle.pricePerDay)
-    const totalPrice = pricePerDay * days
+    // Prix jour par jour (périodes à prix spécial comprises)
+    const { totalPrice } = await priceRental(vehicle, start, end)
 
     // Créer une réservation en attente, seulement si le véhicule est libre sur la période
     // (contrôle et création dans la même transaction, véhicule verrouillé : pas de double réservation)

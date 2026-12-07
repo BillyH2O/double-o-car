@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { priceRental } from '@/lib/pricing'
 import { assertVehicleFree, contractNumberFor, lockVehicle } from '@/lib/fleet/availability'
 import {
   FleetInputError,
@@ -33,11 +34,10 @@ export async function POST(request: Request) {
     const status = body.status === 'PENDING' ? 'PENDING' : 'CONFIRMED'
     const depositStatus: DepositStatusValue = DEPOSIT_STATUSES.includes(body.depositStatus) ? body.depositStatus : 'NONE'
 
-    const vehicle = await prisma.vehicle.findUnique({ where: { id: vehicleId }, select: { pricePerDay: true } })
+    const vehicle = await prisma.vehicle.findUnique({ where: { id: vehicleId }, select: { id: true, pricePerDay: true } })
     if (!vehicle) throw new FleetInputError('Véhicule introuvable')
 
-    const days = Math.max(1, Math.ceil((end.getTime() - start.getTime()) / 86_400_000))
-    const totalPrice = parseMoney(body.totalPrice, 'Le montant') ?? Number(vehicle.pricePerDay) * days
+    const totalPrice = parseMoney(body.totalPrice, 'Le montant') ?? (await priceRental(vehicle, start, end)).totalPrice
     const amountPaid = parseMoney(body.amountPaid, 'Le montant encaissé') ?? 0
 
     const booking = await prisma.$transaction(async (tx) => {

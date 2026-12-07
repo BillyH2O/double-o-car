@@ -1,26 +1,38 @@
 import Image from "next/image"
 import { Vehicle } from "@/types"
+import VehicleImageFrame from "@/components/vehicles/VehicleImageFrame"
 
 interface VehicleImageProps {
   vehicle: Vehicle
 }
 
-/** Photo du véhicule dans une carte à hauteur limitée (pas de photo géante sur grand écran). */
+/** Hauteur (fraction du cadre) où se posent les roues : le socle est centré dessus. */
+const GROUND = 0.84
+
+/**
+ * Photo du véhicule posée sur son socle. Les marges transparentes de la photo sont mesurées
+ * (VehicleImageFrame) pour que les roues touchent toujours le socle, quel que soit le cadrage.
+ */
 export function VehicleImage({ vehicle }: VehicleImageProps) {
   return (
-    <div className="glass relative overflow-hidden rounded-2xl px-4 pb-6 pt-4 sm:px-8 sm:pb-8 sm:pt-6">
+    <div className="glass relative overflow-hidden rounded-2xl px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-6">
       <div className="pointer-events-none absolute inset-x-[15%] bottom-[8%] h-1/2 rounded-full bg-[#003CF0]/35 blur-[70px]" />
-      <div className="relative mx-auto h-[200px] w-full sm:h-[280px] lg:h-[320px]">
-        <div className="absolute inset-x-[8%] -bottom-3 h-[30%]">
-          <Image src="/elipse.png" alt="" fill className="object-contain opacity-70 mix-blend-screen" />
+      <div className="relative mx-auto w-full max-w-[600px]">
+        <div
+          className="pointer-events-none absolute left-[13%] w-[74%]"
+          style={{ top: `${GROUND * 100}%`, aspectRatio: 4.05, transform: "translateY(-62%)" }}
+        >
+          <Image src="/elipse.png" alt="" fill sizes="600px" className="object-contain opacity-70 mix-blend-screen" />
         </div>
-        <Image
+        <VehicleImageFrame
           src={vehicle.image}
           alt={`${vehicle.brand} ${vehicle.model}`}
-          fill
+          ratio={16 / 9}
+          fill={0.8}
+          bottomAt={GROUND}
           priority
-          sizes="(max-width: 1024px) 100vw, 720px"
-          className="relative z-10 object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
+          sizes="(max-width: 1024px) 100vw, 600px"
+          className="z-10 drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
         />
       </div>
     </div>

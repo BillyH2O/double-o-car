@@ -60,7 +60,9 @@ function useWidth<T extends HTMLElement>() {
 
 export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks, customerQuery, selected, onSelect }: Props) {
   const { ref: scroller, width } = useWidth<HTMLDivElement>()
-  const left = width && width < 640 ? 124 : 232
+  // Colonne des véhicules plus étroite sur téléphone (portrait ou paysage) : plus de place pour le planning
+  const shortScreen = typeof window !== 'undefined' && window.innerHeight < 540
+  const left = width && (width < 640 || shortScreen) ? 124 : 232
   const cols = useMemo(() => columns(view, from, to), [view, from, to])
   const colW = Math.max(MIN_COL[view], width ? Math.floor((width - left) / cols.length) : MIN_COL[view])
   const trackW = colW * cols.length
@@ -185,7 +187,7 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
     <div
       ref={scroller}
       onScroll={onScroll}
-      className="relative max-h-[calc(100dvh-18rem)] min-h-[320px] overflow-auto overscroll-contain rounded-2xl bg-solid/60 ring-1 ring-tint/10 [scrollbar-color:rgba(255,255,255,0.2)_transparent]"
+      className="fleet-timeline relative max-h-[calc(100dvh-18rem)] min-h-[320px] overflow-auto overscroll-contain rounded-2xl bg-solid/60 ring-1 ring-tint/10 [scrollbar-color:rgba(255,255,255,0.2)_transparent]"
     >
       <div className="relative" style={{ width: left + trackW }}>
         {/* En-tête : reste visible en défilant vers le bas */}

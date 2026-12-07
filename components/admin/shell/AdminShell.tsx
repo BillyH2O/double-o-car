@@ -66,7 +66,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       <div className="lg:pl-64">
         <Topbar pathname={pathname} onMenu={() => setOpen(true)} />
-        <main className="px-4 pb-12 pt-6 sm:px-6 lg:px-8">{children}</main>
+        <main className="admin-main px-4 pb-12 pt-6 sm:px-6 lg:px-8">{children}</main>
       </div>
     </div>
   )
@@ -90,9 +90,9 @@ function SidebarContent({ pathname, onClose }: { pathname: string; onClose?: () 
     <div className="flex w-full flex-col">
       <div className="flex h-16 items-center gap-3 border-b border-line px-4">
         <Link href="/admin" className="flex min-w-0 flex-1 items-center gap-3">
-          <span className="flex h-9 w-12 shrink-0 items-center justify-center rounded-lg bg-[#0a1640] ring-1 ring-white/10">
-            <Image src="/logo.png" alt="" width={44} height={24} className="h-6 w-auto object-contain" />
-          </span>
+          {/* Logo seul, à ses proportions d'origine ; version claire en thème clair */}
+          <Image src="/logo.png" alt="" width={567} height={321} sizes="64px" className="admin-logo-dark h-9 w-auto max-w-none shrink-0" />
+          <Image src="/logo-light.png" alt="" width={567} height={321} sizes="64px" className="admin-logo-light h-9 w-auto max-w-none shrink-0" />
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold leading-tight text-ink">Double-O Car</span>
             <span className="block text-xs leading-tight text-muted-ink">Administration</span>
@@ -188,7 +188,7 @@ function Topbar({ pathname, onMenu }: { pathname: string; onMenu: () => void }) 
   }))
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-chrome/80 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="admin-topbar sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-chrome/80 px-4 backdrop-blur-md sm:px-6 lg:px-8">
       <button type="button" onClick={onMenu} aria-label="Ouvrir le menu" className="-ml-1 rounded-lg p-2 text-muted-ink hover:bg-tint/10 hover:text-ink lg:hidden">
         <Menu className="h-5 w-5" />
       </button>

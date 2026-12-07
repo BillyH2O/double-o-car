@@ -13,13 +13,29 @@ const RANGE_OPTIONS: { id: AnalyticsRange; label: string }[] = [
   { id: "ytd", label: "Année" },
 ]
 
-const COMPARE_LABEL: Record<AnalyticsRange, string> = {
+const COMPARE_LABELS: Record<string, string> = {
   "7d": "vs 7 j précédents",
   "30d": "vs 30 j précédents",
   "90d": "vs 90 j précédents",
   "12m": "vs 12 mois précédents",
   ytd: "vs période précédente",
 }
+const compareLabel = (r: AnalyticsRange) => COMPARE_LABELS[r] ?? "vs mois précédent"
+
+const MONTH_NAMES = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+/** Les 24 derniers mois et les 3 prochains, du plus récent au plus ancien (valeur AAAA-MM). */
+function monthOptions() {
+  const now = new Date()
+  const out: { id: AnalyticsRange; label: string }[] = []
+  for (let i = 3; i >= -24; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1)
+    const id = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}` as AnalyticsRange
+    out.push({ id, label: `${MONTH_NAMES[d.getMonth()][0].toUpperCase()}${MONTH_NAMES[d.getMonth()].slice(1)} ${d.getFullYear()}` })
+  }
+  return out
+}
+const isMonth = (r: string) => /^\d{4}-\d{2}$/.test(r)
 
 const STATUS_COLORS: Record<string, string> = {
   CONFIRMED: "var(--viz-1)",
@@ -63,6 +79,7 @@ export function StatisticsDashboard() {
     <div className="space-y-6">
       {/* Filtres : une seule rangée au-dessus des graphiques */}
       <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
         <div className="flex rounded-lg bg-tint/[0.07] p-1 ring-1 ring-inset ring-line" role="group" aria-label="Période">
           {RANGE_OPTIONS.map((o) => (
             <button
@@ -77,6 +94,22 @@ export function StatisticsDashboard() {
               {o.label}
             </button>
           ))}
+        </div>
+        <select
+          value={isMonth(range) ? range : ""}
+          onChange={(e) => e.target.value && setRange(e.target.value as AnalyticsRange)}
+          aria-label="Choisir un mois"
+          className={`h-10 rounded-lg px-3 text-sm font-semibold ring-1 ring-inset transition-colors focus:outline-none focus:ring-2 focus:ring-accent-admin/40 ${
+            isMonth(range) ? "bg-surface text-ink ring-accent-admin/50" : "bg-tint/[0.07] text-muted-ink ring-line"
+          }`}
+        >
+          <option value="">Mois…</option>
+          {monthOptions().map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.label}
+            </option>
+          ))}
+        </select>
         </div>
         <div className="flex items-center gap-3 text-xs text-muted-ink">
           {data && (
@@ -104,14 +137,13 @@ export function StatisticsDashboard() {
         <div className={`space-y-6 transition-opacity ${loading ? "opacity-60" : ""}`}>
           {/* Indicateurs clés */}
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
-            <KpiTile label="Chiffre d'affaires" kpi={k.revenue} format={(n) => eur(n)} compare={COMPARE_LABEL[range]} spark={s.map((p) => p.revenue)} />
-            <KpiTile label="Taux d'occupation" kpi={k.occupancy} format={pct} compare={COMPARE_LABEL[range]} spark={s.map((p) => p.occupancy)} delta="points" />
-            <KpiTile label="Réservations" kpi={k.bookings} format={num} compare={COMPARE_LABEL[range]} spark={s.map((p) => p.bookings)} />
-            <KpiTile label="Encaissé" kpi={k.collected} format={(n) => eur(n)} compare={COMPARE_LABEL[range]} hint="Réservations créées sur la période" />
-            <KpiTile label="Panier moyen" kpi={k.averageBasket} format={(n) => eur(n)} compare={COMPARE_LABEL[range]} />
-            <KpiTile label="Prix moyen / jour loué" kpi={k.adr} format={(n) => eur(n)} compare={COMPARE_LABEL[range]} />
-            <KpiTile label="Durée moyenne" kpi={k.averageDuration} format={(n) => `${num(n)} j`} compare={COMPARE_LABEL[range]} />
-            <KpiTile label="Taux d'annulation" kpi={k.cancellationRate} format={pct} compare={COMPARE_LABEL[range]} delta="points" lowerIsBetter />
+            <KpiTile label="Chiffre d'affaires" kpi={k.revenue} format={(n) => eur(n)} compare={compareLabel(range)} spark={s.map((p) => p.revenue)} />
+            <KpiTile label="Taux d'occupation" kpi={k.occupancy} format={pct} compare={compareLabel(range)} spark={s.map((p) => p.occupancy)} delta="points" />
+            <KpiTile label="Réservations" kpi={k.bookings} format={num} compare={compareLabel(range)} spark={s.map((p) => p.bookings)} />
+            <KpiTile label="Panier moyen" kpi={k.averageBasket} format={(n) => eur(n)} compare={compareLabel(range)} />
+            <KpiTile label="Prix moyen / jour loué" kpi={k.adr} format={(n) => eur(n)} compare={compareLabel(range)} />
+            <KpiTile label="Durée moyenne" kpi={k.averageDuration} format={(n) => `${num(n)} j`} compare={compareLabel(range)} />
+            <KpiTile label="Taux d'annulation" kpi={k.cancellationRate} format={pct} compare={compareLabel(range)} delta="points" lowerIsBetter />
           </div>
 
           {/* CA dans le temps + projection */}
@@ -154,12 +186,6 @@ export function StatisticsDashboard() {
               <dl className="mt-5 space-y-3 text-sm">
                 <Line icon={<Wallet className="h-4 w-4" />} label="CA déjà réservé" value={eur(data.forward.revenue)} />
                 <Line icon={<CalendarClock className="h-4 w-4" />} label="Départs prévus" value={num(data.forward.bookings)} />
-                <Line
-                  icon={<Wallet className="h-4 w-4" />}
-                  label="Reste à encaisser"
-                  value={eur(data.outstanding)}
-                  hint="Locations commencées ou terminées, non soldées"
-                />
               </dl>
             </Card>
           </div>
@@ -186,9 +212,9 @@ export function StatisticsDashboard() {
             </Card>
           </div>
 
-          {/* Véhicules et catégories */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Card className="lg:col-span-2" title="Performance par véhicule" subtitle="Chiffre d'affaires et occupation sur la période">
+          {/* Véhicules */}
+          <div className="grid grid-cols-1 gap-4">
+            <Card title="Performance par véhicule" subtitle="Chiffre d'affaires et occupation sur la période">
               <RankedBars
                 items={data.vehicles.slice(0, 10)}
                 format={(n) => eur(n)}
@@ -199,28 +225,12 @@ export function StatisticsDashboard() {
               />
               {data.vehicles.length > 10 && <p className="mt-3 text-xs text-muted-ink">+ {data.vehicles.length - 10} autres véhicules</p>}
             </Card>
-            <Card title="Par catégorie" subtitle="Chiffre d'affaires">
-              <RankedBars items={data.categories} format={(n) => eur(n)} color="var(--viz-2)" />
-            </Card>
           </div>
 
           {/* Répartitions */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <Card title="Statut des réservations" subtitle="Créées sur la période">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Card title="Statut des réservations" subtitle="Créées sur la période, hors terminées">
               <SegmentedBar items={data.status.map((x) => ({ ...x, color: STATUS_COLORS[x.id] }))} />
-            </Card>
-            <Card title="Canal" subtitle="Nombre de réservations et montant">
-              <SegmentedBar
-                items={data.channels.map((x, i) => ({ ...x, color: i === 0 ? "var(--viz-1)" : "var(--viz-2)" }))}
-              />
-              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4">
-                {data.channels.map((c) => (
-                  <div key={c.id}>
-                    <p className="text-xs text-muted-ink">{c.id === "online" ? "Montant site" : "Montant manuel"}</p>
-                    <p className="font-semibold tabular-nums text-ink">{eur(c.secondary ?? 0)}</p>
-                  </div>
-                ))}
-              </div>
             </Card>
             <Card title="Clients" subtitle="Sur la période">
               <div className="grid grid-cols-2 gap-3">

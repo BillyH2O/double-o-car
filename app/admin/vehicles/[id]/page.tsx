@@ -15,6 +15,7 @@ import { TranslationFields } from "@/components/admin/vehicles/form/TranslationF
 import { AvailabilityField } from "@/components/admin/vehicles/form/AvailabilityField"
 import { FormActions } from "@/components/admin/vehicles/form/FormActions"
 import { FormSection } from "@/components/admin/vehicles/form/styles"
+import { PriceRulesField } from "@/components/admin/vehicles/form/PriceRulesField"
 
 export default function EditVehiclePage() {
   const params = useParams()
@@ -79,6 +80,15 @@ export default function EditVehiclePage() {
           <FormSection title="Tarifs">
             <PricingFields formData={formData} updateField={updateField} />
           </FormSection>
+
+          {!isNew && (
+            <FormSection
+              title="Prix par période"
+              description="Un autre prix par jour sur des dates choisies (saison, vacances, promo). Enregistré immédiatement."
+            >
+              <PriceRulesField vehicleId={id} basePrice={formData.pricePerDay} />
+            </FormSection>
+          )}
 
           <FormSection title="Caractéristiques">
             <SpecsFields formData={formData} updateField={updateField} />

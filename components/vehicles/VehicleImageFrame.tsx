@@ -23,6 +23,11 @@ interface Props {
   sizes?: string
   priority?: boolean
   className?: string
+  /**
+   * Position verticale du bas de la voiture détourée, en fraction de la hauteur du cadre
+   * (ex. 0.85 : les roues posées à 85 % de la hauteur). Par défaut la voiture est centrée.
+   */
+  bottomAt?: number
 }
 
 type Fit =
@@ -33,11 +38,12 @@ type Fit =
 
 const fitCache = new Map<string, Fit>()
 
-export default function VehicleImageFrame({ src, alt, ratio = 16 / 10, fill = 0.9, sizes = "(max-width: 640px) 100vw, 400px", priority, className = "" }: Props) {
-  const [fit, setFit] = useState<Fit>(() => fitCache.get(`${src}|${ratio}|${fill}`) ?? { mode: "pending" })
+export default function VehicleImageFrame({ src, alt, ratio = 16 / 10, fill = 0.9, sizes = "(max-width: 640px) 100vw, 400px", priority, className = "", bottomAt }: Props) {
+  const cacheKey = `${src}|${ratio}|${fill}|${bottomAt ?? "c"}`
+  const [fit, setFit] = useState<Fit>(() => fitCache.get(cacheKey) ?? { mode: "pending" })
 
   const measure = (img: HTMLImageElement) => {
-    const key = `${src}|${ratio}|${fill}`
+    const key = cacheKey
     if (fitCache.has(key)) return setFit(fitCache.get(key)!)
     let result: Fit = { mode: "contain" }
     try {
@@ -54,6 +60,8 @@ export default function VehicleImageFrame({ src, alt, ratio = 16 / 10, fill = 0.
         ctx.drawImage(img, 0, 0, cw, ch)
         const data = ctx.getImageData(0, 0, cw, ch).data
         let x0 = cw, y0 = ch, x1 = -1, y1 = -1, transparent = 0
+        // Bas des parties opaques : les roues, sans l'ombre semi-transparente dessinée sous la voiture
+        let yHard = -1
         for (let y = 0; y < ch; y++) {
           for (let x = 0; x < cw; x++) {
             const a = data[(y * cw + x) * 4 + 3]
@@ -65,6 +73,7 @@ export default function VehicleImageFrame({ src, alt, ratio = 16 / 10, fill = 0.
             if (x > x1) x1 = x
             if (y < y0) y0 = y
             if (y > y1) y1 = y
+            if (a >= 200 && y > yHard) yHard = y
           }
         }
         if (transparent < cw * ch * 0.02) {
@@ -82,7 +91,10 @@ export default function VehicleImageFrame({ src, alt, ratio = 16 / 10, fill = 0.
           const heightFrac = (width / imgAspect) * ratio // hauteur de l'image / hauteur du cadre
           const cx = (x0 / cw + bw / 2) * width
           const cy = (y0 / ch + bh / 2) * heightFrac
-          result = { mode: "trim", width: width * 100, left: (0.5 - cx) * 100, top: (0.5 - cy) * 100 }
+          // Ancrage en bas : le bas visible de la voiture (les roues) tombe sur bottomAt
+          const ground = yHard >= y0 ? (yHard + 1) / ch : y0 / ch + bh
+          const top = bottomAt !== undefined ? bottomAt - ground * heightFrac : 0.5 - cy
+          result = { mode: "trim", width: width * 100, left: (0.5 - cx) * 100, top: top * 100 }
         }
       }
     } catch {

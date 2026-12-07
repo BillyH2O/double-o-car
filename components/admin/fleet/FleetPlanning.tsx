@@ -91,16 +91,18 @@ export function FleetPlanning() {
   const selectedVehicle = selectedVehicleId ? vehicles.find((v) => v.id === selectedVehicleId) : undefined
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="fleet-planning space-y-4 sm:space-y-5">
+      <div className="fleet-kpis">
       <FleetKpis
         kpis={data?.kpis}
         activeStatus={filters.status}
         onStatus={(status) => setFilters((f) => ({ ...f, status }))}
         onToday={() => setSelection({ kind: 'today' })}
       />
+      </div>
 
       {/* Barre d'outils */}
-      <div className="flex flex-col gap-3 rounded-2xl bg-tint/[0.04] p-2.5 ring-1 ring-tint/[0.08] lg:flex-row lg:items-center">
+      <div className="fleet-toolbar flex flex-col gap-3 rounded-2xl bg-tint/[0.04] p-2.5 ring-1 ring-tint/[0.08] lg:flex-row lg:items-center">
         <div className="flex shrink-0 items-center gap-1.5">
           <div className="flex rounded-xl bg-tint/10 p-1 ring-1 ring-inset ring-tint/10">
             {VIEWS.map((v) => (
@@ -142,7 +144,7 @@ export function FleetPlanning() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 lg:ml-auto">
-          <SyncBadge syncedAt={syncedAt} error={error} loading={loading} />
+          <span className="fleet-sync contents"><SyncBadge syncedAt={syncedAt} error={error} loading={loading} /></span>
           <button
             type="button"
             onClick={() => setShowFilters((s) => !s)}
@@ -216,7 +218,7 @@ export function FleetPlanning() {
       )}
 
       {/* Légende */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-xs text-ink/60">
+      <div className="fleet-legend flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-xs text-ink/60">
         {LEGEND.map((t) => (
           <span key={t} className="flex items-center gap-1.5">
             <span className={`h-3 w-5 rounded ${t === 'available' ? 'bg-emerald-500' : TONE_STYLES[t].block.split(' ').filter((c) => c.startsWith('bg-') || c.startsWith('fleet-')).join(' ')}`} />
