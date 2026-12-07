@@ -24,8 +24,8 @@ class CheckoutService {
     })
 
     if (!response.ok) {
-      const text = await response.text()
-      throw new Error(text || 'Failed to create checkout session')
+      // Code traduit par le bouton de réservation (checkout.errors.*)
+      throw new Error(response.status === 409 ? 'unavailable' : 'failed')
     }
 
     return response.json()

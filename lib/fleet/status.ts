@@ -26,6 +26,7 @@ export interface FleetBookingLike {
   actualPickupAt?: string | Date | null
   actualReturnAt?: string | Date | null
   stripeCheckoutSessionId?: string | null
+  contractNumber?: string | null
   createdAt?: string | Date
 }
 
@@ -39,16 +40,20 @@ export interface FleetBlockLike {
 
 const t = (d: string | Date) => (d instanceof Date ? d.getTime() : new Date(d).getTime())
 
-/** Une session Stripe non payée expire au bout de 24 h : la réservation PENDING correspondante est abandonnée. */
-export const STALE_STRIPE_PENDING_MS = 24 * 60 * 60 * 1000
+/** Délai après lequel une demande du site restée PENDING (paiement Stripe ou message WhatsApp) est abandonnée. */
+export const STALE_PENDING_MS = 24 * 60 * 60 * 1000
 
 /** Fenêtre "réservé prochainement" pour les indicateurs. */
 export const UPCOMING_WINDOW_MS = 7 * 24 * 60 * 60 * 1000
 
-/** Une réservation PENDING issue d'un paiement Stripe jamais finalisé ne bloque plus rien. */
+/**
+ * Une demande du site jamais finalisée ne bloque plus rien : paiement Stripe non terminé, ou demande
+ * WhatsApp sans numéro de contrat (toute réservation saisie ou modifiée par l'admin en a un).
+ */
 export function isStalePending(b: FleetBookingLike, now: number): boolean {
-  if (b.status !== 'PENDING' || !b.stripeCheckoutSessionId || !b.createdAt) return false
-  return now - t(b.createdAt) > STALE_STRIPE_PENDING_MS
+  if (b.status !== 'PENDING' || !b.createdAt) return false
+  if (!b.stripeCheckoutSessionId && b.contractNumber) return false
+  return now - t(b.createdAt) > STALE_PENDING_MS
 }
 
 /** Réservation qui occupe réellement le véhicule (ni annulée, ni panier abandonné). */

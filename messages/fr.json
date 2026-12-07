@@ -230,7 +230,9 @@
     "redirecting": "Redirection...",
     "checkoutButton": "Réserver ce véhicule",
     "acceptCgl": "J'accepte les",
-    "cglLink": "conditions générales de location"
+    "cglLink": "conditions générales de location",
+    "errorUnavailable": "Ce véhicule n''est plus disponible à ces dates. Choisissez d''autres dates ou contactez-nous au {phone}.",
+    "errorFailed": "La réservation n''a pas abouti. Réessayez ou contactez-nous au {phone}."
   },
   "privacy": {
     "label": "Informations",

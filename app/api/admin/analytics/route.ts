@@ -35,6 +35,7 @@ export async function GET(request: Request) {
           status: true,
           actualPickupAt: true,
           actualReturnAt: true,
+          contractNumber: true,
           stripeCheckoutSessionId: true,
           createdAt: true,
           totalPrice: true,

@@ -230,7 +230,9 @@
     "redirecting": "Redirecting...",
     "checkoutButton": "Book this vehicle",
     "acceptCgl": "I accept the",
-    "cglLink": "rental terms and conditions"
+    "cglLink": "rental terms and conditions",
+    "errorUnavailable": "This vehicle is no longer available for these dates. Pick other dates or contact us on {phone}.",
+    "errorFailed": "The booking did not go through. Try again or contact us on {phone}."
   },
   "privacy": {
     "label": "Information",

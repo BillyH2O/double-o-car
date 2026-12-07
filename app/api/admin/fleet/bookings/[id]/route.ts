@@ -43,6 +43,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       await lockVehicle(tx, current.vehicleId)
 
       const data: Prisma.BookingUncheckedUpdateInput = {}
+      // Toute action de l'admin rend la réservation durable (une demande sans contrat expire)
+      if (!current.contractNumber) data.contractNumber = contractNumberFor(current.id, current.startDate)
       let newStart = current.startDate
       let newEnd = current.endDate
       let newVehicleId = current.vehicleId
@@ -68,7 +70,6 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
           data.actualPickupAt = at
           data.status = 'ACTIVE'
           data.mileageOut = parseInteger(body.mileage, 'Le kilométrage') ?? null
-          if (!current.contractNumber) data.contractNumber = contractNumberFor(current.id, current.startDate)
           const dep = depositStatus(body.depositStatus)
           if (dep) data.depositStatus = dep
           // Départ anticipé : le véhicule est occupé dès maintenant

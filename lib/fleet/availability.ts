@@ -79,6 +79,7 @@ export async function assertVehicleFree(db: Db, check: FreeCheck): Promise<void>
         status: true,
         actualPickupAt: true,
         actualReturnAt: true,
+        contractNumber: true,
         stripeCheckoutSessionId: true,
         createdAt: true,
         guestFirstName: true,

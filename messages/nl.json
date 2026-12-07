@@ -230,7 +230,9 @@
     "redirecting": "Doorverwijzen...",
     "checkoutButton": "Dit voertuig boeken",
     "acceptCgl": "Ik aanvaard de",
-    "cglLink": "algemene huurvoorwaarden"
+    "cglLink": "algemene huurvoorwaarden",
+    "errorUnavailable": "Dit voertuig is niet meer beschikbaar op deze data. Kies andere data of neem contact met ons op via {phone}.",
+    "errorFailed": "De reservering is niet gelukt. Probeer opnieuw of neem contact met ons op via {phone}."
   },
   "privacy": {
     "label": "Informatie",

@@ -6,7 +6,7 @@ import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { useCheckout } from '@/hooks/useCheckout'
 import { useTranslations } from 'next-intl'
-import { LEGAL_PATHS } from '@/lib/legal/company'
+import { COMPANY, LEGAL_PATHS } from '@/lib/legal/company'
 
 type Props = {
   vehicleId: string
@@ -25,10 +25,13 @@ export default function CheckoutButton({
   returnLocation,
   className,
 }: Props) {
-  const { startCheckout, loading } = useCheckout()
+  const { startCheckout, loading, error } = useCheckout()
   const t = useTranslations("checkout")
   const locale = useLocale()
   const [accepted, setAccepted] = useState(false)
+  // L'erreur ne concerne que les dates essayées : elle disparaît quand le client les change
+  const dates = `${startDate}|${endDate}`
+  const [triedDates, setTriedDates] = useState('')
 
   return (
     <div className="space-y-3">
@@ -49,6 +52,7 @@ export default function CheckoutButton({
       <button
         onClick={() => {
           if (!accepted) return
+          setTriedDates(dates)
           startCheckout(vehicleId, { startDate, endDate, pickupLocation, returnLocation })
         }}
         disabled={loading || !accepted}
@@ -59,6 +63,11 @@ export default function CheckoutButton({
       >
         {loading ? t("redirecting") : t("checkoutButton")}
       </button>
+      {error && triedDates === dates && (
+        <p role="alert" className="text-center text-sm text-red-400">
+          {t(error === 'unavailable' ? 'errorUnavailable' : 'errorFailed', { phone: COMPANY.phoneDisplay })}
+        </p>
+      )}
     </div>
   )
 }
