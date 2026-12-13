@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server'
-import { put } from '@vercel/blob'
 import { randomBytes } from 'crypto'
 import { mkdir, writeFile } from 'fs/promises'
 import path from 'path'
+import { storageConfigured, uploadPhoto } from '@/lib/photoStorage'
 
 export const runtime = 'nodejs'
 
@@ -14,10 +14,6 @@ const ALLOWED = new Map([
   ['image/png', 'png'],
   ['image/avif', 'avif'],
 ])
-
-function blobConfigured(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN))
-}
 
 function baseName(name: string): string {
   const base = name
@@ -33,10 +29,10 @@ function baseName(name: string): string {
 
 /**
  * POST /api/admin/uploads  (multipart, champ "file")
- * Envoie une photo de véhicule dans Vercel Blob et renvoie son URL publique.
+ * Envoie une photo de véhicule dans Neon Object Storage et renvoie son URL publique.
  * Protégée par le middleware admin, comme toutes les routes /api/admin.
  *
- * En développement sans BLOB_READ_WRITE_TOKEN, la photo est écrite dans public/uploads
+ * En développement sans les variables NEON_STORAGE_*, la photo est écrite dans public/uploads
  * pour pouvoir tester le formulaire hors ligne ; en production, le stockage est obligatoire.
  */
 export async function POST(request: Request) {
@@ -54,28 +50,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Photo trop lourde (4 Mo maximum)' }, { status: 413 })
     }
 
-    const pathname = `vehicles/${baseName(file.name)}.${ext}`
+    // Suffixe aléatoire : deux photos de même nom ne s'écrasent jamais
+    const filename = `${baseName(file.name)}-${randomBytes(8).toString('hex')}.${ext}`
 
-    if (blobConfigured()) {
-      const blob = await put(pathname, file, {
-        access: 'public',
-        addRandomSuffix: true,
-        contentType: file.type,
-        cacheControlMaxAge: 60 * 60 * 24 * 365, // fichier jamais réécrit (nom unique) : cache long
-      })
-      return NextResponse.json({ url: blob.url }, { status: 201 })
+    if (storageConfigured()) {
+      return NextResponse.json({ url: await uploadPhoto(filename, file) }, { status: 201 })
     }
 
     if (process.env.NODE_ENV === 'production') {
-      console.error('[uploads] BLOB_READ_WRITE_TOKEN manquant : aucun stockage configuré')
+      console.error('[uploads] variables NEON_STORAGE_* manquantes : aucun stockage configuré')
       return NextResponse.json(
-        { error: "Le stockage des photos n'est pas configuré (Vercel Blob)." },
+        { error: "Le stockage des photos n'est pas configuré (Neon)." },
         { status: 503 }
       )
     }
 
     // Développement local : copie dans public/uploads (ignoré par git)
-    const local = `uploads/${pathname.replace(/\.(\w+)$/, `-${randomBytes(4).toString('hex')}.$1`)}`
+    const local = `uploads/vehicles/${filename}`
     const target = path.join(process.cwd(), 'public', local)
     await mkdir(path.dirname(target), { recursive: true })
     await writeFile(target, Buffer.from(await file.arrayBuffer()))

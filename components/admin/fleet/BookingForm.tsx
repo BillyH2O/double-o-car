@@ -1,9 +1,9 @@
 "use client"
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { DEPOSIT_LABELS, type DepositStatusValue } from '@/lib/fleet/status'
 import type { FleetBooking, FleetVehicle } from './types'
-import { addDays, fromLocalInput, money, rentalDays, startOfDay, toLocalInput } from './utils'
+import { addDays, api, fromLocalInput, money, rentalDays, startOfDay, toLocalInput } from './utils'
 import { Btn, Drawer, ErrorNote, Field, inputCls } from './ui'
 
 type Mutate = (url: string, method: 'POST' | 'PATCH' | 'DELETE', body?: unknown) => Promise<string | null>
@@ -17,7 +17,13 @@ interface Props {
   onDone: () => void
 }
 
-/** Création ou modification d'une réservation. Le serveur refuse tout chevauchement et le message s'affiche ici. */
+type Availability = Record<string, { available: boolean; reason?: string }>
+
+/**
+ * Création ou modification d'une réservation.
+ * On saisit d'abord les dates : la liste ne propose ensuite que les véhicules libres sur toute la période.
+ * Le serveur refait le contrôle à l'enregistrement (deux admins en même temps) et le message s'affiche ici.
+ */
 export function BookingForm({ vehicles, booking, defaults, mutate, onClose, onDone }: Props) {
   const fallbackStart = useMemo(() => {
     const d = startOfDay(new Date())
@@ -52,6 +58,35 @@ export function BookingForm({ vehicles, booking, defaults, mutate, onClose, onDo
   const suggested = vehicle ? Math.round(vehicle.pricePerDay * days * 100) / 100 : 0
   const pickedUp = Boolean(booking?.actualPickupAt)
 
+  // Disponibilité de chaque véhicule sur la période saisie
+  const startIso = fromLocalInput(form.start)
+  const endIso = fromLocalInput(form.end)
+  const datesValid = Boolean(startIso && endIso && startIso < endIso)
+  const [avail, setAvail] = useState<{ key: string; data: Availability | null; error: string | null } | null>(null)
+  const availKey = datesValid ? `${startIso}|${endIso}` : ''
+  useEffect(() => {
+    if (!availKey) return
+    let cancelled = false
+    const t = window.setTimeout(() => {
+      const qs = new URLSearchParams({ start: startIso!, end: endIso! })
+      if (booking) qs.set('excludeBookingId', booking.id)
+      api<{ vehicles: Availability }>(`/api/admin/fleet/availability?${qs}`)
+        .then((r) => !cancelled && setAvail({ key: availKey, data: r.vehicles, error: null }))
+        .catch((e: Error) => !cancelled && setAvail({ key: availKey, data: null, error: e.message }))
+    }, 250)
+    return () => {
+      cancelled = true
+      window.clearTimeout(t)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [availKey])
+  const availability = avail && avail.key === availKey ? avail.data : null
+  const checking = datesValid && (!avail || avail.key !== availKey)
+  const isFree = (id: string) => availability?.[id]?.available !== false
+  const freeVehicles = vehicles.filter((v) => isFree(v.id))
+  const busyVehicles = vehicles.filter((v) => !isFree(v.id))
+  const chosenBusy = form.vehicleId && availability ? availability[form.vehicleId]?.available === false : false
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setBusy(true)
@@ -85,10 +120,10 @@ export function BookingForm({ vehicles, booking, defaults, mutate, onClose, onDo
     <Drawer
       onClose={onClose}
       title={booking ? 'Modifier la réservation' : 'Nouvelle réservation'}
-      subtitle={booking ? booking.customer.name : 'Le véhicule est vérifié libre sur toute la période avant enregistrement.'}
+      subtitle={booking ? booking.customer.name : 'Choisissez les dates : seuls les véhicules libres sur toute la période sont proposés.'}
       footer={
         <div className="flex gap-2">
-          <Btn type="submit" form="fleet-booking-form" disabled={busy} className="flex-1">
+          <Btn type="submit" form="fleet-booking-form" disabled={busy || Boolean(chosenBusy)} className="flex-1">
             {busy ? 'Vérification…' : booking ? 'Enregistrer les modifications' : 'Créer la réservation'}
           </Btn>
           <Btn variant="ghost" onClick={onClose} disabled={busy}>Annuler</Btn>
@@ -98,17 +133,6 @@ export function BookingForm({ vehicles, booking, defaults, mutate, onClose, onDo
       <form id="fleet-booking-form" onSubmit={submit} className="space-y-4">
         <ErrorNote message={error} />
 
-        <Field label="Véhicule">
-          <select className={inputCls} value={form.vehicleId} onChange={set('vehicleId')} required disabled={pickedUp}>
-            <option value="">Choisir un véhicule…</option>
-            {vehicles.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.licensePlate ? `${v.licensePlate} — ` : ''}{v.brand} {v.model} ({money(v.pricePerDay)}/j)
-              </option>
-            ))}
-          </select>
-        </Field>
-
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Départ">
             <input type="datetime-local" className={inputCls} value={form.start} onChange={set('start')} required disabled={pickedUp} />
@@ -117,6 +141,51 @@ export function BookingForm({ vehicles, booking, defaults, mutate, onClose, onDo
             <input type="datetime-local" className={inputCls} value={form.end} min={form.start} onChange={set('end')} required />
           </Field>
         </div>
+
+        <Field
+          label="Véhicule"
+          hint={
+            !datesValid
+              ? 'Choisissez d’abord les dates de départ et de retour.'
+              : checking
+                ? 'Recherche des véhicules libres…'
+                : availability
+                  ? `${freeVehicles.length} véhicule${freeVehicles.length > 1 ? 's' : ''} libre${freeVehicles.length > 1 ? 's' : ''} sur cette période`
+                  : undefined
+          }
+        >
+          <select
+            className={inputCls}
+            value={form.vehicleId}
+            onChange={set('vehicleId')}
+            required
+            disabled={pickedUp || !datesValid}
+          >
+            <option value="">{datesValid ? 'Choisir un véhicule libre…' : 'Dates d’abord'}</option>
+            <optgroup label="Libres sur la période">
+              {freeVehicles.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.licensePlate ? `${v.licensePlate} — ` : ''}{v.brand} {v.model} ({money(v.pricePerDay)}/j)
+                </option>
+              ))}
+            </optgroup>
+            {busyVehicles.length > 0 && (
+              <optgroup label="Déjà pris sur la période">
+                {busyVehicles.map((v) => (
+                  <option key={v.id} value={v.id} disabled={v.id !== form.vehicleId}>
+                    {v.licensePlate ? `${v.licensePlate} — ` : ''}{v.brand} {v.model} — indisponible
+                  </option>
+                ))}
+              </optgroup>
+            )}
+          </select>
+        </Field>
+        {avail?.error && avail.key === availKey && (
+          <p className="text-xs text-amber-300">Disponibilités non vérifiées ({avail.error}). Le contrôle sera fait à l’enregistrement.</p>
+        )}
+        {chosenBusy && (
+          <ErrorNote message={availability?.[form.vehicleId]?.reason ?? 'Ce véhicule est déjà pris sur cette période.'} />
+        )}
 
         <fieldset className="space-y-3 rounded-2xl bg-tint/[0.04] p-3.5 ring-1 ring-tint/[0.08]">
           <legend className="px-1 text-[11px] font-semibold uppercase tracking-wider text-ink/45">Client</legend>

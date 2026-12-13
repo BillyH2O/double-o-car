@@ -22,7 +22,7 @@ const ACCEPT = "image/jpeg,image/png,image/webp,image/avif"
 
 /**
  * Photos du véhicule : envoi direct depuis l'ordinateur ou le téléphone (glisser-déposer ou bouton),
- * compression automatique, stockage Vercel Blob. Un lien peut toujours être collé à la main.
+ * compression automatique, stockage Neon. Un lien peut toujours être collé à la main.
  */
 export function ImageFields({ formData, updateField, addImage, removeImage }: ImageFieldsProps) {
   const [pending, setPending] = useState<Pending[]>([])

@@ -29,9 +29,10 @@ const nextConfig: NextConfig = {
         hostname: "*.cloudinary.com",
       },
       {
-        // Photos envoyées depuis l'admin (Vercel Blob)
+        // Photos envoyées depuis l'admin (Neon Object Storage)
         protocol: "https",
-        hostname: "*.public.blob.vercel-storage.com",
+        hostname: "*.storage.c-2.eu-central-1.aws.neon.tech",
+        pathname: "/vehicle-photos/**",
       },
     ],
   },

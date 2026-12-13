@@ -40,5 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# photos envoyées en développement local (en production : Vercel Blob)
+# photos envoyées en développement local (en production : Neon)
 /public/uploads

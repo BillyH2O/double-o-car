@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import { list } from '@vercel/blob'
 import { prisma } from '@/lib/prisma'
+import { listPhotos, storageConfigured } from '@/lib/photoStorage'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -17,7 +17,7 @@ interface Photo {
 /**
  * GET /api/admin/photos
  * Toutes les photos déjà disponibles : celles des véhicules (base de données), celles envoyées
- * dans Vercel Blob (même non utilisées) et celles livrées avec le site. Protégée par le middleware admin.
+ * dans Neon Object Storage (même non utilisées) et celles livrées avec le site. Protégée par le middleware admin.
  */
 export async function GET() {
   try {
@@ -40,16 +40,11 @@ export async function GET() {
       for (const img of v.images) add(img, label)
     }
 
-    if (process.env.BLOB_READ_WRITE_TOKEN) {
+    if (storageConfigured()) {
       try {
-        let cursor: string | undefined
-        do {
-          const page = await list({ prefix: 'vehicles/', cursor, limit: 1000 })
-          for (const b of page.blobs) add(b.url)
-          cursor = page.hasMore ? page.cursor : undefined
-        } while (cursor)
+        for (const url of await listPhotos()) add(url)
       } catch (err) {
-        console.error('[photos] liste Blob indisponible', err)
+        console.error('[photos] liste Neon indisponible', err)
       }
     }
 

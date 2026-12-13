@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { DAY_MS, bookedDaysByVehicle, round1, round2, shareInPeriod } from '@/lib/analytics/occupancy'
 
 type StatsPeriod = 
   | 'currentmonth' 
@@ -63,10 +64,7 @@ function getPeriodDates(period: StatsPeriod): { startDate: Date; endDate: Date }
   return { startDate, endDate }
 }
 
-function calculateDaysBetween(start: Date, end: Date): number {
-  const diffTime = Math.abs(end.getTime() - start.getTime())
-  return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1
-}
+const REVENUE_STATUSES = ['CONFIRMED', 'ACTIVE', 'COMPLETED']
 
 export async function GET(request: Request) {
   try {
@@ -74,17 +72,13 @@ export async function GET(request: Request) {
     const period = (searchParams.get('period') || 'currentmonth') as StatsPeriod
 
     const { startDate, endDate } = getPeriodDates(period)
-    const totalDays = calculateDaysBetween(startDate, endDate)
+    // Fin exclusive : 31/12 23:59:59.999 -> 01/01 00:00
+    const periodEnd = new Date(endDate.getTime() + 1)
+    const totalDays = Math.round((periodEnd.getTime() - startDate.getTime()) / DAY_MS)
 
-    // Récupérer tous les véhicules disponibles avec leurs prix
     const vehicles = await prisma.vehicle.findMany({
-      where: {
-        isAvailable: true,
-      },
-      select: {
-        id: true,
-        pricePerDay: true,
-      },
+      where: { isAvailable: true },
+      select: { id: true, pricePerDay: true },
     })
 
     if (vehicles.length === 0) {
@@ -94,6 +88,7 @@ export async function GET(request: Request) {
         endDate: endDate.toISOString(),
         totalDays: 0,
         totalVehicles: 0,
+        totalVehicleDays: 0,
         bookedDays: 0,
         availableDays: 0,
         fillRate: 0,
@@ -101,108 +96,62 @@ export async function GET(request: Request) {
       })
     }
 
-    // Calculer le nombre total de jours-véhicules (nombre de véhicules × nombre de jours)
+    const vehicleIds = vehicles.map((v) => v.id)
     const totalVehicleDays = vehicles.length * totalDays
 
-    // Récupérer toutes les réservations confirmées et actives qui chevauchent la période
-    const bookings = await prisma.booking.findMany({
-      where: {
-        status: {
-          in: ['CONFIRMED', 'ACTIVE'],
+    // Large : un départ effectif anticipé ou un retard peut déborder des dates prévues
+    const [bookings, formalBlocks] = await Promise.all([
+      prisma.booking.findMany({
+        where: {
+          vehicleId: { in: vehicleIds },
+          status: { not: 'CANCELLED' },
+          OR: [
+            { startDate: { lt: periodEnd }, endDate: { gt: startDate } },
+            { actualPickupAt: { not: null }, actualReturnAt: null },
+          ],
         },
-        OR: [
-          {
-            startDate: { lte: endDate },
-            endDate: { gte: startDate },
-          },
-        ],
-      },
-      include: {
-        vehicle: true,
-      },
-    })
+        select: {
+          id: true,
+          vehicleId: true,
+          startDate: true,
+          endDate: true,
+          status: true,
+          actualPickupAt: true,
+          actualReturnAt: true,
+          stripeCheckoutSessionId: true,
+          contractNumber: true,
+          createdAt: true,
+          totalPrice: true,
+        },
+      }),
+      prisma.vehicleAvailability.findMany({
+        where: {
+          vehicleId: { in: vehicleIds },
+          isAvailable: false,
+          isFormalBooking: true,
+          startDate: { lt: periodEnd },
+          endDate: { gt: startDate },
+        },
+        select: { vehicleId: true, startDate: true, endDate: true, isFormalBooking: true },
+      }),
+    ])
 
-    // Récupérer toutes les périodes d'indisponibilité qui chevauchent la période
-    const allUnavailabilityPeriods = await prisma.vehicleAvailability.findMany({
-      where: {
-        isAvailable: false,
-        OR: [
-          {
-            startDate: { lte: endDate },
-            endDate: { gte: startDate },
-          },
-        ],
-      },
-      include: {
-        vehicle: true,
-      },
-    })
+    const booked = bookedDaysByVehicle(vehicleIds, bookings, formalBlocks, startDate, periodEnd)
+    const totalBookedDays = [...booked.values()].reduce((a, b) => a + b, 0)
 
-    // Filtrer pour ne garder que les réservations présentielle (isFormalBooking=true)
-    const formalBookingPeriods = allUnavailabilityPeriods.filter((p): p is typeof p & { isFormalBooking: true } => 
-      'isFormalBooking' in p && p.isFormalBooking === true
-    )
-
-    // Calculer les jours réservés et le revenu pour chaque véhicule
-    let totalBookedDays = 0
+    // CA : prix convenu réparti au prorata de la durée prévue comprise dans la période
     let totalRevenue = 0
+    for (const b of bookings) {
+      if (!REVENUE_STATUSES.includes(b.status)) continue
+      totalRevenue += Number(b.totalPrice) * shareInPeriod(b.startDate.getTime(), b.endDate.getTime(), startDate, periodEnd)
+    }
+    const priceOf = new Map(vehicles.map((v) => [v.id, Number(v.pricePerDay)]))
+    for (const p of formalBlocks) {
+      const s = Math.max(p.startDate.getTime(), startDate.getTime())
+      const e = Math.min(p.endDate.getTime(), periodEnd.getTime())
+      if (e > s) totalRevenue += (priceOf.get(p.vehicleId) ?? 0) * Math.ceil((e - s) / DAY_MS)
+    }
 
-    // Utiliser un Set pour éviter de compter deux fois la même réservation
-    const processedBookings = new Set<string>()
-
-    vehicles.forEach((vehicle) => {
-      const vehicleBookings = bookings.filter((b) => b.vehicleId === vehicle.id)
-
-      vehicleBookings.forEach((booking) => {
-        // Éviter de traiter la même réservation plusieurs fois
-        const bookingId = booking.id
-        if (processedBookings.has(bookingId)) {
-          return
-        }
-        processedBookings.add(bookingId)
-
-        const bookingStart = new Date(booking.startDate)
-        const bookingEnd = new Date(booking.endDate)
-
-        // Calculer la période effective de la réservation dans la période demandée
-        const effectiveStart = bookingStart < startDate ? startDate : bookingStart
-        const effectiveEnd = bookingEnd > endDate ? endDate : bookingEnd
-
-        if (effectiveStart <= effectiveEnd) {
-          const daysInPeriod = calculateDaysBetween(effectiveStart, effectiveEnd)
-          totalBookedDays += daysInPeriod
-
-          // Calculer la part proportionnelle du revenu
-          const totalBookingDays = calculateDaysBetween(bookingStart, bookingEnd)
-          if (totalBookingDays > 0) {
-            const bookingRevenue = Number(booking.totalPrice)
-            const proportionalRevenue = (daysInPeriod / totalBookingDays) * bookingRevenue
-            totalRevenue += proportionalRevenue
-          }
-        }
-      })
-
-      // Ajouter les jours et le revenu des réservations présentielle pour ce véhicule
-      const vehicleFormalBookings = formalBookingPeriods.filter((p) => p.vehicleId === vehicle.id)
-      const vehiclePricePerDay = Number(vehicle.pricePerDay)
-      
-      vehicleFormalBookings.forEach((period) => {
-        const periodStart = new Date(period.startDate)
-        const periodEnd = new Date(period.endDate)
-
-        const effectiveStart = periodStart < startDate ? startDate : periodStart
-        const effectiveEnd = periodEnd > endDate ? endDate : periodEnd
-
-        if (effectiveStart <= effectiveEnd) {
-          const daysInPeriod = calculateDaysBetween(effectiveStart, effectiveEnd)
-          totalBookedDays += daysInPeriod
-          // Calculer le revenu : prix par jour × nombre de jours dans la période
-          totalRevenue += vehiclePricePerDay * daysInPeriod
-        }
-      })
-    })
-
-    const totalAvailableDays = totalVehicleDays - totalBookedDays
     const fillRate = totalVehicleDays > 0 ? (totalBookedDays / totalVehicleDays) * 100 : 0
 
     return NextResponse.json({
@@ -212,10 +161,10 @@ export async function GET(request: Request) {
       totalDays,
       totalVehicles: vehicles.length,
       totalVehicleDays,
-      bookedDays: totalBookedDays,
-      availableDays: totalAvailableDays,
-      fillRate: Math.round(fillRate * 100) / 100,
-      revenue: Math.round(totalRevenue * 100) / 100,
+      bookedDays: round1(totalBookedDays),
+      availableDays: round1(totalVehicleDays - totalBookedDays),
+      fillRate: round2(fillRate),
+      revenue: round2(totalRevenue),
     })
   } catch (error) {
     console.error('Erreur lors du calcul des statistiques globales:', error)
@@ -225,4 +174,3 @@ export async function GET(request: Request) {
     )
   }
 }
-

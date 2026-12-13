@@ -42,8 +42,9 @@ interface Item {
   lane: number
 }
 
-const LANE_H = 46
-const MIN_COL: Record<ViewMode, number> = { day: 56, week: 96, month: 42 }
+// Planning dézoomé : lignes et colonnes compactes pour voir tout le parc et tout le mois d'un coup
+const LANE_H = 34
+const MIN_COL: Record<ViewMode, number> = { day: 40, week: 64, month: 28 }
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null)
@@ -62,7 +63,7 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
   const { ref: scroller, width } = useWidth<HTMLDivElement>()
   // Colonne des véhicules plus étroite sur téléphone (portrait ou paysage) : plus de place pour le planning
   const shortScreen = typeof window !== 'undefined' && window.innerHeight < 540
-  const left = width && (width < 640 || shortScreen) ? 124 : 232
+  const left = width && (width < 640 || shortScreen) ? 108 : 188
   const cols = useMemo(() => columns(view, from, to), [view, from, to])
   const colW = Math.max(MIN_COL[view], width ? Math.floor((width - left) / cols.length) : MIN_COL[view])
   const trackW = colW * cols.length
@@ -193,12 +194,12 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
         {/* En-tête : reste visible en défilant vers le bas */}
         <div className="sticky top-0 z-30 flex border-b border-tint/10 bg-solid/95 backdrop-blur">
           <div
-            className="sticky left-0 z-40 flex shrink-0 items-end border-r border-tint/10 bg-solid px-3 pb-2 text-[11px] font-medium uppercase tracking-wide text-ink/50"
+            className="sticky left-0 z-40 flex shrink-0 items-end border-r border-tint/10 bg-solid px-2.5 pb-1.5 text-[10px] font-medium uppercase tracking-wide text-ink/50"
             style={{ width: left }}
           >
             {vehicles.length} véhicule{vehicles.length > 1 ? 's' : ''}
           </div>
-          <div className="relative flex h-14" style={{ width: trackW }}>
+          <div className="relative flex h-11" style={{ width: trackW }}>
             {cols.map((c) => {
               const isToday = view !== 'day' && c.getTime() === todayStart
               const weekend = view !== 'day' && (c.getDay() === 0 || c.getDay() === 6)
@@ -206,19 +207,19 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
               return (
                 <div
                   key={c.getTime()}
-                  className={`relative flex shrink-0 flex-col items-center justify-end pb-1.5 border-r border-tint/[0.06] ${weekend ? 'bg-tint/[0.03]' : ''}`}
+                  className={`relative flex shrink-0 flex-col items-center justify-end pb-1 border-r border-tint/[0.06] ${weekend ? 'bg-tint/[0.03]' : ''}`}
                   style={{ width: colW }}
                 >
                   {view === 'day' ? (
-                    <span className="text-xs tabular-nums text-ink/60">{String(c.getHours()).padStart(2, '0')}h</span>
+                    <span className="text-[11px] tabular-nums text-ink/60">{String(c.getHours()).padStart(2, '0')}h</span>
                   ) : (
                     <>
-                      <span className={`text-[10px] uppercase ${weekend ? 'text-ink/35' : 'text-ink/45'}`}>
-                        {c.toLocaleDateString('fr-FR', { weekday: colW >= 90 ? 'short' : 'narrow' })}
+                      <span className={`text-[9px] leading-none uppercase ${weekend ? 'text-ink/35' : 'text-ink/45'}`}>
+                        {c.toLocaleDateString('fr-FR', { weekday: colW >= 60 ? 'short' : 'narrow' })}
                         {firstOfMonth && view === 'week' ? ` · ${c.toLocaleDateString('fr-FR', { month: 'short' })}` : ''}
                       </span>
                       <span
-                        className={`mt-0.5 flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-sm font-semibold tabular-nums ${
+                        className={`mt-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-0.5 text-xs font-semibold tabular-nums ${
                           isToday ? 'bg-[#003CF0] text-white shadow-[0_0_12px_rgba(0,60,240,0.8)]' : weekend ? 'text-white/45' : 'text-white/85'
                         }`}
                       >
@@ -240,7 +241,7 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
         </div>
 
         {/* Fond : week-ends, jour courant, ligne "maintenant" */}
-        <div className="pointer-events-none absolute bottom-0 top-14 z-0 flex" style={{ left, width: trackW }}>
+        <div className="pointer-events-none absolute bottom-0 top-11 z-0 flex" style={{ left, width: trackW }}>
           {cols.map((c) => {
             const weekend = view !== 'day' && (c.getDay() === 0 || c.getDay() === 6)
             const isToday = view !== 'day' && c.getTime() === todayStart
@@ -255,7 +256,7 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
         </div>
         {nowX !== null && (
           <div
-            className="pointer-events-none absolute bottom-0 top-14 z-[15] w-0.5 bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.8)]"
+            className="pointer-events-none absolute bottom-0 top-11 z-[15] w-0.5 bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.8)]"
             style={{ left: left + nowX - 1 }}
           />
         )}
@@ -268,20 +269,20 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
               <button
                 type="button"
                 onClick={() => onSelect({ kind: 'vehicle', id: v.id })}
-                className={`sticky left-0 z-20 flex shrink-0 items-center gap-2.5 border-r border-tint/10 px-3 text-left transition-colors hover:bg-solid-raised ${
+                className={`sticky left-0 z-20 flex shrink-0 items-center gap-2 border-r border-tint/10 px-2.5 text-left transition-colors hover:bg-solid-raised ${
                   isSelected('vehicle', v.id) ? 'bg-solid-raised' : 'bg-solid'
                 }`}
                 style={{ width: left, minHeight: lanes * LANE_H }}
                 title={TONE_LABELS[tone]}
               >
-                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ring-2 ring-solid ${TONE_STYLES[tone].dot}`} />
+                <span className={`h-2 w-2 shrink-0 rounded-full ring-2 ring-solid ${TONE_STYLES[tone].dot}`} />
                 <span className="min-w-0">
-                  <span className="block truncate font-mono text-[13px] font-semibold tracking-wide text-ink">
+                  <span className="block truncate font-mono text-[11.5px] font-semibold leading-tight tracking-wide text-ink">
                     {v.licensePlate || <span className="font-sans font-normal italic text-ink/40">Sans immat.</span>}
                   </span>
-                  <span className="block truncate text-xs text-ink/55">
+                  <span className="block truncate text-[10.5px] leading-tight text-ink/55">
                     {v.brand} {v.model}
-                    {v.category && left > 200 ? <span className="text-ink/35"> · {v.category}</span> : null}
+                    {v.category && left > 180 ? <span className="text-ink/35"> · {v.category}</span> : null}
                   </span>
                 </span>
               </button>
@@ -312,12 +313,12 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
                         onSelect({ kind: it.kind, id: it.id })
                       }}
                       title={it.tooltip}
-                      className={`absolute z-10 flex items-center overflow-hidden px-2 text-left text-[12px] leading-tight transition-[transform,box-shadow,opacity] hover:z-20 hover:-translate-y-px hover:shadow-lg focus-visible:outline-2 focus-visible:outline-ink ${
+                      className={`absolute z-10 flex items-center overflow-hidden px-1.5 text-left text-[11px] leading-tight transition-[transform,box-shadow,opacity] hover:z-20 hover:-translate-y-px hover:shadow-lg focus-visible:outline-2 focus-visible:outline-ink ${
                         TONE_STYLES[it.tone].block
-                      } ${cutLeft ? 'rounded-l-sm' : 'rounded-l-lg'} ${cutRight ? 'rounded-r-sm' : 'rounded-r-lg'} ${
+                      } ${cutLeft ? 'rounded-l-sm' : 'rounded-l-md'} ${cutRight ? 'rounded-r-sm' : 'rounded-r-md'} ${
                         active ? 'z-20 outline-2 outline-offset-1 outline-ink' : ''
                       } ${it.dimmed ? 'opacity-25' : ''}`}
-                      style={{ left: l + 1, width: w - 2, top: it.lane * LANE_H + 5, height: LANE_H - 10 }}
+                      style={{ left: l + 1, width: w - 2, top: it.lane * LANE_H + 4, height: LANE_H - 8 }}
                     >
                       {lateFrom !== null && lateFrom < w && (
                         <span
@@ -330,12 +331,12 @@ export function FleetTimeline({ view, from, to, now, vehicles, bookings, blocks,
                           <span className="block truncate font-semibold">
                             {cutLeft && '‹ '}
                             {it.title}
+                            {w > 210 && <span className="ml-1.5 font-normal opacity-75">{it.subtitle}</span>}
                           </span>
-                          {w > 150 && <span className="block truncate text-[10.5px] opacity-80">{it.subtitle}</span>}
                         </span>
                       )}
                       {it.tone === 'late' && w > 60 && (
-                        <span className="relative ml-1 rounded bg-white/25 px-1 text-[10px] font-bold">RETARD</span>
+                        <span className="relative ml-1 rounded bg-white/25 px-1 text-[9px] font-bold">RETARD</span>
                       )}
                       {it.dueBadge && w > 90 && it.tone !== 'late' && (
                         <span className="relative ml-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-black/25 text-[10px] font-bold" title="Reste à payer">
