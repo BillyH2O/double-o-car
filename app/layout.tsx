@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { HtmlLangUpdater } from "@/components/layout/HtmlLangUpdater";
 import { siteUrl, siteName } from "@/lib/site";
 import "./globals.css";
 
-const montserrat = Montserrat({
+// Police hébergée dans le projet : le build ne dépend plus de Google Fonts
+// (next/font/google cassait le build Vercel sur des URLs de polices inattendues).
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin-variable.woff2",
   variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "300 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
