@@ -38,6 +38,13 @@ export interface FleetBlockLike {
   isFormalBooking?: boolean
 }
 
+/**
+ * Suivi des retards de restitution désactivé : un véhicule parti et pas encore marqué « rendu »
+ * est considéré libre dès sa date de retour prévue (plus de statut rouge « En retard »,
+ * plus de blocage de 24 h). Remettre à true pour réactiver.
+ */
+export const LATE_TRACKING_ENABLED = false
+
 const t = (d: string | Date) => (d instanceof Date ? d.getTime() : new Date(d).getTime())
 
 /** Délai après lequel une demande du site restée PENDING (paiement Stripe ou message WhatsApp) est abandonnée. */
@@ -85,11 +92,12 @@ export function effectiveEnd(b: FleetBookingLike, now: number): number {
   const planned = t(b.endDate)
   if (b.actualReturnAt) return t(b.actualReturnAt)
   if (b.status === 'COMPLETED') return planned
-  if (isPickedUp(b)) return Math.max(planned, now)
+  if (isPickedUp(b) && LATE_TRACKING_ENABLED) return Math.max(planned, now)
   return planned
 }
 
 export function isLate(b: FleetBookingLike, now: number): boolean {
+  if (!LATE_TRACKING_ENABLED) return false
   return isLiveBooking(b, now) && isPickedUp(b) && !isReturned(b) && t(b.endDate) < now
 }
 
@@ -97,6 +105,8 @@ export function isLate(b: FleetBookingLike, now: number): boolean {
 export function bookingTone(b: FleetBookingLike, now: number): FleetTone {
   if (isReturned(b)) return 'done'
   if (isLate(b, now)) return 'late'
+  // Sans suivi des retards : une location dont la date de retour est passée est terminée
+  if (!LATE_TRACKING_ENABLED && isPickedUp(b) && t(b.endDate) <= now) return 'done'
   if (isPickedUp(b)) return 'rented'
   if (b.status === 'PENDING') return 'pending'
   return 'upcoming'
@@ -129,7 +139,7 @@ export function vehicleStateAt(
   const late = live.find((b) => isLate(b, now))
   if (late) return { tone: 'late', bookingId: late.id }
 
-  const out = live.find((b) => isPickedUp(b))
+  const out = live.find((b) => isPickedUp(b) && (LATE_TRACKING_ENABLED || now < t(b.endDate)))
   if (out) return { tone: 'rented', bookingId: out.id }
 
   // Réservation présentielle saisie comme période (ancien outil) qui couvre maintenant

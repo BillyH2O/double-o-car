@@ -13,7 +13,7 @@ import { TONE_STYLES, rangeLabel, shiftAnchor, toLocalInput, viewRange } from '.
 import { inputCls } from './ui'
 
 const EMPTY_FILTERS: FleetFilters = { vehicle: '', customer: '', category: '', agency: '', status: '' }
-const LEGEND: FleetTone[] = ['available', 'rented', 'upcoming', 'late', 'blocked', 'pending']
+const LEGEND: FleetTone[] = ['available', 'rented', 'upcoming', 'blocked', 'pending']
 const VIEWS: { id: ViewMode; label: string }[] = [
   { id: 'day', label: 'Jour' },
   { id: 'week', label: 'Semaine' },
@@ -132,15 +132,32 @@ export function FleetPlanning() {
 
         <div className="flex min-w-0 items-center gap-2 lg:flex-1">
           <h2 className="min-w-0 truncate text-base font-semibold capitalize text-ink sm:text-lg">{rangeLabel(view, from, to)}</h2>
-          <label className="relative shrink-0" title="Aller à une date">
-            <span className="sr-only">Aller à une date</span>
+          <div className="relative h-9 w-9 shrink-0">
+            <button
+              type="button"
+              title="Aller à une date"
+              aria-label="Aller à une date"
+              onClick={(e) => {
+                const input = e.currentTarget.nextElementSibling as HTMLInputElement | null
+                try { input?.showPicker() } catch { input?.focus(); input?.click() }
+              }}
+              className="flex h-9 w-9 items-center justify-center rounded-xl text-ink/75 ring-1 ring-inset ring-tint/15 transition-colors hover:bg-tint/10 hover:text-ink"
+            >
+              <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden>
+                <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+                <path strokeLinecap="round" d="M3.5 10h17M8 3v4M16 3v4" />
+                <circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
             <input
               type="date"
-              className="w-9 cursor-pointer rounded-lg bg-tint/[0.07] p-1.5 text-transparent ring-1 ring-inset ring-tint/10"
+              tabIndex={-1}
+              aria-hidden
+              className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
               value={toLocalInput(anchor).slice(0, 10)}
               onChange={(e) => e.target.value && setAnchor(new Date(`${e.target.value}T12:00`))}
             />
-          </label>
+          </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 lg:ml-auto">
@@ -177,7 +194,7 @@ export function FleetPlanning() {
           </select>
           <select className={inputCls} value={filters.status} onChange={setFilter('status')}>
             <option value="">Tous statuts</option>
-            {(['available', 'rented', 'upcoming', 'late', 'blocked'] as FleetTone[]).map((t) => (
+            {(['available', 'rented', 'upcoming', 'blocked'] as FleetTone[]).map((t) => (
               <option key={t} value={t}>{TONE_LABELS[t]}</option>
             ))}
           </select>

@@ -17,7 +17,7 @@ export function AdminDashboard() {
             <p className="text-xs font-semibold uppercase tracking-widest text-white/70">Centre de pilotage</p>
             <h2 className="mt-1 text-2xl font-semibold sm:text-3xl">Planning de la flotte</h2>
             <p className="mt-2 max-w-md text-sm text-white/80">
-              Disponibilités en temps réel, locations en cours, départs et retours du jour, retards.
+              Disponibilités en temps réel, locations en cours, départs et retours du jour.
             </p>
           </div>
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20 transition-transform group-hover:translate-x-1">

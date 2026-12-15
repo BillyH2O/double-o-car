@@ -283,7 +283,6 @@ export function TodayPanel({ kpis, bookings, vehicles, now, onClose, onSelect }:
   const vehicleOf = (id: string) => vehicles.find((v) => v.id === id)
   const departures = kpis.todayDepartureIds.map((id) => byId.get(id)).filter(Boolean) as FleetBooking[]
   const returns = kpis.todayReturnIds.map((id) => byId.get(id)).filter(Boolean) as FleetBooking[]
-  const late = bookings.filter((b) => bookingTone(b, now) === 'late')
 
   const list = (items: FleetBooking[], kind: 'dep' | 'ret' | 'late') => (
     <ul className="divide-y divide-tint/[0.07]">
@@ -316,7 +315,6 @@ export function TodayPanel({ kpis, bookings, vehicles, now, onClose, onSelect }:
 
   return (
     <Drawer onClose={onClose} title="Mouvements du jour" subtitle={new Date(now).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}>
-      {late.length > 0 && <Section title={`En retard (${late.length})`}>{list(late, 'late')}</Section>}
       <Section title={`Départs (${kpis.departuresDone}/${departures.length})`}>{list(departures, 'dep')}</Section>
       <Section title={`Retours (${kpis.returnsDone}/${returns.length})`}>{list(returns, 'ret')}</Section>
     </Drawer>

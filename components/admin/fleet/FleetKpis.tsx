@@ -37,7 +37,7 @@ export function FleetKpis({ kpis, activeStatus, onStatus, onToday }: Props) {
   }
 
   return (
-    <div className="-mx-3 flex snap-x gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-8 [&>*]:min-w-[42%] [&>*]:snap-start sm:[&>*]:min-w-0">
+    <div className="-mx-3 flex snap-x gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-7 [&>*]:min-w-[42%] [&>*]:snap-start sm:[&>*]:min-w-0">
       {card('', 'Parc total', k?.total, 'véhicules')}
       {card('available', 'Disponibles', k?.available)}
       {card('rented', 'En location', k?.rented)}
@@ -64,21 +64,6 @@ export function FleetKpis({ kpis, activeStatus, onStatus, onToday }: Props) {
           <span className="text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{k?.returnsToday ?? '–'}</span>
           {k && <span className="text-xs text-ink/60">{k.returnsDone} faits</span>}
         </span>
-      </button>
-      <button
-        type="button"
-        onClick={() => onStatus(activeStatus === 'late' ? '' : 'late')}
-        className={`flex flex-col justify-between rounded-2xl p-3.5 sm:p-4 text-left ring-1 transition-colors ${
-          k && k.late > 0
-            ? 'bg-red-500/20 ring-red-400/50 hover:bg-red-500/30'
-            : 'bg-tint/[0.06] ring-tint/10 hover:bg-tint/10'
-        } ${activeStatus === 'late' ? 'ring-2 ring-red-300' : ''}`}
-      >
-        <span className="flex items-center gap-2 text-[11px] sm:text-xs font-medium uppercase tracking-wide text-ink/70">
-          <span className={`h-2 w-2 rounded-full ${TONE_STYLES.late.dot}`} />
-          En retard
-        </span>
-        <span className="mt-2 text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{k?.late ?? '–'}</span>
       </button>
     </div>
   )
